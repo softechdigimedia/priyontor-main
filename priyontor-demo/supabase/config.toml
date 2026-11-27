@@ -1,0 +1,8 @@
+
+project_id = "rmrdjoshdyuqkjtyazed"
+
+[functions.process-payment]
+verify_jwt = false
+
+[functions.delivery-service]
+verify_jwt = false
