@@ -607,7 +607,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
               PRIYONTOR COLLECTIONS
             </h1>
             <p className="text-xs sm:text-sm text-[#5E4346] max-w-2xl leading-relaxed">
-              Explore Indian state-wise traditional sarees (₹1,200–₹25,000), Designer Sarees, Mens&apos; Ethnic Punjabi in cotton &amp; silk (₹1,000–₹6,000), Kids&apos; wear, Blouses (₹800–₹2,000), and Women&apos;s breathable Co-Ord &amp; Kurta Sets.
+              Explore Indian state-wise traditional sarees (₹1,200–₹25,000), Designer Sarees, Mens&apos; Ethnic Punjabi in cotton &amp; silk (₹1,000–₹6,000), Kids&apos; wear (Boys ₹1,900 · Girls ₹2,000), Blouses (₹800–₹2,000), and Women&apos;s breathable Co-Ord &amp; Kurta Sets.
             </p>
           </div>
 

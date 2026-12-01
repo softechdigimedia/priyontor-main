@@ -36,6 +36,7 @@ import { CollectionsPage } from './pages/CollectionsPage';
 import { DiscoverIndiaPage } from './pages/DiscoverIndiaPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { CheckoutPage } from './pages/CheckoutPage';
+import {AboutPage} from './pages/About';
 
 function StorefrontApp() {
   const [currentPage, setCurrentPage] = useState<PageRoute>('home');
@@ -319,13 +320,8 @@ function StorefrontApp() {
   const totalBagCount = bag.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDF3DC] text-[#241214]">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-[#4A0D1B] focus:text-[#FDF3DC] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold"
-      >
-        Skip to main content
-      </a>
+    <div className="storefront-shell min-h-screen flex flex-col text-[#241214]">
+      
 
       <Header
         currentPage={currentPage}
@@ -365,6 +361,12 @@ function StorefrontApp() {
             }
           />
         )}
+
+        {currentPage === 'about' && (
+  <AboutPage
+    onOpenContact={() => setActiveModal('contact')}
+  />
+)}
 
         {currentPage === 'collections' && (
           <CollectionsPage

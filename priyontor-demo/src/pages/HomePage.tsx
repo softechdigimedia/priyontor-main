@@ -4,19 +4,15 @@ import {
   ArrowRight,
   Award,
   Check,
-  CheckCircle2,
   Copy,
   Headphones,
   Heart,
-  Layers,
   Lock,
-  MapPin,
   MessageCircle,
   Plane,
   RefreshCw,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
 } from 'lucide-react';
 import {
   CORRIDOR_REGIONS,
@@ -27,10 +23,8 @@ import {
   formatPrice,
 } from '../data/archiveData';
 import {
-  ABOUT_PRIYONTOR,
   BRAND_INFO,
   DISCOUNT_PRIVILEGES,
-  FOUNDER_STORY,
   PolicyEntry,
 } from '../data/priyontorInfo';
 import {
@@ -44,13 +38,11 @@ import {
   WardrobeSegment,
 } from '../types/archive';
 import { ContactStoreSection } from '../components/ContactStoreSection';
-import { BenarasGhatMotif, LotusMotif, MotifSectionDivider } from '../components/HeritageMotifs';
-import { InteractiveSareeMap } from '../components/InteractiveSareeMap';
-import { TestimonialsSection } from '../components/TestimonialsSection';
+import { BenarasGhatMotif, LotusMotif } from '../components/HeritageMotifs';
+import { InteractiveSareeMap,SareeTextileGrid } from '../components/InteractiveSareeMap';
+// import { TestimonialsSection } from '../components/TestimonialsSection';
 import {
-  HeroDrapedSareeFigure,
   HeroStarSparkle,
-  SilkSwirlSwatch,
 } from '../components/HeroEditorialVisuals';
 import { TextileArtwork } from '../components/TextileArtwork';
 
@@ -332,22 +324,21 @@ const featuredProducts = useMemo(
   [productsById]
 );
   return (
-    <div id="top" className="bg-[#FDF3DC]">
+    <div id="top" className="bg-transparent">
       {/* 1. EDITORIAL TYPOGRAPHIC HERO BANNER */}
       <section
         aria-labelledby="hero-heading"
-        className="relative bg-[#FDF3DC] text-[#241214] overflow-hidden"
+        className="relative bg-transparent text-[#241214] overflow-hidden"
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4 sm:mb-5">
            
-
        
           </div>
 
           {/* Supplied editorial hero image carousel */}
-          <div className="relative mb-8 sm:mb-10 overflow-hidden border border-[#DFCCA6] bg-[#2F0710] group">
-            <div className="relative aspect-[16/8] sm:aspect-[16/6] lg:aspect-[16/5.3]">
+          <div className="relative mb-8 sm:mb-10 overflow-hidden border border-[#DFCCA6] bg-[#2F0710] group rounded-lg">
+            <div className="relative aspect-[16/8] sm:aspect-[16/6] lg:aspect-[16/5.3] ">
               {HERO_IMAGE_SLIDES.map((slide, index) => (
                 <img
                   key={slide.src}
@@ -423,7 +414,7 @@ const featuredProducts = useMemo(
                 <button
                   type="button"
                   onClick={() => onNavigate('collections')}
-                  className="inline-flex items-center gap-2.5 bg-[#4A0D1B] hover:bg-[#390914] text-[#FDF3DC] px-6 py-3.5 text-[11px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[44px]"
+                  className="inline-flex items-center gap-2.5 bg-[#4A0D1B] hover:bg-[#390914] text-[#FDF3DC] px-6 py-3.5 text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[44px]"
                 >
                   <span>SHOP COLLECTIONS</span>
                   <ArrowRight className="w-4 h-4 text-[#E5C37A]" aria-hidden="true" />
@@ -431,7 +422,7 @@ const featuredProducts = useMemo(
                 <button
                   type="button"
                   onClick={() => onNavigate('discover')}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 border border-[#B5832C] text-[#4A0D1B] hover:bg-[#F7E8C6] text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors min-h-[44px]"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 border border-[#B5832C] text-[#4A0D1B] hover:bg-[#F7E8C6] text-[10px] font-semibold tracking-[0.14em] uppercase transition-colors min-h-[44px]"
                 >
                   <span>STATE SAREES MAP</span>
                 </button>
@@ -444,8 +435,8 @@ const featuredProducts = useMemo(
             </div>
 
             {/* Right Layered Gold Backdrop & Draped Figure */}
-            <div className="md:col-span-4 relative flex justify-center md:justify-end items-end pt-28 sm:pt-32 md:pt-0">
-              <div className="relative w-64 sm:w-72 lg:w-[320px] h-56 sm:h-64 lg:h-72 bg-[#DFB86C] border border-[#B5832C]/50 rounded-t-2xl flex items-end justify-center">
+            <div className="md:col-span-4 relative flex justify-center md:justify-end items-end pt-28 sm:pt-32 md:pt-0 ">
+              <div className="relative w-64 sm:w-72 lg:w-[720px] h-56 sm:h-64 lg:h-72  rounded-t-2xl flex items-end justify-center ">
                 <button
                   type="button"
                   onClick={() => {
@@ -454,9 +445,9 @@ const featuredProducts = useMemo(
                     onSelectProduct(found);
                   }}
                   aria-label={`View ${(PRODUCTS.find((p) => p.id === activeSlide.productId) ?? PRODUCTS[0]).title}`}
-                  className="relative -mt-28 sm:-mt-32 lg:-mt-40 w-[235px] sm:w-[265px] lg:w-[295px] h-[335px] sm:h-[375px] lg:h-[420px] block cursor-pointer group"
+                  className="relative -mt-28 sm:-mt-32 lg:-mt-40 w-[235px] sm:w-[265px] lg:w-[295px] h-[335px] sm:h-[375px] lg:h-[420px] block cursor-pointer group "
                 >
-                  <div className="w-full h-full transition-transform duration-200 group-hover:scale-[1.02]">
+                  <div className="w-full h-full transition-transform duration-200 group-hover:scale-[1.02] ">
                     <img src="assets/homepage/hero-banner-slides/img-1486.png" alt="" className='mt-5 md:mt-7'/>
                   </div>
                 </button>
@@ -511,25 +502,25 @@ const featuredProducts = useMemo(
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
             <div className="lg:col-span-4 pb-8 lg:pb-12">
-              <div className="rounded-t-[180px] border border-[#B5832C]/65 bg-gradient-to-b from-[#4A0D1B]/90 to-[#2F0710] px-7 sm:px-9 pt-14 pb-9 space-y-4">
-                <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#E5C37A]">
+              <div className="jharokha-panel border border-[#B5832C]/65 bg-white px-7 sm:px-9 pt-14 pb-9 space-y-4">
+                <p className="text-[10px] text-center font-semibold tracking-[0.22em] uppercase text-[#4A0D1B]">
                   INDIAN HERITAGE FASHION
                 </p>
                 <h2
                   id="grace-drape-heading"
-                  className="font-serif text-4xl sm:text-5xl text-[#FDF3DC] leading-[1.04]"
+                  className="font-serif text-4xl sm:text-5xl text-[#4A0D1B]/50 leading-[1.04] text-center"
                 >
                   Grace in
-                  <span className="block italic text-[#E5C37A] font-normal mt-1">Every Drape</span>
+                  <span className="block italic text-[#4A0D1B] font-normal mt-1">Every Drape</span>
                 </h2>
-                <p className="text-xs sm:text-sm text-[#E9DAC0] leading-relaxed max-w-xs">
+                <p className="text-xs sm:text-sm text-[#4A0D1B] leading-relaxed max-w-xs">
                   From exquisite handloom sarees and designer drapes to thoughtfully curated traditional attire for men and children.
                 </p>
                 <div className="pt-2">
                   <button
                     type="button"
                     onClick={() => onNavigate('collections')}
-                    className="inline-flex items-center gap-2.5 px-5 py-3 border border-[#E5C37A] hover:bg-[#B5832C] hover:text-[#2F0710] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[42px]"
+                    className="inline-flex items-center gap-2.5 px-5 py-3 border border-[#E5C37A] hover:bg-[#B5832C] hover:text-[#2F0710] text-[#4A0D1B] text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[42px]"
                   >
                     <span>EXPLORE COLLECTION</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -543,9 +534,9 @@ const featuredProducts = useMemo(
                 type="button"
                 onClick={() => onSelectProduct(PRODUCTS[0])}
                 aria-label={`Inspect ${PRODUCTS[0].title}`}
-                className="group w-full max-w-[340px] aspect-[3/4] rounded-t-[999px] p-1.5 border-2 border-[#E5C37A] bg-[#4A0D1B] shadow-2xl overflow-hidden block"
+                className="group jharokha-frame w-full max-w-[340px] aspect-[3/4] p-[3px] bg-[#D4A44B] shadow-xl overflow-hidden block"
               >
-                <div className="w-full h-full rounded-t-[999px] overflow-hidden relative border border-[#B5832C]/60">
+                <div className="jharokha-inner w-full h-full overflow-hidden relative border border-[#B5832C]/60">
                   <TextileArtwork
                     artworkId="empress-varanasi"
                     alt={PRODUCTS[0].title}
@@ -565,21 +556,21 @@ const featuredProducts = useMemo(
             </div>
 
             <div className="lg:col-span-4 pb-8 lg:pb-12">
-              <div className="rounded-t-[180px] border border-[#B5832C]/65 bg-gradient-to-b from-[#4A0D1B]/90 to-[#2F0710] px-7 sm:px-9 pt-14 pb-9 text-center flex flex-col items-center justify-center space-y-4">
+              <div className="jharokha-panel border border-[#B5832C]/65 bg-white px-7 sm:px-9 pt-14 pb-9 text-center flex flex-col items-center justify-center space-y-4">
                 <LotusMotif className="w-9 h-6" color="#E5C37A" accentColor="#D87277" />
                 <div className="space-y-1">
-                  <p className="font-serif text-2xl sm:text-3xl tracking-[0.06em] uppercase text-[#FDF3DC]">
+                  <p className="font-serif text-2xl sm:text-3xl tracking-[0.06em] uppercase text-[#4A0D1B]">
                     TRADITION
                   </p>
                   <p className="text-xs tracking-[0.24em] uppercase text-[#E5C37A]">MEETS</p>
-                  <p className="font-serif text-2xl sm:text-3xl tracking-[0.06em] uppercase text-[#FDF3DC]">
+                  <p className="font-serif text-2xl sm:text-3xl tracking-[0.06em] uppercase text-[#4A0D1B]">
                     MODERNITY
                   </p>
                 </div>
-                <p className="text-xs text-[#E9DAC0] max-w-xs leading-relaxed">
+                <p className="text-xs text-[#4A0D1B] max-w-xs leading-relaxed">
                   Honouring the beauty of Indian craftsmanship while embracing the sensibilities of modern living.
                 </p>
-                <BenarasGhatMotif className="w-32 h-8" color="#E5C37A" accentColor="#D87277" />
+                <BenarasGhatMotif className="w-32 h-8" color="#4A0D1B" accentColor="#D87277" />
                 <div className="pt-1">
                   <button
                     type="button"
@@ -596,8 +587,195 @@ const featuredProducts = useMemo(
         </div>
       </section>
 
+       {/* 8. INTERACTIVE 12-STATE SAREE MAP OF INDIA */}
+
+
+      <section aria-labelledby="cartography-heading" className="bg-transparent border-y border-[#DFCCA6] py-14 sm:py-16">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <div className="flex justify-center mb-2">
+              <LotusMotif className="w-8 h-5" color="#4A0D1B" accentColor="#B5832C" />
+            </div>
+            <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#7D5718] mb-1.5">
+              INDIAN STATE-WISE TRADITIONAL SAREES
+            </p>
+            <h2 id="cartography-heading" className="font-serif text-3xl sm:text-4xl text-[#4A0D1B]">
+              12 Regional Saree Traditions Across India
+            </h2>
+            <p className="text-xs sm:text-sm text-[#5E4346] mt-2">
+              Select any state or weave on the interactive map to explore its heritage saree and jump directly to that category on our Shop Collections page.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Indian Regions"
+            className="flex flex-wrap justify-center gap-2 mb-8"
+          >
+            {CORRIDOR_REGIONS.map((region) => {
+              const isSelected = region.id === activeCorridorId;
+              return (
+                <button
+                  key={region.id}
+                  role="tab"
+                  aria-selected={isSelected}
+                  type="button"
+                  onClick={() => handleSelectCorridorTab(region.id)}
+                  className={`px-4 py-2 text-[10px] font-semibold tracking-[0.12em] uppercase border transition-colors min-h-[38px] rounded-lg cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#4A0D1B] text-[#FDF3DC] border-[#4A0D1B]'
+                      : 'bg-[#FFFFFF]/20 text-[#5E4346] border-[#DFCCA6] hover:border-[#4A0D1B]'
+                  }`}
+                >
+                  {region.tabLabel}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="bg-transparent  p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-6 flex flex-col">
+              <div className="flex items-center justify-between text-[10px] font-mono text-[#5E4346] mb-2">
+                <span className="font-sans font-semibold tracking-[0.14em] uppercase text-[#7D5718]">
+                  INTERACTIVE SAREE MAP OF INDIA
+                </span>
+                <span>{activeHotspot.coordinates}</span>
+              </div>
+              <InteractiveSareeMap
+                activeHotspotId={activeHotspot.id}
+                activeCorridorId={activeCorridorId}
+                onPreviewHotspot={handlePreviewHotspot}
+                onSelectSareeCategory={onSelectMapCategory}
+                productCounts={mapProductCounts}
+              />
+            </div>
+
+            <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-semibold tracking-[0.14em] uppercase">
+                  <div className="flex items-center gap-2">
+                    <span className="px-2.5 py-1 bg-[#4A0D1B] text-[#FDF3DC]">
+                      {activeHotspot.state.toUpperCase()}
+                    </span>
+                    <span className="text-[#7D5718]">{activeHotspot.corridorLabel}</span>
+                  </div>
+                  <span className="font-mono text-[10px] text-[#5E4346]">
+                    {activeMapProducts.length} AVAILABLE · FREE SIZE
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="font-serif text-2xl sm:text-3xl text-[#241214]">
+                    {activeHotspot.state}: {activeHotspot.sareeName}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#5E4346] mt-2">
+                    {activeHotspot.description}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  <div className="bg-[#FDF3DC] border border-[#DFCCA6] p-3">
+                    <p className="text-[9px] font-semibold tracking-[0.14em] uppercase text-[#7D5718]">
+                      PRIMARY FIBER
+                    </p>
+                    <p className="text-xs font-semibold text-[#241214] mt-1">
+                      {activeHotspot.primaryFiber}
+                    </p>
+                  </div>
+                  <div className="bg-[#FDF3DC] border border-[#DFCCA6] p-3">
+                    <p className="text-[9px] font-semibold tracking-[0.14em] uppercase text-[#7D5718]">
+                      WEAVE &amp; TECHNIQUE
+                    </p>
+                    <p className="text-xs font-semibold text-[#241214] mt-1">
+                      {activeHotspot.loomMechanism}
+                    </p>
+                  </div>
+                </div>
+
+                {activeMapProducts.length > 0 && (
+                  <div className="pt-2 space-y-2.5">
+                    <p className="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#7D5718]">
+                      FEATURED IN {activeHotspot.state.toUpperCase()}
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 ">
+                      {activeMapProducts.slice(0, 2).map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => onSelectProduct(item)}
+                          className="rounded-lgflex items-center gap-3 p-2.5 bg-[#FDF3DC]/65 hover:bg-[#FDF3DC] border border-[#DFCCA6] hover:border-[#4A0D1B] text-left transition-colors group"
+                        >
+                          <div className="w-12 h-14 shrink-0 overflow-hidden bg-[#F7E8C6] border border-[#DFCCA6] ">
+                            <TextileArtwork
+                              artworkId={item.artworkId}
+                              alt={item.title}
+                              className="w-full h-full group-hover:scale-105 transition-transform"
+                            />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-serif text-sm text-[#241214] truncate group-hover:text-[#4A0D1B]">
+                              {item.title}
+                            </p>
+                            <p className="text-[11px] font-semibold text-[#4A0D1B] tabular-nums mt-0.5">
+                              {formatPrice(item.priceINR, currency)}
+                            </p>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => onSelectMapCategory(activeHotspot.id)}
+                    className="inline-flex items-center gap-2.5 bg-[#4A0D1B] hover:bg-[#390914] text-[#FDF3DC] px-5 py-3 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors min-h-[44px]"
+                  >
+                    <span>
+                      SHOP {activeHotspot.sareeName.toUpperCase()}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#E5C37A]" aria-hidden="true" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('discover', `region-${activeCorridor.id}`)}
+                    className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.14em] uppercase text-[#4A0D1B] hover:text-[#7D5718] border-b border-[#4A0D1B] pb-1"
+                  >
+                    <span>{activeCorridor.ctaLabel}</span>
+                    <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="bg-[#FDF3DC]/70 border border-[#DFCCA6] p-4 space-y-1.5">
+                <div className="flex items-center justify-between text-[9px] font-semibold tracking-[0.14em] uppercase text-[#7D5718]">
+                  <span>{activeCorridor.corridorGuideNumber} · {activeCorridor.title}</span>
+                  <span className="font-serif italic normal-case text-[#5E4346]">
+                    {activeCorridor.established}
+                  </span>
+                </div>
+                <p className="text-xs leading-relaxed text-[#5E4346]">
+                  {activeCorridor.description}
+                </p>
+              </div>
+            </div>
+
+            {/* NEW: textile grid as its own full-width row. Map and details above are unchanged. */}
+            <div className="lg:col-span-12 w-full">
+              <SareeTextileGrid
+                activeHotspotId={activeHotspot.id}
+                onPreviewHotspot={handlePreviewHotspot}
+                onSelectSareeCategory={onSelectMapCategory}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 3. SHOP BY CATEGORY (PDF Categories + Her / His / Little Wardrobe Strip) & FEATURED SELECTION */}
-      <section className="bg-[#FDF3DC] py-12 sm:py-14 border-b border-[#DFCCA6]">
+      <section className="bg-transparent py-12 sm:py-14 border-b border-[#DFCCA6] shop-category-section">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           {/* 5-Column Category Cards + Wardrobe Row */}
           <div>
@@ -612,20 +790,23 @@ const featuredProducts = useMemo(
               <div className="h-[1px] flex-1 bg-[#B5832C]/50" aria-hidden="true" />
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 shop-category-grid ">
               {FRAMED_SHOP_CATEGORIES.map((cat) => (
                 <button
                   key={cat.id}
                   type="button"
                   onClick={() => onFilterByCategory(cat.category)}
-                  className="group relative aspect-[3/4] overflow-hidden border border-[#B5832C]/70 bg-[#2F0710] text-left"
+                  className="group relative aspect-[3/4] overflow-hidden text-left shop-category-card jharokha-panel cursor-pointer"
                 >
                 <img
   src={cat.image}
   alt={cat.label}
   loading="lazy"
   decoding="async"
-  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+  fetchPriority="low"
+  width={900}
+  height={1200}
+  className="w-full h-full object-cover "
 />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#2F0710]/95 via-[#2F0710]/25 to-transparent" />
                   <div className="absolute inset-2 border border-[#E5C37A]/35 pointer-events-none" />
@@ -644,7 +825,7 @@ const featuredProducts = useMemo(
             </div>
 
             {/* PDF Page 3 Wardrobe Strip: HER WARDROBE · HIS WARDROBE · LITTLE WARDROBE (+ Blouses link) */}
-            <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 ">
               {[
                 {
                   label: 'HER WARDROBE',
@@ -671,7 +852,7 @@ const featuredProducts = useMemo(
                   key={w.label}
                   type="button"
                   onClick={w.action}
-                  className="bg-[#FFFFFF] border border-[#DFCCA6] hover:border-[#4A0D1B] p-4 text-left transition-colors group"
+                  className="bg-[#FFFFFF]/20 border border-[#DFCCA6] hover:border-[#4A0D1B] p-4 text-left transition-colors group rounded-lg hover:bg-[#4A0D1B]/10 "
                 >
                   <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#4A0D1B] flex items-center justify-between">
                     <span>{w.label}</span>
@@ -703,10 +884,10 @@ const featuredProducts = useMemo(
     return (
       <article
         key={product.id}
-        className="bg-white border border-[#DFCCA6] p-3 flex flex-col justify-between"
+        className="bg-white/10  p-3 flex flex-col justify-between"
       >
         <div>
-          <div className="relative aspect-[3/4] overflow-hidden bg-[#F7E8C6]">
+          <div className="relative aspect-[3/4] overflow-hidden bg-[#F7E8C6] ">
             <button
               type="button"
               onClick={() => onSelectProduct(product)}
@@ -768,7 +949,7 @@ const featuredProducts = useMemo(
         <button
           type="button"
           onClick={() => onQuickAdd(product)}
-          className="w-full py-2.5 border border-[#4A0D1B] bg-white hover:bg-[#4A0D1B] text-[#4A0D1B] hover:text-[#FDF3DC] text-[10px] font-semibold tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2 transition-colors min-h-[40px]"
+          className="w-full py-2.5 border border-[#4A0D1B] bg-white/10 cursor-pointer hover:bg-[#4A0D1B] text-[#4A0D1B] hover:text-[#FDF3DC] text-[10px] font-semibold tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2 transition-colors min-h-[40px] "
         >
           <span>ADD TO BAG</span>
           <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
@@ -782,7 +963,7 @@ const featuredProducts = useMemo(
               <button
                 type="button"
                 onClick={() => onNavigate('collections')}
-                className="inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.18em] uppercase text-[#4A0D1B] hover:text-[#7D5718] border-b border-[#B5832C] pb-1 transition-colors"
+                className="inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.18em] uppercase text-[#4A0D1B] hover:text-[#7D5718] border-b border-[#B5832C] pb-1 transition-colors cursor-pointer"
               >
                 <span>VIEW ALL COLLECTIONS ({PRODUCTS.length} ITEMS)</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -821,7 +1002,8 @@ const featuredProducts = useMemo(
                   onClick={() => onSelectProduct(targetProduct)}
                   className="group flex flex-col items-center text-center"
                 >
-                  <div className="w-full aspect-[3/4] rounded-t-[999px] overflow-hidden border-2 border-[#B5832C]/75 group-hover:border-[#E5C37A] bg-[#2F0710] relative transition-all shadow-lg">
+                  <div className=" w-full aspect-[3/4] p-[3px] bg-[#B5832C] group-hover:bg-[#E5C37A] relative shadow-lg">
+                    <div className=" w-full h-full overflow-hidden bg-[#2F0710] relative">
                     <TextileArtwork
                       artworkId={item.artworkId}
                       alt={item.title}
@@ -835,6 +1017,7 @@ const featuredProducts = useMemo(
                       <span className="block font-serif text-base sm:text-lg text-[#FDF3DC] mt-0.5">
                         {item.title}
                       </span>
+                    </div>
                     </div>
                   </div>
                 </button>
@@ -868,10 +1051,10 @@ const featuredProducts = useMemo(
                 key={fiber}
                 type="button"
                 onClick={() => setFiberFilter(fiber)}
-                className={`px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase border transition-colors min-h-[34px] ${
+                className={`px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase border transition-colors min-h-[34px] cursor-pointer ${
                   fiberFilter === fiber
                     ? 'bg-[#4A0D1B] text-[#FDF3DC] border-[#4A0D1B]'
-                    : 'bg-[#FFFFFF] text-[#5E4346] border-[#DFCCA6] hover:border-[#4A0D1B]'
+                    : 'bg-[#FFFFFF]/20 text-[#5E4346] border-[#DFCCA6] hover:border-[#4A0D1B]'
                 }`}
               >
                 {fiber}
@@ -880,20 +1063,20 @@ const featuredProducts = useMemo(
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 ">
           {curatedCatalogSelection.slice(0, 8).map((product) => {
             const isSaved = wishlistIds.includes(product.id);
             return (
               <article
                 key={product.id}
-                className="bg-[#FFFFFF] border border-[#DFCCA6] flex flex-col justify-between group hover:shadow-md transition-shadow"
+                className="bg-[#FFFFFF]/10  flex flex-col justify-between group hover:shadow-md transition-shadow"
               >
                 <div>
-                  <div className="relative aspect-[3/4] overflow-hidden bg-[#F7E8C6]">
+                  <div className="relative aspect-[3/4] overflow-hidden bg-[#F7E8C6] ">
                     <button
                       type="button"
                       onClick={() => onSelectProduct(product)}
-                      className="w-full h-full block"
+                      className="w-full h-full block "
                       aria-label={`Inspect ${product.title}`}
                     >
                       <TextileArtwork
@@ -902,7 +1085,7 @@ const featuredProducts = useMemo(
                         className="w-full h-full group-hover:scale-[1.03] transition-transform duration-200"
                       />
                     </button>
-                    <span className="absolute top-3 left-3 bg-[#FDF3DC]/95 px-2 py-0.5 text-[9px] font-semibold tracking-[0.12em] uppercase text-[#4A0D1B]">
+                    <span className="absolute bottom-3 left-3 bg-[#FDF3DC]/95 px-2 py-0.5 text-[9px] font-semibold tracking-[0.12em] uppercase text-[#4A0D1B]">
                       {product.originBadge}
                     </span>
                     <button
@@ -956,7 +1139,7 @@ const featuredProducts = useMemo(
 
       {/* 6. PROMOTIONAL OFFERS & DISCOUNT PRIVILEGES (EXACT PDF DISCOUNTS) */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="bg-[#4A0D1B] text-[#FDF3DC] border-2 border-[#B5832C] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch dark-surface">
+        <div className="bg-[#4A0D1B] text-[#FDF3DC] border-2 border-[#B5832C] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch dark-surface rounded-lg">
           <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-4">
             <div className="flex items-center gap-2.5 text-[10px] font-semibold tracking-[0.22em] uppercase text-[#E5C37A]">
               <LotusMotif className="w-5 h-3.5" color="#E5C37A" accentColor="#D87277" />
@@ -1029,7 +1212,7 @@ const featuredProducts = useMemo(
           {LOOKBOOKS.map((book) => (
             <article
               key={book.id}
-              className="bg-[#FFFFFF] border border-[#DFCCA6] flex flex-col overflow-hidden group"
+              className="bg-[#FFFFFF]/30 border border-[#DFCCA6] flex flex-col overflow-hidden group rounded-lg"
             >
               <div className="relative aspect-[16/10] overflow-hidden">
                 <TextileArtwork
@@ -1065,259 +1248,15 @@ const featuredProducts = useMemo(
         </div>
       </section>
 
-      {/* 8. INTERACTIVE 12-STATE SAREE MAP OF INDIA */}
-      <section aria-labelledby="cartography-heading" className="bg-[#F7E8C6]/70 border-y border-[#DFCCA6] py-14 sm:py-16">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-8">
-            <div className="flex justify-center mb-2">
-              <LotusMotif className="w-8 h-5" color="#4A0D1B" accentColor="#B5832C" />
-            </div>
-            <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#7D5718] mb-1.5">
-              INDIAN STATE-WISE TRADITIONAL SAREES
-            </p>
-            <h2 id="cartography-heading" className="font-serif text-3xl sm:text-4xl text-[#4A0D1B]">
-              12 Regional Saree Traditions Across India
-            </h2>
-            <p className="text-xs sm:text-sm text-[#5E4346] mt-2">
-              Select any state or weave on the interactive map to explore its heritage saree and jump directly to that category on our Shop Collections page.
-            </p>
-          </div>
+     
 
-          <div
-            role="tablist"
-            aria-label="Indian Regions"
-            className="flex flex-wrap justify-center gap-2 mb-8"
-          >
-            {CORRIDOR_REGIONS.map((region) => {
-              const isSelected = region.id === activeCorridorId;
-              return (
-                <button
-                  key={region.id}
-                  role="tab"
-                  aria-selected={isSelected}
-                  type="button"
-                  onClick={() => handleSelectCorridorTab(region.id)}
-                  className={`px-4 py-2 text-[10px] font-semibold tracking-[0.12em] uppercase border transition-colors min-h-[38px] ${
-                    isSelected
-                      ? 'bg-[#4A0D1B] text-[#FDF3DC] border-[#4A0D1B]'
-                      : 'bg-[#FFFFFF] text-[#5E4346] border-[#DFCCA6] hover:border-[#4A0D1B]'
-                  }`}
-                >
-                  {region.tabLabel}
-                </button>
-              );
-            })}
-          </div>
 
-          <div className="bg-[#FFFFFF] border border-[#DFCCA6] p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-6 flex flex-col">
-              <div className="flex items-center justify-between text-[10px] font-mono text-[#5E4346] mb-2">
-                <span className="font-sans font-semibold tracking-[0.14em] uppercase text-[#7D5718]">
-                  INTERACTIVE SAREE MAP OF INDIA
-                </span>
-                <span>{activeHotspot.coordinates}</span>
-              </div>
-              <InteractiveSareeMap
-                activeHotspotId={activeHotspot.id}
-                activeCorridorId={activeCorridorId}
-                onPreviewHotspot={handlePreviewHotspot}
-                onSelectSareeCategory={onSelectMapCategory}
-                productCounts={mapProductCounts}
-              />
-            </div>
+      
 
-            <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-semibold tracking-[0.14em] uppercase">
-                  <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 bg-[#4A0D1B] text-[#FDF3DC]">
-                      {activeHotspot.state.toUpperCase()}
-                    </span>
-                    <span className="text-[#7D5718]">{activeHotspot.corridorLabel}</span>
-                  </div>
-                  <span className="font-mono text-[10px] text-[#5E4346]">
-                    {activeMapProducts.length} AVAILABLE · FREE SIZE
-                  </span>
-                </div>
 
-                <div>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-[#241214]">
-                    {activeHotspot.state}: {activeHotspot.sareeName}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#5E4346] mt-2">
-                    {activeHotspot.description}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                  <div className="bg-[#FDF3DC] border border-[#DFCCA6] p-3">
-                    <p className="text-[9px] font-semibold tracking-[0.14em] uppercase text-[#7D5718]">
-                      PRIMARY FIBER
-                    </p>
-                    <p className="text-xs font-semibold text-[#241214] mt-1">
-                      {activeHotspot.primaryFiber}
-                    </p>
-                  </div>
-                  <div className="bg-[#FDF3DC] border border-[#DFCCA6] p-3">
-                    <p className="text-[9px] font-semibold tracking-[0.14em] uppercase text-[#7D5718]">
-                      WEAVE &amp; TECHNIQUE
-                    </p>
-                    <p className="text-xs font-semibold text-[#241214] mt-1">
-                      {activeHotspot.loomMechanism}
-                    </p>
-                  </div>
-                </div>
-
-                {activeMapProducts.length > 0 && (
-                  <div className="pt-2 space-y-2.5">
-                    <p className="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#7D5718]">
-                      FEATURED IN {activeHotspot.state.toUpperCase()}
-                    </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {activeMapProducts.slice(0, 2).map((item) => (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => onSelectProduct(item)}
-                          className="flex items-center gap-3 p-2.5 bg-[#FDF3DC]/65 hover:bg-[#FDF3DC] border border-[#DFCCA6] hover:border-[#4A0D1B] text-left transition-colors group"
-                        >
-                          <div className="w-12 h-14 shrink-0 overflow-hidden bg-[#F7E8C6] border border-[#DFCCA6]">
-                            <TextileArtwork
-                              artworkId={item.artworkId}
-                              alt={item.title}
-                              className="w-full h-full group-hover:scale-105 transition-transform"
-                            />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="font-serif text-sm text-[#241214] truncate group-hover:text-[#4A0D1B]">
-                              {item.title}
-                            </p>
-                            <p className="text-[11px] font-semibold text-[#4A0D1B] tabular-nums mt-0.5">
-                              {formatPrice(item.priceINR, currency)}
-                            </p>
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => onSelectMapCategory(activeHotspot.id)}
-                    className="inline-flex items-center gap-2.5 bg-[#4A0D1B] hover:bg-[#390914] text-[#FDF3DC] px-5 py-3 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors min-h-[44px]"
-                  >
-                    <span>
-                      SHOP {activeHotspot.sareeName.toUpperCase()}
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#E5C37A]" aria-hidden="true" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('discover', `region-${activeCorridor.id}`)}
-                    className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.14em] uppercase text-[#4A0D1B] hover:text-[#7D5718] border-b border-[#4A0D1B] pb-1"
-                  >
-                    <span>{activeCorridor.ctaLabel}</span>
-                    <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-[#FDF3DC]/70 border border-[#DFCCA6] p-4 space-y-1.5">
-                <div className="flex items-center justify-between text-[9px] font-semibold tracking-[0.14em] uppercase text-[#7D5718]">
-                  <span>{activeCorridor.corridorGuideNumber} · {activeCorridor.title}</span>
-                  <span className="font-serif italic normal-case text-[#5E4346]">
-                    {activeCorridor.established}
-                  </span>
-                </div>
-                <p className="text-xs leading-relaxed text-[#5E4346]">
-                  {activeCorridor.description}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 9. ABOUT PRIYONTOR & FOUNDER STORY (EXACT PDF NARRATIVE) */}
-      <section
-        id="about-heritage"
-        aria-labelledby="about-heading"
-        className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-10"
-      >
-        <MotifSectionDivider theme="light" showGhat />
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* About Priyontor */}
-          <div className="lg:col-span-6 bg-[#FFFFFF] border border-[#DFCCA6] p-6 sm:p-9 space-y-4">
-            <div className="flex items-center justify-between gap-3">
-              <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#7D5718]">
-                {ABOUT_PRIYONTOR.heading}
-              </p>
-              <LotusMotif className="w-7 h-5" color="#4A0D1B" accentColor="#B5832C" />
-            </div>
-            <h2 id="about-heading" className="font-serif text-2xl sm:text-3xl text-[#4A0D1B]">
-              {ABOUT_PRIYONTOR.leadTagline}
-            </h2>
-            <div className="space-y-3 text-xs sm:text-sm leading-relaxed text-[#5E4346]">
-              {ABOUT_PRIYONTOR.paragraphs.map((para, i) => (
-                <p
-                  key={i}
-                  className={
-                    i === ABOUT_PRIYONTOR.paragraphs.length - 1
-                      ? 'font-serif italic text-base text-[#4A0D1B] pt-1 font-medium'
-                      : ''
-                  }
-                >
-                  {para}
-                </p>
-              ))}
-            </div>
-          </div>
-
-          {/* Founder Story: The Woman Behind Priyontor */}
-          <div className="lg:col-span-6 bg-[#4A0D1B] text-[#FDF3DC] border-2 border-[#B5832C] p-6 sm:p-9 space-y-4 flex flex-col justify-between dark-surface">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#E5C37A]">
-                  {FOUNDER_STORY.kicker}
-                </p>
-                <BenarasGhatMotif className="w-24 h-7" color="#E5C37A" accentColor="#D87277" />
-              </div>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#FDF3DC]">
-                {FOUNDER_STORY.title}
-              </h2>
-              <div className="space-y-3 text-xs sm:text-sm leading-relaxed text-[#E9DAC0]">
-                {FOUNDER_STORY.paragraphs.map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))}
-              </div>
-            </div>
-
-            <div className="pt-5 border-t border-[#B5832C]/40 flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs">
-                <p className="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#E5C37A]">
-                  KOLKATA STORE &amp; WHATSAPP
-                </p>
-                <p className="text-[#FDF3DC] mt-0.5">Astra Tower, Newtown, Kolkata – 700161</p>
-              </div>
-              <button
-                type="button"
-                onClick={onOpenContact}
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#B5832C] hover:bg-[#D4A44B] text-[#2F0710] text-[10px] font-bold tracking-[0.14em] uppercase min-h-[40px]"
-              >
-                <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>STORE &amp; CONTACT INFO</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 10. PATRON TESTIMONIALS */}
-      <TestimonialsSection />
+      
+      {/* 11. PATRON TESTIMONIALS */}
+      {/* <TestimonialsSection /> */}
 
       {/* 11. CONTACT FORM & NEWTOWN STORE DETAILS */}
       <ContactStoreSection
@@ -1330,28 +1269,28 @@ const featuredProducts = useMemo(
       {/* 12. WARDROBES & TRUST BAR */}
       <section
         aria-labelledby="crafted-occasion-heading"
-        className="bg-[#2F0710] text-[#FDF3DC] border-t-2 border-[#B5832C] dark-surface"
+        className="bg-transparent text-[#FDF3DC] border-t-2 border-[#B5832C] dark-surface"
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-4 space-y-3">
-              <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#E5C37A]">
+              <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#4A0D1B]">
                 WOMEN · MEN · KIDS
               </p>
               <h2
                 id="crafted-occasion-heading"
-                className="font-serif text-3xl sm:text-4xl text-[#FDF3DC] leading-[1.08]"
+                className="font-serif text-3xl sm:text-4xl text-[#4A0D1B] leading-[1.08]"
               >
                 Curated for Her, His &amp; Little Wardrobes
               </h2>
-              <p className="text-xs sm:text-sm text-[#E9DAC0] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#4A0D1B] leading-relaxed">
                 Explore Sarees, Designer Sarees, Women&apos;s Co-Ord &amp; Kurta Sets, Blouses, Mens&apos; Ethnic Punjabi, and Kids&apos; Ethnic Wear.
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => onOpenPolicyTab('size-chart')}
-                  className="inline-flex items-center gap-2 px-5 py-3 border border-[#E5C37A] hover:bg-[#E5C37A] hover:text-[#2F0710] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[42px]"
+                  className="inline-flex items-center gap-2 px-5 py-3 border border-[#E5C37A] hover:bg-[#E5C37A] hover:text-[#2F0710] text-[#4A0D1B] text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[42px]"
                 >
                   <span>VIEW SIZE CHART &amp; CARE</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1363,7 +1302,7 @@ const featuredProducts = useMemo(
               {OCCASION_PILLARS.map((pillar) => (
                 <div
                   key={pillar.tag}
-                  className="bg-[#4A0D1B]/80 border border-[#B5832C]/60 p-5 flex flex-col justify-between space-y-4"
+                  className="bg-[#4A0D1B] border border-[#B5832C]/80 p-5 flex flex-col justify-between space-y-4 rounded-lg"
                 >
                   <div className="space-y-2">
                     <p className="text-[9px] font-semibold tracking-[0.18em] uppercase text-[#E5C37A]">
@@ -1402,8 +1341,8 @@ const featuredProducts = useMemo(
               },
               {
                 icon: RefreshCw,
-                title: '7-DAY RETURN & EXCHANGE',
-                sub: 'Transparent refund & cancellation policies',
+                title: 'DOMESTIC RETURNS',
+                sub: 'Draft window: 3 days in West Bengal / 7 days elsewhere; confirmation pending',
                 action: () => onOpenPolicyTab('returns'),
               },
               {
@@ -1417,7 +1356,7 @@ const featuredProducts = useMemo(
                 key={item.title}
                 type="button"
                 onClick={item.action}
-                className="flex items-center gap-3.5 text-left p-3 bg-[#4A0D1B]/50 hover:bg-[#4A0D1B] border border-[#B5832C]/40 transition-colors"
+                className="flex items-center gap-3.5 text-left p-3 bg-[#4A0D1B] hover:bg-[#4A0D1B] border border-[#B5832C]/40 transition-colors rounded-lg"
               >
                 <div className="w-9 h-9 rounded-full border border-[#B5832C] bg-[#2F0710] flex items-center justify-center text-[#E5C37A] shrink-0">
                   <item.icon className="w-4 h-4" aria-hidden="true" />
@@ -1459,10 +1398,10 @@ const featuredProducts = useMemo(
                   <pillar.icon className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#FDF3DC]">
+                  <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#4A0D1B]">
                     {pillar.title}
                   </p>
-                  <p className="text-[11px] text-[#E9DAC0]">{pillar.sub}</p>
+                  <p className="text-[11px] text-[#4A0D1B]">{pillar.sub}</p>
                 </div>
               </div>
             ))}

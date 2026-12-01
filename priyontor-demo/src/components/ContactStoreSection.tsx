@@ -145,7 +145,7 @@ export const ContactStoreSection: React.FC<ContactStoreSectionProps> = ({
         <div
           className={`${
             compact ? '' : 'lg:col-span-5'
-          } bg-[#4A0D1B] text-[#FDF3DC] border-2 border-[#B5832C] p-6 sm:p-8 flex flex-col justify-between space-y-6 dark-surface`}
+          } bg-[#4A0D1B] text-[#FDF3DC] border-2 border-[#B5832C] p-6 sm:p-8 flex flex-col justify-between space-y-6 dark-surface rounded-lg`}
         >
           <div className="space-y-5">
             <div className="flex items-center justify-between gap-3 border-b border-[#B5832C]/40 pb-4">
@@ -254,7 +254,7 @@ export const ContactStoreSection: React.FC<ContactStoreSectionProps> = ({
         <div
           className={`${
             compact ? '' : 'lg:col-span-7'
-          } bg-[#FFFFFF] border border-[#DFCCA6] p-6 sm:p-8 flex flex-col justify-between`}
+          } bg-[#FFFFFF/50] border border-[#DFCCA6] p-6 sm:p-8 flex flex-col justify-between rounded-lg`}
         >
           {receipt ? (
             <div className="my-auto py-6 space-y-5">
@@ -390,7 +390,7 @@ export const ContactStoreSection: React.FC<ContactStoreSectionProps> = ({
                     className="w-full bg-[#FDF3DC]/45 border border-[#DFCCA6] focus:border-[#4A0D1B] focus:outline-none px-3.5 py-2.5 text-sm text-[#241214] min-h-[44px]"
                   >
                     {INQUIRY_TOPICS.map((item) => (
-                      <option key={item} value={item}>
+                      <option key={item} value={item} className="">
                         {item}
                       </option>
                     ))}
@@ -443,7 +443,7 @@ export const ContactStoreSection: React.FC<ContactStoreSectionProps> = ({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#4A0D1B] hover:bg-[#2F0710] disabled:opacity-60 text-[#FDF3DC] text-[11px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[46px] shrink-0"
+                  className="rounded-lg cursor-pointer inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#4A0D1B] hover:bg-[#2F0710] disabled:opacity-60 text-[#FDF3DC] text-[11px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[46px] shrink-0"
                 >
                   <Send className="w-3.5 h-3.5 text-[#E5C37A]" aria-hidden="true" />
                   <span>{submitting ? 'SENDING...' : 'SUBMIT ENQUIRY'}</span>

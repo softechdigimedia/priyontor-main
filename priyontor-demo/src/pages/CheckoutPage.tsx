@@ -58,24 +58,24 @@ const SHIPPING_OPTIONS: {
 }[] = [
   {
     id: 'india-courier',
-    title: 'India Insured Courier Delivery',
-    eta: '4–7 Business Days',
-    detail: 'Dispatched from our Newtown, Kolkata store across all Indian cities and states.',
+    title: 'India Courier Delivery',
+    eta: 'Estimated 3–10 business days after dispatch',
+    detail: 'Ready-to-ship orders are dispatched within 2–3 business days. Delivery timing depends on the destination. Domestic courier charges are awaiting confirmation and will be communicated before payment.',
     feeINR: 0,
   },
   {
     id: 'worldwide-courier',
-    title: 'Worldwide Insured Air Delivery',
-    eta: '7–14 Business Days',
+    title: 'Worldwide Courier Delivery',
+    eta: 'Estimated 10–25 business days after dispatch',
     detail:
-      'Tracked international dispatch from Kolkata to UK, USA, UAE, Europe & global destinations (Complimentary on ₹20,000+).',
-    feeINR: 1500,
+      'International delivery is subject to destination customs clearance. Courier partner and shipping charges are awaiting confirmation; import duties and local taxes may be payable by the recipient.',
+    feeINR: 0,
   },
   {
     id: 'kolkata-store-pickup',
     title: 'Newtown, Kolkata Store Pick-Up',
-    eta: 'Ready in 48 Hours',
-    detail: `Collect from ${BRAND_INFO.storeAddress} (10% discount on 1st physical store purchase).`,
+    eta: 'Collection by prior arrangement',
+    detail: `Please contact the store to arrange collection at ${BRAND_INFO.storeAddress}.`,
     feeINR: 0,
   },
 ];
@@ -182,8 +182,9 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
   const selectedShipping =
     SHIPPING_OPTIONS.find((opt) => opt.id === shippingMethod) ?? SHIPPING_OPTIONS[0];
-  const shippingFeeINR =
-    shippingMethod === 'worldwide-courier' && qualifiesBulkDiscount ? 0 : selectedShipping.feeINR;
+  // Courier rates are explicitly unconfirmed in the supplied requirements PDF.
+  // Never invent a charge or advertise an unconfirmed complimentary-shipping offer.
+  const shippingFeeINR = selectedShipping.feeINR;
 
   const totalINR = Math.max(0, subtotalINR - discountAmountINR + shippingFeeINR);
 
@@ -467,9 +468,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               <div className="flex justify-between text-[#5E4346]">
                 <span>{confirmedOrder.shippingLabel}</span>
                 <span className="tabular-nums font-semibold text-[#164A37]">
-                  {confirmedOrder.shippingFeeINR === 0
-                    ? 'COMPLIMENTARY'
-                    : formatPrice(confirmedOrder.shippingFeeINR, currency)}
+                  {formatPrice(confirmedOrder.shippingFeeINR, currency)}
                 </span>
               </div>
               <div className="pt-3 border-t border-[#DFCCA6] flex items-center justify-between">
@@ -902,8 +901,6 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                   <div className="space-y-3">
                     {SHIPPING_OPTIONS.map((opt) => {
                       const active = shippingMethod === opt.id;
-                      const effectiveFee =
-                        opt.id === 'worldwide-courier' && qualifiesBulkDiscount ? 0 : opt.feeINR;
                       return (
                         <label
                           key={opt.id}
@@ -927,9 +924,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                                 {opt.title}
                               </span>
                               <span className="text-xs font-semibold tabular-nums text-[#164A37]">
-                                {effectiveFee === 0
-                                  ? 'COMPLIMENTARY'
-                                  : `+${formatPrice(effectiveFee, currency)}`}
+                                {opt.id === 'kolkata-store-pickup' ? 'NO COURIER FEE' : 'RATE TO BE CONFIRMED'}
                               </span>
                             </div>
                             <p className="text-[11px] font-semibold text-[#7D5718] mt-0.5">
@@ -1341,13 +1336,18 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                 <div className="flex justify-between text-[#5E4346]">
                   <span>{selectedShipping.title}</span>
                   <span className="font-semibold text-[#164A37] tabular-nums">
-                    {shippingFeeINR === 0 ? 'COMPLIMENTARY' : formatPrice(shippingFeeINR, currency)}
+                    {shippingMethod === 'kolkata-store-pickup' ? 'COLLECTION' : 'TO BE CONFIRMED'}
                   </span>
                 </div>
                 <div className="flex justify-between text-[#5E4346]">
                   <span>GST ({BRAND_INFO.gstNumber})</span>
                   <span className="text-[#241214]">Included</span>
                 </div>
+                {shippingMethod !== 'kolkata-store-pickup' && (
+                  <p className="text-[10px] leading-relaxed text-[#7D5718] bg-[#FDF3DC] border border-[#DFCCA6] p-2">
+                    Courier rates are pending confirmation. The amount shown below excludes shipping and is not a final payable total; PRIYONTOR will confirm the delivery charge before payment.
+                  </p>
+                )}
                 <div className="pt-2.5 border-t border-[#DFCCA6] flex items-center justify-between">
                   <span className="text-xs font-semibold tracking-[0.14em] uppercase text-[#241214]">
                     ORDER TOTAL
@@ -1359,7 +1359,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                 {!qualifiesBulkDiscount && subtotalINR > 0 && (
                   <p className="text-[11px] text-[#7D5718]">
                     Add {formatPrice(BRAND_INFO.bulkThresholdINR - subtotalINR, currency)} more to
-                    unlock <strong>10% Off ₹20,000+</strong> &amp; complimentary worldwide courier.
+                    unlock <strong>10% off purchases of ₹20,000 and above</strong>.
                   </p>
                 )}
               </div>
@@ -1368,7 +1368,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               <div className="space-y-2 text-[11px] text-[#5E4346] pt-1">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-[#7D5718] shrink-0" aria-hidden="true" />
-                  <span>UPI &amp; Card Payments Only · 7-Day Return &amp; Exchange</span>
+                  <span>UPI &amp; Card Payments Only · Domestic return window subject to confirmation</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-[#7D5718] shrink-0" aria-hidden="true" />

@@ -24,7 +24,7 @@ export const TestimonialsSection: React.FC = () => {
     <section
       id="patron-testimonials"
       aria-labelledby="testimonials-heading"
-      className="bg-[#F7E8C6]/65 border-y border-[#DFCCA6] py-14 sm:py-16"
+      className="bg-transparent py-14 sm:py-16"
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Header Row */}
@@ -49,18 +49,18 @@ export const TestimonialsSection: React.FC = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 shrink-0">
-            <div className="bg-[#FFFFFF] border border-[#DFCCA6] px-4 py-3 flex items-center gap-3">
+            <div className="bg-[#4A0D1B] border border-[#DFCCA6] px-4 py-3 flex items-center gap-3">
               <div className="flex items-center gap-0.5 text-[#B5832C]" aria-label="Rated 5 out of 5">
                 {[0, 1, 2, 3, 4].map((idx) => (
                   <Star key={idx} className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
                 ))}
               </div>
               <div className="text-xs">
-                <span className="font-serif font-semibold text-[#241214] tabular-nums">5.0</span>
+                <span className="font-serif font-semibold text-white tabular-nums">5.0</span>
                 <span className="text-[#5E4346] mx-1.5" aria-hidden="true">
                   ·
                 </span>
-                <span className="text-[#5E4346] tabular-nums">
+                <span className="text-white tabular-nums">
                   {PATRON_TESTIMONIALS.length} Verified Patron Stories
                 </span>
               </div>
@@ -72,7 +72,7 @@ export const TestimonialsSection: React.FC = () => {
         <div
           role="tablist"
           aria-label="Filter patron testimonials"
-          className="flex flex-wrap items-center gap-2"
+          className="flex flex-wrap items-center gap-2 "
         >
           {FILTER_TABS.map((tab) => {
             const active = activeFilter === tab.id;
@@ -83,10 +83,10 @@ export const TestimonialsSection: React.FC = () => {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveFilter(tab.id)}
-                className={`px-4 py-2 text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase border transition-colors whitespace-nowrap shrink-0 min-h-[40px] ${
+                className={`cursor-pointer rounded-lg px-4 py-2 text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase border transition-colors whitespace-nowrap shrink-0 min-h-[40px] ${
                   active
                     ? 'bg-[#4A0D1B] text-[#FDF3DC] border-[#4A0D1B]'
-                    : 'bg-[#FFFFFF] text-[#5E4346] border-[#DFCCA6] hover:border-[#4A0D1B] hover:text-[#241214]'
+                    : 'bg-[#FFFFFF/60] text-[#5E4346] border-[#DFCCA6] hover:border-[#4A0D1B] hover:text-[#241214]'
                 }`}
               >
                 {tab.label}
@@ -96,11 +96,11 @@ export const TestimonialsSection: React.FC = () => {
         </div>
 
         {/* Testimonial Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ">
           {visibleTestimonials.map((item) => (
             <article
               key={item.id}
-              className="bg-[#FFFFFF] border border-[#DFCCA6] p-6 sm:p-7 flex flex-col justify-between space-y-5 transition-colors hover:border-[#B5832C]"
+              className="rounded-lg bg-[#FFFFFF/50] border border-[#DFCCA6] p-6 sm:p-7 flex flex-col justify-between space-y-5 transition-colors hover:border-[#B5832C]"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2">
@@ -116,7 +116,7 @@ export const TestimonialsSection: React.FC = () => {
                       />
                     ))}
                   </div>
-                  <Quote className="w-4 h-4 text-[#D8A7A7]" aria-hidden="true" />
+                  <Quote className="w-4 h-4 text-[#4A0D1B]" aria-hidden="true" />
                 </div>
 
                 <blockquote className="text-xs sm:text-sm text-[#241214] leading-relaxed font-normal">

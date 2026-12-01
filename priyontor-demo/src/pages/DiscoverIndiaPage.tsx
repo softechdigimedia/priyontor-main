@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Eye, Pause, Play, Volume2 } from 'lucide-react';
 import { DISCOVER_PINS, PRODUCTS, SAREE_MAP_HOTSPOTS, formatPrice } from '../data/archiveData';
-import { BRAND_INFO, PolicyEntry } from '../data/priyontorInfo';
+import { BRAND_INFO, PolicyEntry, TEXTILE_MATERIALS_BY_REGION } from '../data/priyontorInfo';
 import { CurrencyCode, Product, SareeMapCategoryId } from '../types/archive';
 import { BenarasGhatMotif, LotusMotif } from '../components/HeritageMotifs';
 import { IndiaMapSvg } from '../components/IndiaMapSvg';
@@ -410,6 +410,32 @@ export const DiscoverIndiaPage: React.FC<DiscoverIndiaPageProps> = ({
                 SIZE CHART &amp; CARE
               </button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Textile and fabric specifications supplied in the requirements PDF */}
+      <section aria-labelledby="textile-materials-heading" className="bg-[#4A0D1B] text-[#FDF3DC] border-y-2 border-[#B5832C] dark-surface">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-7">
+          <div className="max-w-3xl space-y-2">
+            <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#E5C37A]">FABRIC &amp; MATERIAL DIRECTORY</p>
+            <h2 id="textile-materials-heading" className="font-serif text-3xl sm:text-4xl">The Textures of Indian Heritage</h2>
+            <p className="text-xs sm:text-sm leading-relaxed text-[#E9DAC0]">Explore the fabric and craft traditions listed for PRIYONTOR’s state-wise saree collection.</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {TEXTILE_MATERIALS_BY_REGION.map((entry, index) => (
+              <article key={entry.region} className="border border-[#B5832C]/55 bg-[#2F0710]/65 p-4 sm:p-5 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-serif text-lg text-[#FDF3DC]">{entry.region}</h3>
+                  <span className="text-[9px] font-mono text-[#E5C37A]">{String(index + 1).padStart(2, '0')}</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {entry.materials.map((material) => (
+                    <span key={material} className="px-2.5 py-1 bg-[#FDF3DC]/10 border border-[#E5C37A]/25 text-[10px] leading-relaxed text-[#E9DAC0]">{material}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

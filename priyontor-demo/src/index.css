@@ -91,3 +91,210 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+
+
+/* Scalloped Mughal/Rajasthani jharokha silhouette, inspired by the supplied window reference. */
+.jharokha-frame,
+.jharokha-inner,
+.jharokha-panel {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 1000' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M8 1000V535 C8 490 28 463 62 438 C28 405 20 365 43 331 C8 292 14 244 57 211 C30 164 55 112 119 105 C127 48 184 20 239 57 C263 22 282 9 300 0 C318 9 337 22 361 57 C416 20 473 48 481 105 C545 112 570 164 543 211 C586 244 592 292 557 331 C580 365 572 405 538 438 C572 463 592 490 592 535 V1000 Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 1000' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M8 1000V535 C8 490 28 463 62 438 C28 405 20 365 43 331 C8 292 14 244 57 211 C30 164 55 112 119 105 C127 48 184 20 239 57 C263 22 282 9 300 0 C318 9 337 22 361 57 C416 20 473 48 481 105 C545 112 570 164 543 211 C586 244 592 292 557 331 C580 365 572 405 538 438 C572 463 592 490 592 535 V1000 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.jharokha-panel {
+  border-radius: 0;
+}
+
+.jharokha-frame {
+  isolation: isolate;
+}
+
+.shop-category-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 900px;
+}
+
+.shop-category-grid {
+  contain: layout paint;
+}
+
+.shop-category-card {
+  contain: layout paint;
+  transform: translateZ(0);
+  transition: border-color 140ms ease;
+}
+
+.shop-category-card img {
+  display: block;
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-category-card { transition: none; }
+}
+
+/* PRIYONTOR signature damask canvas: subtle enough to keep product imagery readable. */
+html {
+  min-width: 320px;
+  background: #f8f0df;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: clip;
+  /* background-color: #f8f0df; */
+  background-image:
+    linear-gradient(rgba(253, 243, 220, 0.30), rgba(253, 243, 220, 0.30)),
+    url('/images/priyontor-damask-background.webp');
+
+  background-repeat: repeat;
+  background-size: auto, 900px auto;
+  background-position: center top;
+  background-attachment: fixed;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+img, video, canvas, svg {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, [role='button'], a {
+  touch-action: manipulation;
+}
+
+input, select, textarea, button {
+  font: inherit;
+}
+
+/* Avoid layout shifts and accidental page-wide horizontal scrolling. */
+*, *::before, *::after { box-sizing: border-box; }
+main, section, header, footer, nav { min-width: 0; }
+
+@media (max-width: 767px) {
+  html { scroll-padding-top: 76px; }
+  body {
+    background-size: auto, 620px auto;
+    background-attachment: scroll;
+  }
+
+  #root { overflow-x: clip; }
+
+  main > section,
+  main > div > section {
+    max-width: 100%;
+  }
+
+  /* Fluid content gutters on compact phones. */
+  .max-w-\[1400px\] {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Keep cards and product media within the viewport. */
+  .shop-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .shop-category-card {
+    min-width: 0;
+    transform: none;
+  }
+
+  .jharokha-frame {
+    max-width: min(100%, 340px);
+    margin-inline: auto;
+  }
+
+  /* Mobile-friendly touch targets and readable form controls. */
+  button, [role='button'], input, select, textarea {
+    max-width: 100%;
+  }
+
+  input, select, textarea {
+    font-size: 16px;
+  }
+
+  .fixed.bottom-5.right-5 {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+  }
+
+  .fixed.bottom-5.right-5 > div {
+    width: fit-content;
+    max-width: 100%;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .shop-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .jharokha-frame {
+    max-width: min(88vw, 320px);
+  }
+}
+
+@media (hover: none) {
+  .shop-category-card:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body { background-attachment: scroll; }
+}
+
+/* Layout recovery + persistent damask canvas */
+html, body, #root { min-height: 100%; }
+body {
+  /* background-color: #f8f0df !important; */
+  background-image: linear-gradient(rgba(255,250,239,.22), rgba(255,250,239,.22)), url('/images/priyontor-damask-background.webp') !important;
+  background-repeat: repeat !important;
+  background-size: auto, min(100vw, 1120px) auto !important;
+  background-position: center top !important;
+  background-attachment: scroll !important;
+}
+.storefront-shell { background: transparent !important; min-height: 100vh; }
+.site-header-shell { background: rgba(253,243,220,.88); width: 100%; position: relative; z-index: 41; }
+.brand-row { width: min(100%, 1400px); min-height: 112px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px clamp(16px, 3vw, 40px); }
+.brand-logo-img { display: block; width: auto !important; height: clamp(76px, 9vw, 116px) !important; max-width: min(34vw, 300px) !important; object-fit: contain; }
+.site-header-shell button { cursor: pointer; }
+.site-header-shell > header { width: 100%; }
+#main-content { width: 100%; min-width: 0; }
+#main-content > * { min-width: 0; }
+@media (max-width: 767px) {
+  .brand-row { min-height: 82px; padding: 8px 14px; gap: 8px; }
+  .brand-logo-img { height: 72px !important; max-width: 48vw !important; }
+  .site-header-shell .brand-row > div:last-child { gap: 6px; }
+  body { background-size: auto, 720px auto !important; }
+}
+@media (max-width: 380px) {
+  .brand-logo-img { height: 62px !important; max-width: 44vw !important; }
+}

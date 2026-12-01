@@ -48,7 +48,7 @@ export const Footer: React.FC<FooterProps> = ({
               <img
                 src="/assets/loadsrceen.png"
                 alt="PRIYONTOR Logo"
-                className="h-24 w-auto object-contain [mask-image:radial-gradient(ellipse_at_center,black_82%,transparent_100%)]"
+                className="h-14 w-30 object-contain [mask-image:radial-gradient(ellipse_at_center,black_82%,transparent_100%)]"
               />
             </div>
            
@@ -164,7 +164,16 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={() => onOpenPolicyTab('refund')}
                   className="hover:text-[#E5C37A] transition-colors text-left"
                 >
-                  Refund &amp; Cancellation Policy
+                  Refund Policy
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onOpenPolicyTab('cancellation')}
+                  className="hover:text-[#E5C37A] transition-colors text-left"
+                >
+                  Cancellation Policy
                 </button>
               </li>
               <li>
@@ -217,7 +226,7 @@ export const Footer: React.FC<FooterProps> = ({
               </p>
             </div>
 
-            <form onSubmit={handleJoin} className="flex gap-0 pt-1">
+            <form onSubmit={handleJoin} className="flex gap-2 pt-1">
               <label htmlFor="footer-newsletter" className="sr-only">
                 Email address for Priyontor updates
               </label>
@@ -231,12 +240,12 @@ export const Footer: React.FC<FooterProps> = ({
                   setJoined(false);
                 }}
                 placeholder="Your email for festive updates"
-                className="flex-1 min-w-0 bg-[#4A0D1B] border border-[#B5832C]/60 px-3 py-2.5 text-xs text-[#FDF3DC] placeholder:text-[#DFCCA6]/70 min-h-[42px]"
+                className="flex-1 min-w-0 bg-[#4A0D1B] border border-[#B5832C]/60 px-3 py-2.5 text-xs text-[#FDF3DC] placeholder:text-[#DFCCA6]/70 min-h-[42px] font-semibold focus:outline-none focus:ring-2 focus:ring-[#D4A44B] focus:border-[#D4A44B] transition-colors rounded-lg"
               />
               <button
                 type="submit"
                 aria-label="Subscribe to newsletter"
-                className="bg-[#B5832C] hover:bg-[#D4A44B] text-[#2F0710] px-4 flex items-center justify-center transition-colors min-h-[42px]"
+                className="bg-[#B5832C] hover:bg-[#D4A44B] text-[#2F0710] px-4 flex items-center justify-center transition-colors min-h-[42px] rounded-lg cursor-pointer"
               >
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>

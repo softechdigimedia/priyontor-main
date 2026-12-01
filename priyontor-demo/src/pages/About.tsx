@@ -1,0 +1,160 @@
+
+import React from 'react';
+import { MapPin } from 'lucide-react';
+
+import {
+  LotusMotif,
+  BenarasGhatMotif,
+  MotifSectionDivider,
+} from '../components/HeritageMotifs';
+
+import {
+  ABOUT_PRIYONTOR,
+
+  FOUNDER_STORY,
+  PRIYONTOR_TEAM,
+
+} from '../data/priyontorInfo';
+
+interface AboutProps {
+  onOpenContact: () => void;
+}
+
+export const AboutPage: React.FC<AboutProps> = ({
+  onOpenContact,
+}) => {
+  return (
+    <main className="flex-1 bg-[#FDF3DC]">
+      <section
+        id="about-heritage"
+        aria-labelledby="about-heading"
+        className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-10"
+      >
+        <MotifSectionDivider theme="light" showGhat />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+          {/* About Priyontor */}
+          <div className="lg:col-span-6 bg-[#FFFFFF]/30 rounded-lg border border-[#DFCCA6] p-6 sm:p-9 space-y-4">
+
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#7D5718]">
+                {ABOUT_PRIYONTOR.heading}
+              </p>
+
+              <LotusMotif
+                className="w-7 h-5"
+                color="#4A0D1B"
+                accentColor="#B5832C"
+              />
+            </div>
+
+            <h2
+              id="about-heading"
+              className="font-serif text-2xl sm:text-3xl text-[#4A0D1B]"
+            >
+              {ABOUT_PRIYONTOR.leadTagline}
+            </h2>
+
+            <div className="space-y-3 text-xs sm:text-sm leading-relaxed text-[#5E4346]">
+              {ABOUT_PRIYONTOR.paragraphs.map((para, i) => (
+                <p
+                  key={i}
+                  className={
+                    i === ABOUT_PRIYONTOR.paragraphs.length - 1
+                      ? 'font-serif italic text-base text-[#4A0D1B] pt-1 font-medium'
+                      : ''
+                  }
+                >
+                  {para}
+                </p>
+              ))}
+            </div>
+          </div>
+
+          {/* Founder Story */}
+          <div className="lg:col-span-6 bg-[#4A0D1B] text-[#FDF3DC] border-2 border-[#B5832C] p-6 sm:p-9 space-y-4 flex flex-col justify-between dark-surface rounded-lg">
+
+            <div className="space-y-4">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#E5C37A]">
+                  {FOUNDER_STORY.kicker}
+                </p>
+
+                <BenarasGhatMotif
+                  className="w-24 h-7"
+                  color="#E5C37A"
+                  accentColor="#D87277"
+                />
+              </div>
+
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#FDF3DC]">
+                {FOUNDER_STORY.title}
+              </h2>
+
+              <div className="space-y-3 text-xs sm:text-sm leading-relaxed text-[#E9DAC0]">
+                {FOUNDER_STORY.paragraphs.map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
+              </div>
+            </div>
+
+            {/* Store and Contact */}
+            <div className="pt-5 border-t border-[#B5832C]/40 flex flex-wrap items-center justify-between gap-3">
+
+              <div className="text-xs">
+                <p className="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#E5C37A]">
+                  KOLKATA STORE &amp; WHATSAPP
+                </p>
+
+                <p className="text-[#FDF3DC] mt-0.5">
+                  Astra Tower, Newtown, Kolkata – 700161
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={onOpenContact}
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#B5832C] hover:bg-[#D4A44B] text-[#2F0710] text-[10px] font-bold tracking-[0.14em] uppercase min-h-[40px] transition-colors"
+              >
+                <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>STORE &amp; CONTACT INFO</span>
+              </button>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section aria-labelledby="team-heading" className="bg-transparent ">
+              <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-8">
+                <div className="text-center max-w-3xl mx-auto space-y-3">
+                  <LotusMotif className="w-9 h-6 mx-auto" color="#4A0D1B" accentColor="#B5832C" />
+                  <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#7D5718]">THE PEOPLE BEHIND THE VISION</p>
+                  <h2 id="team-heading" className="font-serif text-3xl sm:text-4xl text-[#4A0D1B]">Meet Our Team</h2>
+                  <p className="text-xs sm:text-sm text-[#5E4346] leading-relaxed">Driven by expertise, guided by innovation, and united by a vision to create meaningful business opportunities across borders.</p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                  {PRIYONTOR_TEAM.map((member, index) => (
+                    <article key={member.name} className="rounded-lg border border-[#DFCCA6] p-5 sm:p-6 flex flex-col gap-4">
+                      <div className="flex items-center justify-between">
+                        <span className="font-serif text-3xl text-[#B5832C]/70">0{index + 1}</span>
+                        {index % 2 === 0
+                          ? <LotusMotif className="w-7 h-5" color="#4A0D1B" accentColor="#B5832C" />
+                          : <BenarasGhatMotif className="w-16 h-5" color="#4A0D1B" accentColor="#B5832C" />}
+                      </div>
+                      <div className="space-y-1">
+                        <h3 className="font-serif text-xl text-[#4A0D1B]">{member.name}</h3>
+                        <p className="text-[9px] leading-relaxed font-semibold tracking-[0.12em] uppercase text-[#8B6427]">{member.role}</p>
+                      </div>
+                      <p className="text-xs leading-relaxed text-[#5E4346]">{member.bio}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+      
+    </main>
+  );
+};

@@ -1,7 +1,6 @@
 import React from 'react';
-import { ArrowRight, MapPin } from 'lucide-react';
 import { SAREE_MAP_HOTSPOTS } from '../data/archiveData';
-import { SareeMapCategoryId, SareeMapHotspot } from '../types/archive';
+import { SareeMapCategoryId } from '../types/archive';
 
 interface InteractiveSareeMapProps {
   activeHotspotId: SareeMapCategoryId;
@@ -21,9 +20,6 @@ export const InteractiveSareeMap: React.FC<InteractiveSareeMapProps> = ({
   onSelectSareeCategory,
   productCounts,
 }) => {
-  const activeHotspot: SareeMapHotspot =
-    SAREE_MAP_HOTSPOTS.find((h) => h.id === activeHotspotId) ?? SAREE_MAP_HOTSPOTS[6];
-
   return (
     <div className="space-y-3">
       {/* Interactive Saree Map Canvas */}
@@ -108,82 +104,83 @@ export const InteractiveSareeMap: React.FC<InteractiveSareeMapProps> = ({
           );
         })}
       </div>
+    </div>
+  );
+};
 
-      {/* Textile image directory supplied for every state / craft in the asset pack */}
-      <div className="bg-[#FFFFFF] border border-[#DFCCA6] p-3 sm:p-4 space-y-3">
-        <div className="flex items-end justify-between gap-3">
-          <div>
-            <p className="text-[9px] tracking-[0.16em] uppercase font-semibold text-[#7D5718]">Explore by region</p>
-            <h3 className="font-serif text-lg text-[#4A0D1B]">Textiles across India</h3>
-          </div>
-          <span className="text-[9px] text-[#5E4346]">14 textile references · 12 map locations</span>
+/* -------------------------------------------------------------------------- */
+/* Textile image directory: moved out of InteractiveSareeMap so the section    */
+/* can render it as its own full-width row. Same data, same click behavior.    */
+/* -------------------------------------------------------------------------- */
+
+const TEXTILE_REFERENCES: { label: string; craft: string; image: string; id: string }[] = [
+  { label: 'Andhra Pradesh', craft: 'Mangalgiri', image: 'andhra-pradesh-mangalgiri.webp', id: 'mangalgiri' },
+  { label: 'Uttar Pradesh', craft: 'Banarasi', image: 'benaras-up.webp', id: 'banarasi' },
+  { label: 'Bihar', craft: 'Bhagalpur Ghicha Tussar', image: 'bhagalpur-ghicha-tussar.webp', id: 'bhagalpuri' },
+  { label: 'Gujarat', craft: 'Ajrakh', image: 'gujarat-ajrakh.webp', id: 'ajrakh' },
+  { label: 'Jammu & Kashmir', craft: 'Aari', image: 'kashmir-aari.webp', id: 'kani-ari' },
+  { label: 'Jammu & Kashmir', craft: 'Kani', image: 'kashmir-kani.webp', id: 'kani-ari' },
+  { label: 'Uttar Pradesh', craft: 'Lucknow Chikankari', image: 'lucknow-chkiankari.webp', id: 'chikankari' },
+  { label: 'Madhya Pradesh', craft: 'Chanderi', image: 'madhya-pradesh-chanderi.webp', id: 'chanderi-maheshwari' },
+  { label: 'Madhya Pradesh', craft: 'Maheshwari', image: 'madhya-pradesh-maheshwari.webp', id: 'chanderi-maheshwari' },
+  { label: 'Manipur', craft: 'Moirang Phee', image: 'moirang-phee-manipur.webp', id: 'moirang-phee' },
+  { label: 'Assam', craft: 'Muga Cotton', image: 'muga-cotton-assam.webp', id: 'muga-cotton' },
+  { label: 'Telangana', craft: 'Pochampally Ikat', image: 'pochampally-ikat-telengana.webp', id: 'pochampally' },
+  { label: 'Rajasthan', craft: 'Bandhej', image: 'rajasthan-bandhej.webp', id: 'bandhej' },
+  { label: 'West Bengal', craft: 'Jamdani', image: 'west-bengal-jamdani.webp', id: 'jamdani-kantha' },
+];
+
+interface SareeTextileGridProps {
+  activeHotspotId: SareeMapCategoryId;
+  onPreviewHotspot: (id: SareeMapCategoryId) => void;
+  onSelectSareeCategory: (id: SareeMapCategoryId) => void;
+}
+
+export const SareeTextileGrid: React.FC<SareeTextileGridProps> = ({
+  activeHotspotId,
+  onPreviewHotspot,
+  onSelectSareeCategory,
+}) => {
+  return (
+    <div className="w-full bg-transparent p-3 sm:p-5 space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
+        <div>
+          <p className="text-[9px] tracking-[0.16em] uppercase font-semibold text-[#7D5718]">Explore by region</p>
+          <h3 className="font-serif text-xl sm:text-2xl text-[#4A0D1B]">Textiles across India</h3>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
-          {[
-            { label: 'Andhra Pradesh', craft: 'Mangalgiri', image: 'andhra-pradesh-mangalgiri.webp', id: 'mangalgiri' },
-            { label: 'Uttar Pradesh', craft: 'Banarasi', image: 'benaras-up.webp', id: 'banarasi' },
-            { label: 'Bihar', craft: 'Bhagalpur Ghicha Tussar', image: 'bhagalpur-ghicha-tussar.webp', id: 'bhagalpuri' },
-            { label: 'Gujarat', craft: 'Ajrakh', image: 'gujarat-ajrakh.webp', id: 'ajrakh' },
-            { label: 'Jammu & Kashmir', craft: 'Aari', image: 'kashmir-aari.webp', id: 'kani-ari' },
-            { label: 'Jammu & Kashmir', craft: 'Kani', image: 'kashmir-kani.webp', id: 'kani-ari' },
-            { label: 'Uttar Pradesh', craft: 'Lucknow Chikankari', image: 'lucknow-chkiankari.webp', id: 'chikankari' },
-            { label: 'Madhya Pradesh', craft: 'Chanderi', image: 'madhya-pradesh-chanderi.webp', id: 'chanderi-maheshwari' },
-            { label: 'Madhya Pradesh', craft: 'Maheshwari', image: 'madhya-pradesh-maheshwari.webp', id: 'chanderi-maheshwari' },
-            { label: 'Manipur', craft: 'Moirang Phee', image: 'moirang-phee-manipur.webp', id: 'moirang-phee' },
-            { label: 'Assam', craft: 'Muga Cotton', image: 'muga-cotton-assam.webp', id: 'muga-cotton' },
-            { label: 'Telangana', craft: 'Pochampally Ikat', image: 'pochampally-ikat-telengana.webp', id: 'pochampally' },
-            { label: 'Rajasthan', craft: 'Bandhej', image: 'rajasthan-bandhej.webp', id: 'bandhej' },
-            { label: 'West Bengal', craft: 'Jamdani', image: 'west-bengal-jamdani.webp', id: 'jamdani-kantha' },
-          ].map((item) => {
-            const isActive = item.id === activeHotspotId;
-            return (
-              <button key={`${item.image}`} type="button" onClick={() => onSelectSareeCategory(item.id as SareeMapCategoryId)} onMouseEnter={() => onPreviewHotspot(item.id as SareeMapCategoryId)} className={`group text-left border transition-colors overflow-hidden ${isActive ? 'border-[#4A0D1B] ring-1 ring-[#4A0D1B]' : 'border-[#DFCCA6] hover:border-[#4A0D1B]'}`}>
-                <div className="aspect-[4/3] overflow-hidden bg-[#F7E8C6]"><img src={`/assets/homepage/shop-by-state/${item.image}`} alt={`${item.label} ${item.craft}`} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" /></div>
-                <div className="px-2 py-2 bg-[#FDF3DC]"><span className="block text-[8px] uppercase tracking-[0.1em] text-[#7D5718]">{item.label}</span><span className="block text-[10px] font-semibold text-[#4A0D1B] mt-0.5">{item.craft}</span></div>
-              </button>
-            );
-          })}
-        </div>
+        <span className="text-[10px] text-[#5E4346]">14 textile references · 12 map locations</span>
       </div>
 
-      {/* Accessible Quick-Select Saree Directory (Mobile & Keyboard Friendly) */}
-      <div className="bg-[#FDF3DC] border border-[#DFCCA6] p-3 space-y-2">
-        <div className="flex items-center justify-between gap-2 text-[9px] font-semibold tracking-[0.14em] uppercase text-[#7D5718]">
-          <span className="inline-flex items-center gap-1.5">
-            <MapPin className="w-3 h-3 text-[#4A0D1B]" aria-hidden="true" />
-            <span>ACTIVE: {activeHotspot.state.toUpperCase()} · {activeHotspot.sareeName.toUpperCase()}</span>
-          </span>
-          <button
-            type="button"
-            onClick={() => onSelectSareeCategory(activeHotspot.id)}
-            className="inline-flex items-center gap-1 text-[#4A0D1B] hover:text-[#7D5718] underline underline-offset-2"
-          >
-            <span>SHOP ({productCounts[activeHotspot.id] ?? 0})</span>
-            <ArrowRight className="w-3 h-3" aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="flex flex-wrap gap-1.5" role="list" aria-label="Regional Saree Categories">
-          {SAREE_MAP_HOTSPOTS.map((hotspot) => {
-            const isActive = hotspot.id === activeHotspotId;
-            return (
-              <button
-                key={hotspot.id}
-                type="button"
-                onMouseEnter={() => onPreviewHotspot(hotspot.id)}
-                onFocus={() => onPreviewHotspot(hotspot.id)}
-                onClick={() => onSelectSareeCategory(hotspot.id)}
-                className={`px-2.5 py-1 text-[9px] font-semibold tracking-[0.1em] uppercase border transition-colors min-h-[28px] ${
-                  isActive
-                    ? 'bg-[#4A0D1B] text-[#FDF3DC] border-[#4A0D1B]'
-                    : 'bg-[#FFFFFF] text-[#5E4346] border-[#DFCCA6] hover:border-[#4A0D1B] hover:text-[#4A0D1B]'
-                }`}
-              >
-                {hotspot.sareeName}
-              </button>
-            );
-          })}
-        </div>
+      <div className="w-full grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 ">
+        {TEXTILE_REFERENCES.map((item) => {
+          const isActive = item.id === activeHotspotId;
+          return (
+            <button
+              key={item.image}
+              type="button"
+              onClick={() => onSelectSareeCategory(item.id as SareeMapCategoryId)}
+              onMouseEnter={() => onPreviewHotspot(item.id as SareeMapCategoryId)}
+              className={`group text-left border transition-colors overflow-hidden ${
+                isActive
+                  ? 'border-[#4A0D1B] ring-1 ring-[#4A0D1B]'
+                  : 'border-[#DFCCA6] hover:border-[#4A0D1B]'
+              }`}
+            >
+              <div className="aspect-[4/3] overflow-hidden bg-transparent">
+                <img
+                  src={`/assets/homepage/shop-by-state/${item.image}`}
+                  alt={`${item.label} ${item.craft}`}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div className="px-2.5 py-2.5 bg-[#FDF3DC]">
+                <span className="block text-[9px] uppercase tracking-[0.1em] text-[#7D5718]">{item.label}</span>
+                <span className="block text-[11px] font-semibold text-[#4A0D1B] mt-0.5">{item.craft}</span>
+              </div>
+            </button>
+          );
+        })}
       </div>
     </div>
   );

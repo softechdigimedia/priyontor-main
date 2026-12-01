@@ -58,12 +58,12 @@ export const Header: React.FC<HeaderProps> = ({
       active: currentPage === 'discover',
       action: () => onNavigate('discover'),
     },
-    {
-      id: 'about',
-      label: 'ABOUT & FOUNDER',
-      active: false,
-      action: () => onNavigate('home', 'about-heritage'),
-    },
+  {
+  id: 'about',
+  label: 'ABOUT & FOUNDER',
+  active: currentPage === 'about',
+  action: () => onNavigate('about'),
+},
     // {
     //   id: 'policies',
     //   label: 'SIZE & POLICIES',
@@ -80,7 +80,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <div className="bg-[#FDF3DC]">
+      <div className="site-header-shell">
         {/* Deep Wine Announcement Strip */}
         <div className="bg-[#4A0D1B] text-[#FDF3DC] px-4 py-2 text-center border-b border-[#B5832C]/60">
           <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase truncate">
@@ -89,12 +89,10 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Centered Logo Crest Row (Desktop & Tablet) */}
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center justify-between gap-4">
+        <div className="brand-row max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center justify-between gap-4">
           {/* Left Symmetry Spacer */}
-          <div className="hidden md:flex items-center flex-1" aria-hidden="true" />
 
-          {/* Center: Priyontor Heritage Gold Logo */}
-          <div className="flex-1 md:flex-none flex justify-center">
+               <div className="flex-1 md:flex-none flex justify-center ">
             <a
               href="#top"
               onClick={(e) => {
@@ -108,13 +106,19 @@ export const Header: React.FC<HeaderProps> = ({
               <img
                 src="/assets/aistudio/Priyontor_Heritage_Gold_Logo_e65bd3b8.png"
                 alt="PRIYONTOR — Heritage Indian Fashion"
-                className="h-20 sm:h-24 lg:h-28 w-auto object-contain [mask-image:radial-gradient(ellipse_at_center,black_82%,transparent_100%)] transition-transform duration-200 group-hover:scale-[1.02]"
+                className="brand-logo-img h-40 sm:h-24 lg:h-28 w-60 object-cover transition-transform duration-200 group-hover:scale-[1.02]"
               />
             </a>
           </div>
+          <div className="hidden md:flex items-center flex-1" aria-hidden="true" />
+
+          
+
+          {/* Center: Priyontor Heritage Gold Logo */}
+     
 
           {/* Right Utility: Patron Auth, Wishlist, Bag */}
-          <div className="hidden md:flex items-center justify-end gap-2.5 flex-1">
+          <div className="hidden md:flex items-center justify-end gap-2.5 flex-1 font-semibold text-[10px] tracking-[0.12em] uppercase">
             {authUser ? (
               <div className="flex items-center gap-1.5">
                 <button
@@ -155,7 +159,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </button>
               </div>
             )}
-
+{/* 
             <button
               type="button"
               onClick={onOpenWishlist}
@@ -176,13 +180,13 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <ShoppingBag className="w-3.5 h-3.5 text-[#E5C37A]" aria-hidden="true" />
               <span>BAG ({bagCount})</span>
-            </button>
+            </button> */}
           </div>
         </div>
       </div>
 
       {/* Sticky Prominent Deep Wine & Antique Gold Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-gradient-to-b from-[#4A0D1B] via-[#3E0A16] to-[#2F0710] text-[#FDF3DC] border-t-2 border-b-2 border-[#B5832C] shadow-[0_8px_24px_rgba(47,7,16,0.28)] dark-surface">
+      <header className="sticky top-0 z-40 bg-gradient-to-b from-[#4A0D1B] via-[#3E0A16] to-[#2F0710] text-[#FDF3DC] border-t-2 border-b-2 border-[#B5832C] shadow-[0_8px_24px_rgba(47,7,16,0.28)] dark-surface font-semibold text-[10px] tracking-[0.14em] uppercase">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
           {/* Mobile Controls Left */}
           <div className="flex items-center gap-2.5 lg:hidden">
@@ -213,7 +217,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Desktop Centered Prominent Nav Links */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex flex-1 items-center justify-center gap-2 xl:gap-5"
+            className="hidden lg:flex flex-1 items-center justify-center gap-2 xl:gap-5 "
           >
             {navItems.map((item) => (
               <button
@@ -221,7 +225,7 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={item.action}
                 aria-current={item.active ? 'page' : undefined}
-                className={`relative px-3.5 xl:px-4 h-14 sm:h-16 inline-flex items-center text-[12px] font-semibold tracking-[0.17em] uppercase whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C37A] ${
+                className={`cursor-pointer relative px-3.5 xl:px-4 h-14 sm:h-16 inline-flex items-center text-[12px] font-semibold tracking-[0.17em] uppercase whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C37A] ${
                   item.active
                     ? 'text-[#E5C37A] bg-[#5C1223]/75'
                     : 'text-[#FDF3DC] hover:text-[#E5C37A] hover:bg-[#5C1223]/45'
@@ -235,11 +239,45 @@ export const Header: React.FC<HeaderProps> = ({
                   />
                 )}
               </button>
+
+
+
             ))}
+            <div className="flex items-center gap-2.5 ml-4 ">
+               <button
+              type="button"
+              onClick={onOpenWishlist}
+              aria-label={`Saved items (${wishlistCount})`}
+              className="cursor-pointer relative min-w-[42px] min-h-[42px] flex items-center justify-center text-[#FDF3DC]"
+            >
+              <Heart className="w-4 h-4" aria-hidden="true" />
+              {wishlistCount > 0 && (
+                <span className="absolute top-1.5 right-1 w-3.5 h-3.5 rounded-full bg-[#D87277] text-[8px] font-bold flex items-center justify-center">
+                  {wishlistCount}
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={onOpenBag}
+              aria-label={`Shopping bag (${bagCount})`}
+              className="cursor-pointer relative min-w-[42px] min-h-[42px] flex items-center justify-center text-[#E5C37A]"
+            >
+              <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+              {bagCount > 0 && (
+                <span className="absolute top-1.5 right-1 w-3.5 h-3.5 rounded-full bg-[#FDF3DC] text-[#4A0D1B] text-[8px] font-bold flex items-center justify-center">
+                  {bagCount}
+                </span>
+              )}
+            </button>
+  
+</div>
           </nav>
 
+     
           {/* Right Lotus Frame Accent (Desktop) */}
           <div className="hidden xl:flex items-center shrink-0" aria-hidden="true">
+            
             <LotusMotif className="w-7 h-5" color="#E5C37A" accentColor="#D87277" />
           </div>
 

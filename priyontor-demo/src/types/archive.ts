@@ -1,4 +1,4 @@
-export type PageRoute = 'home' | 'collections' | 'discover' | 'pdp' | 'checkout';
+export type PageRoute = 'home' | 'collections' | 'discover' | 'pdp' | 'checkout'  | 'about';
 
 export type CurrencyCode = 'INR' | 'USD' | 'GBP' | 'EUR';
 

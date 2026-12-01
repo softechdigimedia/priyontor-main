@@ -67,7 +67,7 @@ export const TextileArtwork: React.FC<TextileArtworkProps> = ({ artworkId, alt, 
 
   return (
     <div
-      className={`relative overflow-hidden select-none bg-[#EAE2D3] ${className}`}
+      className={`rounded-lgrelative overflow-hidden select-none bg-[#EAE2D3] ${className}`}
       role="img"
       aria-label={alt}
     >

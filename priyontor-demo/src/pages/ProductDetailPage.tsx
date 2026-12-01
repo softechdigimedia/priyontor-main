@@ -111,8 +111,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     const isIndianPin = /^\d{6}$/.test(cleaned);
     setPincodeResult(
       isIndianPin
-        ? `Confirmed for ${cleaned}: Dispatches from Kolkata in 2–3 days · Delivery in 4–7 business days.`
-        : `Confirmed for ${cleaned.toUpperCase()}: Worldwide delivery available in 7–14 business days.`
+        ? `India delivery is offered. Ready-to-ship orders are dispatched in 2–3 business days; delivery is typically 3–10 business days after dispatch. Courier availability and charges must be confirmed before payment.`
+        : `International delivery is offered. Estimated transit is 10–25 business days after dispatch, subject to customs. Please contact PRIYONTOR to confirm destination serviceability and courier charges.`
     );
   };
 
@@ -514,11 +514,11 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 },
                 {
                   title: 'Shipping & Delivery Coverage',
-                  body: `Dispatches from our Newtown, Kolkata store across ${BRAND_INFO.deliveryLocations}. Estimated delivery: 4–7 business days in India and 7–14 business days internationally.`,
+                  body: `Dispatches from Newtown, Kolkata across ${BRAND_INFO.deliveryLocations}. Ready-to-ship orders dispatch in 2–3 business days; estimated delivery is 3–10 business days in India and 10–25 business days internationally after dispatch. Courier rates are awaiting confirmation.`,
                 },
                 {
                   title: 'Returns, Exchanges & Payments',
-                  body: `Return or size-exchange requests may be raised within 7 days of delivery for unworn items with tags intact. Supported payments: ${BRAND_INFO.paymentMethodsNote}.`,
+                  body: `The draft return window is 3 days in West Bengal and 7 days elsewhere in India, subject to final confirmation. International orders, discounted items and customised products are not eligible for return/exchange. Supported payments: ${BRAND_INFO.paymentMethodsNote}.`,
                 },
               ].map((acc, idx) => {
                 const isOpen = openAccordion === idx;
