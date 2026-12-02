@@ -1003,7 +1003,7 @@ const featuredProducts = useMemo(
             </div>
 
             {/* PDF Page 3 Wardrobe Strip: HER WARDROBE · HIS WARDROBE · LITTLE WARDROBE (+ Blouses link) */}
-            <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 ">
+            {/* <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 ">
               {[
                 {
                   label: 'HER WARDROBE',
@@ -1042,7 +1042,7 @@ const featuredProducts = useMemo(
                   <p className="text-[11px] text-[#5E4346] mt-1">{w.sub}</p>
                 </button>
               ))}
-            </div>
+            </div> */}
           </div>
 
           {/* 5-Column Featured Products */}

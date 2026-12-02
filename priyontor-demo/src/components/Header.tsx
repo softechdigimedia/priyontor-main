@@ -40,24 +40,24 @@ export const Header: React.FC<HeaderProps> = ({
     active: boolean;
     action: () => void;
   }[] = [
-    // {
-    //   id: 'home',
-    //   label: 'HOME',
-    //   active: currentPage === 'home',
-    //   action: () => onNavigate('home'),
-    // },
+    {
+      id: 'home',
+      label: 'HOME',
+      active: currentPage === 'home',
+      action: () => onNavigate('home'),
+    },
     {
       id: 'collections',
       label: 'SHOP COLLECTIONS',
       active: currentPage === 'collections' || currentPage === 'pdp',
       action: () => onNavigate('collections'),
     },
-    {
-      id: 'discover',
-      label: 'STATE SAREES MAP',
-      active: currentPage === 'discover',
-      action: () => onNavigate('discover'),
-    },
+    // {
+    //   id: 'discover',
+    //   label: 'STATE SAREES MAP',
+    //   active: currentPage === 'discover',
+    //   action: () => onNavigate('discover'),
+    // },
   {
   id: 'about',
   label: 'ABOUT & FOUNDER',
@@ -103,17 +103,26 @@ export const Header: React.FC<HeaderProps> = ({
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#FDF3DC] hover:text-[#E5C37A]"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#4A0D1B] hover:text-[#E5C37A]"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="font-serif text-base tracking-[0.2em] text-[#E5C37A] uppercase font-semibold"
+             <a
+              href="#top"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('home');
+                setMobileMenuOpen(false);
+              }}
+              aria-label="PRIYONTOR Home"
+              className="inline-flex items-center justify-center group"
             >
-              PRIYONTOR
-            </button>
+              <img
+                src="/assets/aistudio/Priyontor_Heritage_Gold_Logo_e65bd3b8.png"
+                alt="PRIYONTOR — Heritage Indian Fashion"
+                className="w-40 sm:h-24 lg:h-28 object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+              />
+            </a>
           </div>
 
           {/* Left Lotus Frame Accent (Desktop) */}
@@ -173,6 +182,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={onOpenWishlist}
               aria-label={`Saved items (${wishlistCount})`}
               className="cursor-pointer relative min-w-[42px] min-h-[42px] flex items-center justify-center text-[#FDF3DC]"
+              title="Wishlist - Saved Items"
             >
            <Heart
   size={23}
@@ -189,6 +199,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={onOpenBag}
               aria-label={`Shopping bag (${bagCount})`}
+              title="Shopping Bag"
               className="cursor-pointer relative min-w-[42px] min-h-[42px] flex items-center justify-center text-[#E5C37A]"
             >
               <ShoppingBag
@@ -221,7 +232,7 @@ export const Header: React.FC<HeaderProps> = ({
                   type="button"
                   onClick={onLogout}
                   aria-label="Log out of your account"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#DFCCA6] bg-[#FFFFFF]/70 hover:border-[#4A0D1B] text-[#4A0D1B] text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[38px] whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#DFCCA6] bg-[#FFFFFF]/70 hover:border-[#4A0D1B] text-[#4A0D1B] text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[38px] whitespace-nowrap cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>LOG OUT</span>
@@ -232,7 +243,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={onOpenLogin}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#DFCCA6] bg-[#FFFFFF]/80 hover:border-[#4A0D1B] text-[#4A0D1B] text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[38px] whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#DFCCA6] bg-[#FFFFFF]/80 hover:border-[#4A0D1B] text-[#4A0D1B] text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[38px] whitespace-nowrap cursor-pointer"
                 >
                   <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>SIGN IN</span>
@@ -240,7 +251,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={onOpenSignup}
-                  className="inline-flex items-center px-3 py-1.5 border border-[#B5832C] bg-[#F7E8C6] hover:bg-[#EBD8AC] text-[#4A0D1B] text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[38px] whitespace-nowrap"
+                  className="inline-flex items-center px-3 py-1.5 border border-[#B5832C] bg-[#F7E8C6] hover:bg-[#EBD8AC] text-[#4A0D1B] text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[38px] whitespace-nowrap cursor-pointer"
                 >
                   SIGN UP
                 </button>
@@ -256,7 +267,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={authUser ? onOpenAccount : onOpenLogin}
               aria-label={authUser ? `Patron account (${authUser.name})` : 'Sign in or sign up'}
-              className="min-w-[42px] min-h-[42px] flex items-center justify-center text-[#E5C37A]"
+              className="min-w-[42px] min-h-[42px] flex items-center justify-center text-[#4A0D1B]"
             >
               <User className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -264,7 +275,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={onOpenWishlist}
               aria-label={`Saved items (${wishlistCount})`}
-              className="relative min-w-[42px] min-h-[42px] flex items-center justify-center text-[#FDF3DC]"
+              className="relative min-w-[42px] min-h-[42px] flex items-center justify-center text-[#4A0D1B]"
             >
               <Heart className="w-4 h-4" aria-hidden="true" />
               {wishlistCount > 0 && (
@@ -277,7 +288,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={onOpenBag}
               aria-label={`Shopping bag (${bagCount})`}
-              className="relative min-w-[42px] min-h-[42px] flex items-center justify-center text-[#E5C37A]"
+              className="relative min-w-[42px] min-h-[42px] flex items-center justify-center text-[#4A0D1B]"
             >
               <ShoppingBag className="w-4 h-4" aria-hidden="true" />
               {bagCount > 0 && (
@@ -314,7 +325,7 @@ export const Header: React.FC<HeaderProps> = ({
               ))}
             </nav>
 
-            {/* Mobile Patron Account / Auth Row */}
+            {/* Mobile  Account / Auth Row */}
             <div className="pt-2 pb-1">
               {authUser ? (
                 <div className="flex flex-wrap items-center justify-between gap-2 py-2">
@@ -327,7 +338,7 @@ export const Header: React.FC<HeaderProps> = ({
                     className="text-left text-xs text-[#FDF3DC]"
                   >
                     <span className="block text-[9px] tracking-[0.14em] uppercase text-[#E5C37A]">
-                      SIGNED IN PATRON
+                      SIGNED IN 
                     </span>
                     <span className="font-semibold">{authUser.name}</span>
                   </button>
