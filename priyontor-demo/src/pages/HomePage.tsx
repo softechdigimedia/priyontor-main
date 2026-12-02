@@ -326,173 +326,351 @@ const featuredProducts = useMemo(
   return (
     <div id="top" className="bg-transparent">
       {/* 1. EDITORIAL TYPOGRAPHIC HERO BANNER */}
-      <section
-        aria-labelledby="hero-heading"
-        className="relative bg-transparent text-[#241214] overflow-hidden"
-      >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-4 sm:mb-5">
-           
-       
-          </div>
+     
 
-          {/* Supplied editorial hero image carousel */}
-          <div className="relative mb-8 sm:mb-10 overflow-hidden border border-[#DFCCA6] bg-[#2F0710] group rounded-lg">
-            <div className="relative aspect-[16/8] sm:aspect-[16/6] lg:aspect-[16/5.3] ">
-              {HERO_IMAGE_SLIDES.map((slide, index) => (
-                <img
-                  key={slide.src}
-                  src={slide.src}
-                  alt={slide.alt}
-                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${index === heroImageIdx ? 'opacity-100' : 'opacity-0'}`}
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                />
-              ))}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#241214]/65 via-[#241214]/15 to-transparent" />
-              <div className="absolute bottom-5 left-5 sm:bottom-8 sm:left-8 text-[#FDF3DC] max-w-sm">
-                <p className="text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-[#E5C37A]">PRIYONTOR · ATELIER · HERITAGE</p>
-                <p className="font-serif text-2xl sm:text-4xl mt-2">Woven stories of India</p>
-                <p className="text-[10px] sm:text-xs tracking-[0.12em] uppercase mt-2 text-[#FDF3DC]/85">Discover the craft. Celebrate the culture.</p>
-              </div>
-              <button type="button" aria-label="Previous hero image" onClick={() => setHeroImageIdx((i) => (i - 1 + HERO_IMAGE_SLIDES.length) % HERO_IMAGE_SLIDES.length)} className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FDF3DC]/90 text-[#4A0D1B] flex items-center justify-center opacity-80 hover:opacity-100"><ArrowLeft className="w-4 h-4" /></button>
-              <button type="button" aria-label="Next hero image" onClick={() => setHeroImageIdx((i) => (i + 1) % HERO_IMAGE_SLIDES.length)} className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FDF3DC]/90 text-[#4A0D1B] flex items-center justify-center opacity-80 hover:opacity-100"><ArrowRight className="w-4 h-4" /></button>
-              <div className="absolute bottom-3 right-4 flex gap-1.5">
-                {HERO_IMAGE_SLIDES.map((slide, index) => <button key={slide.src} type="button" aria-label={`Show hero image ${index + 1}`} onClick={() => setHeroImageIdx(index)} className={`h-1.5 rounded-full transition-all ${index === heroImageIdx ? 'w-7 bg-[#E5C37A]' : 'w-1.5 bg-white/70'}`} />)}
-              </div>
-            </div>
-          </div>
+<section
+  aria-labelledby="hero-heading"
+  className="relative w-full max-w-full bg-transparent text-[#241214] overflow-x-clip"
+>
+  <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-7">
 
-          <h1
-            id="hero-heading"
-            className="font-serif font-bold uppercase tracking-[-0.025em] leading-[0.9] text-[#241214] select-none relative z-10 text-[clamp(2.85rem,9vw,8.25rem)]"
-          >
-            <span className="block">
-              <span className="relative inline-block">
-                T
-                <HeroStarSparkle className="w-[0.26em] h-[0.26em] absolute left-[0.04em] top-[0.42em] pointer-events-none" />
-              </span>
-              RADITI
-              <span className="relative inline-flex items-center justify-center">
-                O
-                <HeroStarSparkle className="w-[0.34em] h-[0.34em] absolute pointer-events-none" />
-              </span>
-              N,
-            </span>
-            <span className="block text-[#4A0D1B] mt-1">REDEFINED</span>
-          </h1>
+    {/* =========================================
+        EDITORIAL IMAGE CAROUSEL
+    ========================================= */}
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-6 items-end pt-6 sm:pt-8">
-            <div className="md:col-span-5 space-y-6 pb-8 lg:pb-12">
-              <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#7D5718]">
-                {BRAND_INFO.tagline}
-              </p>
-              <p className="text-sm sm:text-base leading-relaxed text-[#5E4346] max-w-md">
-                {activeSlide.body}
-              </p>
+    <div className="relative w-full mb-8 sm:mb-10 overflow-hidden border border-[#DFCCA6] bg-[#2F0710] rounded-lg group">
+      <div className="relative aspect-[16/8] sm:aspect-[16/6] lg:aspect-[16/5.3]">
 
-              {/* PDF Grounded Highlights */}
-              <div className="flex items-start gap-8 sm:gap-12 pt-1">
-                <div>
-                  <p className="font-sans font-bold text-3xl sm:text-4xl text-[#241214] tabular-nums leading-none">
-                    12
-                  </p>
-                  <p className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#5E4346] mt-2">
-                    STATE SAREES
-                  </p>
-                </div>
-                <div>
-                  <p className="font-sans font-bold text-3xl sm:text-4xl text-[#241214] tabular-nums leading-none">
-                    6
-                  </p>
-                  <p className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#5E4346] mt-2">
-                    GARMENT CATEGORIES
-                  </p>
-                </div>
-              </div>
+        {HERO_IMAGE_SLIDES.map((slide, index) => (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+              index === heroImageIdx ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        ))}
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('collections')}
-                  className="inline-flex items-center gap-2.5 bg-[#4A0D1B] hover:bg-[#390914] text-[#FDF3DC] px-6 py-3.5 text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[44px]"
-                >
-                  <span>SHOP COLLECTIONS</span>
-                  <ArrowRight className="w-4 h-4 text-[#E5C37A]" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('discover')}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 border border-[#B5832C] text-[#4A0D1B] hover:bg-[#F7E8C6] text-[10px] font-semibold tracking-[0.14em] uppercase transition-colors min-h-[44px]"
-                >
-                  <span>STATE SAREES MAP</span>
-                </button>
-              </div>
-            </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#241214]/65 via-[#241214]/15 to-transparent pointer-events-none" />
 
-            {/* Center Interactive Silk Swirl Best-Seller Card */}
-            <div className="md:col-span-3 flex flex-col items-center md:items-start lg:items-center md:pb-8 lg:pb-12">
-            
-            </div>
+        <div className="absolute bottom-5 left-5 sm:bottom-8 sm:left-8 text-[#FDF3DC] max-w-sm">
+          <p className="text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-[#E5C37A]">
+            PRIYONTOR · ATELIER · HERITAGE
+          </p>
 
-            {/* Right Layered Gold Backdrop & Draped Figure */}
-            <div className="md:col-span-4 relative flex justify-center md:justify-end items-end pt-28 sm:pt-32 md:pt-0 ">
-              <div className="relative w-64 sm:w-72 lg:w-[720px] h-56 sm:h-64 lg:h-72  rounded-t-2xl flex items-end justify-center ">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const found =
-                      PRODUCTS.find((p) => p.id === activeSlide.productId) ?? PRODUCTS[0];
-                    onSelectProduct(found);
-                  }}
-                  aria-label={`View ${(PRODUCTS.find((p) => p.id === activeSlide.productId) ?? PRODUCTS[0]).title}`}
-                  className="relative -mt-28 sm:-mt-32 lg:-mt-40 w-[235px] sm:w-[265px] lg:w-[295px] h-[335px] sm:h-[375px] lg:h-[420px] block cursor-pointer group "
-                >
-                  <div className="w-full h-full transition-transform duration-200 group-hover:scale-[1.02] ">
-                    <img src="assets/homepage/hero-banner-slides/img-1486.png" alt="" className='mt-5 md:mt-7'/>
-                  </div>
-                </button>
-              </div>
-            </div>
-          </div>
+          <p className="font-serif text-2xl sm:text-4xl mt-2">
+            Woven stories of India
+          </p>
+
+          <p className="text-[10px] sm:text-xs tracking-[0.12em] uppercase mt-2 text-[#FDF3DC]/85">
+            Discover the craft. Celebrate the culture.
+          </p>
         </div>
 
-        {/* Burnished Gold Marquee Ribbon */}
-        <div
-          aria-label="Brand Highlights"
-          className="bg-[#D4A44B] text-[#241214] border-y border-[#B5832C] py-3 overflow-hidden relative z-20"
+        <button
+          type="button"
+          aria-label="Previous hero image"
+          onClick={() =>
+            setHeroImageIdx(
+              (i) => (i - 1 + HERO_IMAGE_SLIDES.length) % HERO_IMAGE_SLIDES.length
+            )
+          }
+          className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FDF3DC]/90 text-[#4A0D1B] flex items-center justify-center opacity-80 hover:opacity-100"
         >
-          <div className="animate-priyontor-marquee whitespace-nowrap text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase">
-            <div className="flex items-center gap-8 pr-8 shrink-0">
-              <span>PRIYONTOR</span>
-              <span aria-hidden="true">★</span>
-              <span>LONDON MAHOTSAV 2026 DEBUT</span>
-              <span aria-hidden="true">★</span>
-              <span>12 INDIAN STATE TRADITIONAL SAREES</span>
-              <span aria-hidden="true">★</span>
-              <span>INDIA &amp; WORLDWIDE DELIVERY</span>
-              <span aria-hidden="true">★</span>
-              <span>PRIYONTOR</span>
-              <span aria-hidden="true">★</span>
-              <span>ROOTED IN KOLKATA · WEMBLEY LAUNCHPAD</span>
-              <span aria-hidden="true">★</span>
-            </div>
-            <div aria-hidden="true" className="flex items-center gap-8 pr-8 shrink-0">
-              <span>PRIYONTOR</span>
-              <span>★</span>
-              <span>LONDON MAHOTSAV 2026 DEBUT</span>
-              <span>★</span>
-              <span>12 INDIAN STATE TRADITIONAL SAREES</span>
-              <span>★</span>
-              <span>INDIA &amp; WORLDWIDE DELIVERY</span>
-              <span>★</span>
-              <span>PRIYONTOR</span>
-              <span>★</span>
-              <span>ROOTED IN KOLKATA · WEMBLEY LAUNCHPAD</span>
-              <span>★</span>
-            </div>
-          </div>
+          <ArrowLeft className="w-4 h-4" />
+        </button>
+
+        <button
+          type="button"
+          aria-label="Next hero image"
+          onClick={() =>
+            setHeroImageIdx(
+              (i) => (i + 1) % HERO_IMAGE_SLIDES.length
+            )
+          }
+          className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FDF3DC]/90 text-[#4A0D1B] flex items-center justify-center opacity-80 hover:opacity-100"
+        >
+          <ArrowRight className="w-4 h-4" />
+        </button>
+
+        <div className="absolute bottom-3 right-4 flex gap-1.5">
+          {HERO_IMAGE_SLIDES.map((slide, index) => (
+            <button
+              key={slide.src}
+              type="button"
+              aria-label={`Show hero image ${index + 1}`}
+              onClick={() => setHeroImageIdx(index)}
+              className={`h-1.5 rounded-full transition-all ${
+                index === heroImageIdx
+                  ? 'w-7 bg-[#E5C37A]'
+                  : 'w-1.5 bg-white/70'
+              }`}
+            />
+          ))}
         </div>
-      </section>
+
+      </div>
+    </div>
+
+    {/* =========================================
+        MAIN EDITORIAL HERO HEADING
+    ========================================= */}
+
+    <h1
+      id="hero-heading"
+      className="relative z-10 font-serif font-bold uppercase tracking-[-0.025em] leading-[0.88] text-[#241214] select-none text-[clamp(2.85rem,9vw,8.25rem)]"
+    >
+      <span className="block">
+        <span className="relative inline-block">
+          T
+          <HeroStarSparkle className="w-[0.26em] h-[0.26em] absolute left-[0.04em] top-[0.42em] pointer-events-none" />
+        </span>
+        RADITI
+        <span className="relative inline-flex items-center justify-center">
+          O
+          <HeroStarSparkle className="w-[0.34em] h-[0.34em] absolute pointer-events-none" />
+        </span>
+        N,
+      </span>
+
+      <span className="block text-[#4A0D1B] mt-1">
+        REDEFINED
+      </span>
+    </h1>
+
+    {/* =========================================
+        COMPACT EDITORIAL CONTENT AREA
+
+        The model image is ABSOLUTE on desktop.
+        It does not contribute to section height.
+    ========================================= */}
+
+    <div className="relative mt-6 sm:mt-2">
+
+      {/* RIGHT: LARGE MODEL IMAGE */}
+
+      <div
+        className="
+          hidden md:block
+          absolute
+          z-0
+          right-0
+          top-[clamp(-230px,-17vw,-150px)]
+          w-[47%]
+          h-[clamp(500px,58vw,780px)]
+          pointer-events-none
+        "
+      >
+        <button
+          type="button"
+          onClick={() => {
+            const found =
+              PRODUCTS.find(
+                (p) => p.id === activeSlide.productId
+              ) ?? PRODUCTS[0];
+
+            onSelectProduct(found);
+          }}
+          aria-label={`View ${
+            (
+              PRODUCTS.find(
+                (p) => p.id === activeSlide.productId
+              ) ?? PRODUCTS[0]
+            ).title
+          }`}
+          className="
+            pointer-events-auto
+            absolute inset-0
+            w-full h-full
+            cursor-pointer
+            group
+          "
+        >
+          <img
+            src="assets/homepage/hero-banner-slides/img-1486.webp"
+            alt="Featured Priyontor collection"
+            className="
+              block
+              w-full h-full
+              object-contain
+              object-top
+              transition-transform
+              duration-300
+              group-hover:scale-[1.015]
+            "
+          />
+        </button>
+      </div>
+
+      {/* LEFT: ALL CONTENT IN NATURAL FLOW */}
+
+      <div className="relative z-10 w-full md:w-[55%] lg:w-[54%] pb-5">
+
+        {/* BRAND TAGLINE */}
+        <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#7D5718]">
+          {BRAND_INFO.tagline}
+        </p>
+
+        {/* DESCRIPTION */}
+        <p className="text-sm sm:text-base leading-relaxed text-[#5E4346] max-w-md mt-4">
+          {activeSlide.body}
+        </p>
+
+        {/* STATISTICS */}
+        <div className="flex items-start gap-8 sm:gap-12 mt-6">
+
+          <div>
+            <p className="font-sans font-bold text-3xl sm:text-4xl text-[#241214] tabular-nums leading-none">
+              12
+            </p>
+            <p className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#5E4346] mt-2">
+              STATE SAREES
+            </p>
+          </div>
+
+          <div>
+            <p className="font-sans font-bold text-3xl sm:text-4xl text-[#241214] tabular-nums leading-none">
+              6
+            </p>
+            <p className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#5E4346] mt-2">
+              GARMENT CATEGORIES
+            </p>
+          </div>
+
+        </div>
+
+        {/* CTA BUTTONS - NO EXTRA SPACING */}
+
+        <div className="flex flex-wrap items-center gap-3 mt-6 mb-0">
+
+          <button
+            type="button"
+            onClick={() => onNavigate('collections')}
+            className="
+              inline-flex items-center gap-2.5
+              bg-[#4A0D1B]
+              hover:bg-[#390914]
+              text-[#FDF3DC]
+              px-6 py-3.5
+              text-[10px]
+              font-semibold
+              tracking-[0.16em]
+              uppercase
+              transition-colors
+              min-h-[44px]
+            "
+          >
+            <span>SHOP COLLECTIONS</span>
+            <ArrowRight className="w-4 h-4 text-[#E5C37A]" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('discover')}
+            className="
+              inline-flex items-center gap-2
+              px-5 py-3.5
+              border border-[#B5832C]
+              text-[#4A0D1B]
+              hover:bg-[#F7E8C6]
+              text-[10px]
+              font-semibold
+              tracking-[0.14em]
+              uppercase
+              transition-colors
+              min-h-[44px]
+            "
+          >
+            <span>STATE SAREES MAP</span>
+          </button>
+
+        </div>
+
+      </div>
+
+      {/* MOBILE MODEL IMAGE */}
+      <div className="md:hidden relative w-full h-[390px] sm:h-[500px] mt-5 flex justify-center items-end">
+        <button
+          type="button"
+          onClick={() => {
+            const found =
+              PRODUCTS.find(
+                (p) => p.id === activeSlide.productId
+              ) ?? PRODUCTS[0];
+
+            onSelectProduct(found);
+          }}
+          aria-label="View featured collection"
+          className="relative w-full h-full max-w-[420px] group"
+        >
+          <img
+            src="assets/homepage/hero-banner-slides/img-1486.webp"
+            alt="Featured Priyontor collection"
+            className="w-full h-full object-contain object-bottom transition-transform duration-300 group-hover:scale-[1.015]"
+          />
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  {/* =========================================
+      GOLD MARQUEE - NO EXTRA GAP
+  ========================================= */}
+
+  <div
+    aria-label="Brand Highlights"
+    className="
+      relative z-20
+      w-full max-w-full
+      bg-[#D4A44B]
+      text-[#241214]
+      border-y border-[#B5832C]
+      py-3
+      overflow-hidden
+      mt-0
+    "
+  >
+    <div className="animate-priyontor-marquee whitespace-nowrap text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase">
+
+      <div className="flex items-center gap-8 pr-8 shrink-0">
+        <span>PRIYONTOR</span>
+        <span>★</span>
+        <span>LONDON MAHOTSAV 2026 DEBUT</span>
+        <span>★</span>
+        <span>12 INDIAN STATE TRADITIONAL SAREES</span>
+        <span>★</span>
+        <span>INDIA &amp; WORLDWIDE DELIVERY</span>
+        <span>★</span>
+        <span>PRIYONTOR</span>
+        <span>★</span>
+        <span>ROOTED IN KOLKATA · WEMBLEY LAUNCHPAD</span>
+        <span>★</span>
+      </div>
+
+      <div aria-hidden="true" className="flex items-center gap-8 pr-8 shrink-0">
+        <span>PRIYONTOR</span>
+        <span>★</span>
+        <span>LONDON MAHOTSAV 2026 DEBUT</span>
+        <span>★</span>
+        <span>12 INDIAN STATE TRADITIONAL SAREES</span>
+        <span>★</span>
+        <span>INDIA &amp; WORLDWIDE DELIVERY</span>
+        <span>★</span>
+        <span>PRIYONTOR</span>
+        <span>★</span>
+        <span>ROOTED IN KOLKATA · WEMBLEY LAUNCHPAD</span>
+        <span>★</span>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
 
       {/* 2. ROYAL TRI-ARCH CAMPAIGN BANNER ("Grace in Every Drape") */}
       <section
@@ -513,7 +691,7 @@ const featuredProducts = useMemo(
                   Grace in
                   <span className="block italic text-[#4A0D1B] font-normal mt-1">Every Drape</span>
                 </h2>
-                <p className="text-xs sm:text-sm text-[#4A0D1B] leading-relaxed max-w-xs">
+                <p className="text-sm sm:text-base text-[#4A0D1B] leading-relaxed max-w-xs">
                   From exquisite handloom sarees and designer drapes to thoughtfully curated traditional attire for men and children.
                 </p>
                 <div className="pt-2">
@@ -547,7 +725,7 @@ const featuredProducts = useMemo(
                     <p className="text-[9px] font-semibold tracking-[0.2em] uppercase text-[#E5C37A]">
                       UTTAR PRADESH · FREE SIZE
                     </p>
-                    <p className="font-serif text-xl text-[#FDF3DC] mt-0.5">
+                    <p className="font-serif text-2xl text-[#FDF3DC] mt-0.5">
                       {PRODUCTS[0].title}
                     </p>
                   </div>
@@ -567,7 +745,7 @@ const featuredProducts = useMemo(
                     MODERNITY
                   </p>
                 </div>
-                <p className="text-xs text-[#4A0D1B] max-w-xs leading-relaxed">
+                <p className="text-sm text-[#4A0D1B] max-w-xs leading-relaxed">
                   Honouring the beauty of Indian craftsmanship while embracing the sensibilities of modern living.
                 </p>
                 <BenarasGhatMotif className="w-32 h-8" color="#4A0D1B" accentColor="#D87277" />
@@ -590,19 +768,19 @@ const featuredProducts = useMemo(
        {/* 8. INTERACTIVE 12-STATE SAREE MAP OF INDIA */}
 
 
-      <section aria-labelledby="cartography-heading" className="bg-transparent border-y border-[#DFCCA6] py-14 sm:py-16">
+      <section aria-labelledby="cartography-heading" className="bg-transparent border-y border-[#DFCCA6] py-9 sm:py-11">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-8">
+          <div className="text-center max-w-2xl mx-auto mb-6">
             <div className="flex justify-center mb-2">
               <LotusMotif className="w-8 h-5" color="#4A0D1B" accentColor="#B5832C" />
             </div>
             <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#7D5718] mb-1.5">
               INDIAN STATE-WISE TRADITIONAL SAREES
             </p>
-            <h2 id="cartography-heading" className="font-serif text-3xl sm:text-4xl text-[#4A0D1B]">
+            <h2 id="cartography-heading" className="font-serif text-4xl sm:text-5xl text-[#4A0D1B]">
               12 Regional Saree Traditions Across India
             </h2>
-            <p className="text-xs sm:text-sm text-[#5E4346] mt-2">
+            <p className="text-sm sm:text-base text-[#5E4346] mt-2">
               Select any state or weave on the interactive map to explore its heritage saree and jump directly to that category on our Shop Collections page.
             </p>
           </div>
@@ -610,7 +788,7 @@ const featuredProducts = useMemo(
           <div
             role="tablist"
             aria-label="Indian Regions"
-            className="flex flex-wrap justify-center gap-2 mb-8"
+            className="flex flex-wrap justify-center gap-2 mb-6"
           >
             {CORRIDOR_REGIONS.map((region) => {
               const isSelected = region.id === activeCorridorId;
@@ -633,7 +811,7 @@ const featuredProducts = useMemo(
             })}
           </div>
 
-          <div className="bg-transparent  p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="bg-transparent  p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-6 flex flex-col">
               <div className="flex items-center justify-between text-[10px] font-mono text-[#5E4346] mb-2">
                 <span className="font-sans font-semibold tracking-[0.14em] uppercase text-[#7D5718]">
@@ -665,7 +843,7 @@ const featuredProducts = useMemo(
                 </div>
 
                 <div>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-[#241214]">
+                  <h3 className="font-serif text-3xl sm:text-4xl text-[#241214]">
                     {activeHotspot.state}: {activeHotspot.sareeName}
                   </h3>
                   <p className="text-sm leading-relaxed text-[#5E4346] mt-2">
@@ -775,15 +953,15 @@ const featuredProducts = useMemo(
       </section>
 
       {/* 3. SHOP BY CATEGORY (PDF Categories + Her / His / Little Wardrobe Strip) & FEATURED SELECTION */}
-      <section className="bg-transparent py-12 sm:py-14 border-b border-[#DFCCA6] shop-category-section">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      <section className="bg-transparent py-8 sm:py-10 border-b border-[#DFCCA6] shop-category-section">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-9">
           {/* 5-Column Category Cards + Wardrobe Row */}
           <div>
-            <div className="flex items-center gap-4 mb-8">
+            <div className="flex items-center gap-4 mb-6">
               <div className="h-[1px] flex-1 bg-[#B5832C]/50" aria-hidden="true" />
               <div className="flex items-center gap-2.5">
                 <LotusMotif className="w-6 h-4" color="#4A0D1B" accentColor="#B5832C" />
-                <h2 className="font-serif text-lg sm:text-xl tracking-[0.2em] uppercase text-[#4A0D1B] whitespace-nowrap">
+                <h2 className="font-serif text-2xl sm:text-3xl tracking-[0.16em] uppercase text-[#4A0D1B] whitespace-nowrap">
                   SHOP BY CATEGORY
                 </h2>
               </div>
@@ -869,9 +1047,9 @@ const featuredProducts = useMemo(
 
           {/* 5-Column Featured Products */}
           <div>
-            <div className="flex items-center gap-4 mb-8">
+            <div className="flex items-center gap-4 mb-6">
               <div className="h-[1px] flex-1 bg-[#B5832C]/50" aria-hidden="true" />
-              <h2 className="font-serif text-lg sm:text-xl tracking-[0.2em] uppercase text-[#4A0D1B] whitespace-nowrap">
+              <h2 className="font-serif text-2xl sm:text-3xl tracking-[0.16em] uppercase text-[#4A0D1B] whitespace-nowrap">
                 CURATED SIGNATURES
               </h2>
               <div className="h-[1px] flex-1 bg-[#B5832C]/50" aria-hidden="true" />
@@ -930,7 +1108,7 @@ const featuredProducts = useMemo(
               {product.categoryLabel}
             </p>
 
-            <h3 className="font-serif text-sm sm:text-base text-[#241214] leading-snug line-clamp-1">
+            <h3 className="font-serif text-base sm:text-lg text-[#241214] leading-snug line-clamp-1">
               <button
                 type="button"
                 onClick={() => onSelectProduct(product)}
@@ -976,7 +1154,7 @@ const featuredProducts = useMemo(
       {/* 4. ROYAL ARCHWAY SHOWCASE BAND (Benaras Ghat & State Weaves) */}
       <section
         aria-labelledby="archway-heading"
-        className="bg-[#4A0D1B] text-[#FDF3DC] py-10 sm:py-12 border-b-2 border-[#B5832C] dark-surface"
+        className="bg-[#4A0D1B] text-[#FDF3DC] py-8 sm:py-10 border-b-2 border-[#B5832C] dark-surface"
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
@@ -984,7 +1162,7 @@ const featuredProducts = useMemo(
               <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#E5C37A]">
                 STATE-WISE INDIAN TRADITIONS
               </p>
-              <h2 id="archway-heading" className="font-serif text-2xl sm:text-3xl text-[#FDF3DC] mt-0.5">
+              <h2 id="archway-heading" className="font-serif text-3xl sm:text-4xl text-[#FDF3DC] mt-0.5">
                 Signature Sarees Across India
               </h2>
             </div>
@@ -1014,7 +1192,7 @@ const featuredProducts = useMemo(
                       <span className="block text-[9px] font-semibold tracking-[0.16em] uppercase text-[#E5C37A]">
                         {item.origin}
                       </span>
-                      <span className="block font-serif text-base sm:text-lg text-[#FDF3DC] mt-0.5">
+                      <span className="block font-serif text-lg sm:text-xl text-[#FDF3DC] mt-0.5">
                         {item.title}
                       </span>
                     </div>
@@ -1030,17 +1208,17 @@ const featuredProducts = useMemo(
       {/* 5. INTERACTIVE FIBER FILTER & COLLECTION GRID */}
       <section
         aria-labelledby="loved-heading"
-        className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14"
+        className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10"
       >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
             <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#7D5718] mb-1">
               SAREES · SETS · PUNJABI · KIDS
             </p>
-            <h2 id="loved-heading" className="font-serif text-3xl sm:text-4xl text-[#4A0D1B]">
+            <h2 id="loved-heading" className="font-serif text-4xl sm:text-5xl text-[#4A0D1B]">
               Crafted Heritage &amp; Everyday Grace
             </h2>
-            <p className="text-xs text-[#5E4346] mt-1">
+            <p className="text-sm text-[#5E4346] mt-1">
               Browse across pure silk, natural cotton, golden Assam Muga, and organic Ghicha Tussar.
             </p>
           </div>
@@ -1106,7 +1284,7 @@ const featuredProducts = useMemo(
                     <p className="text-[9px] font-semibold tracking-[0.12em] uppercase text-[#7D5718]">
                       {product.secondaryBadge} · {product.weaveType}
                     </p>
-                    <h3 className="font-serif text-lg text-[#241214] leading-snug">
+                    <h3 className="font-serif text-xl text-[#241214] leading-snug">
                       <button
                         type="button"
                         onClick={() => onSelectProduct(product)}
@@ -1188,13 +1366,13 @@ const featuredProducts = useMemo(
       </section>
 
       {/* 7. CURATED COLLECTIONS & LOOKBOOKS */}
-      <section id="curated-lookbooks" aria-labelledby="lookbooks-heading" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <section id="curated-lookbooks" aria-labelledby="lookbooks-heading" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-11">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
             <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#7D5718] mb-1">
               LONDON TO KOLKATA
             </p>
-            <h2 id="lookbooks-heading" className="font-serif text-3xl sm:text-4xl text-[#4A0D1B]">
+            <h2 id="lookbooks-heading" className="font-serif text-4xl sm:text-5xl text-[#4A0D1B]">
               Collections &amp; Brand Milestones
             </h2>
           </div>
@@ -1208,7 +1386,7 @@ const featuredProducts = useMemo(
           </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {LOOKBOOKS.map((book) => (
             <article
               key={book.id}
@@ -1226,8 +1404,8 @@ const featuredProducts = useMemo(
               </div>
               <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
-                  <h3 className="font-serif text-2xl text-[#241214]">{book.title}</h3>
-                  <p className="text-xs sm:text-sm leading-relaxed text-[#5E4346]">
+                  <h3 className="font-serif text-3xl text-[#241214]">{book.title}</h3>
+                  <p className="text-sm sm:text-base leading-relaxed text-[#5E4346]">
                     {book.description}
                   </p>
                 </div>
@@ -1271,7 +1449,7 @@ const featuredProducts = useMemo(
         aria-labelledby="crafted-occasion-heading"
         className="bg-transparent text-[#FDF3DC] border-t-2 border-[#B5832C] dark-surface"
       >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-4 space-y-3">
               <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#4A0D1B]">
@@ -1279,11 +1457,11 @@ const featuredProducts = useMemo(
               </p>
               <h2
                 id="crafted-occasion-heading"
-                className="font-serif text-3xl sm:text-4xl text-[#4A0D1B] leading-[1.08]"
+                className="font-serif text-4xl sm:text-5xl text-[#4A0D1B] leading-[1.08]"
               >
                 Curated for Her, His &amp; Little Wardrobes
               </h2>
-              <p className="text-xs sm:text-sm text-[#4A0D1B] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#4A0D1B] leading-relaxed">
                 Explore Sarees, Designer Sarees, Women&apos;s Co-Ord &amp; Kurta Sets, Blouses, Mens&apos; Ethnic Punjabi, and Kids&apos; Ethnic Wear.
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
@@ -1308,8 +1486,8 @@ const featuredProducts = useMemo(
                     <p className="text-[9px] font-semibold tracking-[0.18em] uppercase text-[#E5C37A]">
                       {pillar.tag}
                     </p>
-                    <h3 className="font-serif text-xl text-[#FDF3DC]">{pillar.title}</h3>
-                    <p className="text-xs text-[#E9DAC0] leading-relaxed">{pillar.description}</p>
+                    <h3 className="font-serif text-2xl text-[#FDF3DC]">{pillar.title}</h3>
+                    <p className="text-sm text-[#E9DAC0] leading-relaxed">{pillar.description}</p>
                   </div>
                   <button
                     type="button"
@@ -1325,7 +1503,7 @@ const featuredProducts = useMemo(
           </div>
 
           {/* 4-Guarantee Strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-6 border-t border-[#B5832C]/35">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-[#B5832C]/35">
             {[
               {
                 icon: Plane,
@@ -1372,7 +1550,7 @@ const featuredProducts = useMemo(
           </div>
 
           {/* Bottom 3-Column Trust Bar */}
-          <div className="pt-6 border-t border-[#B5832C]/35 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div className="pt-4 border-t border-[#B5832C]/35 grid grid-cols-1 sm:grid-cols-3 gap-6">
             {[
               {
                 icon: Award,
