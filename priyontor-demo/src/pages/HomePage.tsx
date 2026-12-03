@@ -1426,14 +1426,14 @@ const featuredProducts = useMemo(
         </div>
       </section>
 
-     
-
-
-      
-
-
       
       {/* 11. PATRON TESTIMONIALS */}
+
+
+
+
+
+
       {/* <TestimonialsSection /> */}
 
       {/* 11. CONTACT FORM & NEWTOWN STORE DETAILS */}

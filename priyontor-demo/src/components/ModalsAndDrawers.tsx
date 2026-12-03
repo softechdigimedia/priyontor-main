@@ -71,6 +71,7 @@ interface ModalsAndDrawersProps {
     city?: string;
   }) => Promise<void>;
   onLogout: () => Promise<void>;
+  onGoogleSignIn: () => Promise<void>;
 }
 
 export const ModalsAndDrawers: React.FC<ModalsAndDrawersProps> = ({
@@ -98,6 +99,7 @@ export const ModalsAndDrawers: React.FC<ModalsAndDrawersProps> = ({
   onLogin,
   onSignup,
   onLogout,
+  onGoogleSignIn,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [macroScale, setMacroScale] = useState(2);
@@ -116,9 +118,11 @@ export const ModalsAndDrawers: React.FC<ModalsAndDrawersProps> = ({
   const [showSignupPassword, setShowSignupPassword] = useState(false);
 
   const [authError, setAuthError] = useState<string | null>(null);
+  const [googleLoading, setGoogleLoading] = useState(false);
 
   useEffect(() => {
     setAuthError(null);
+    setGoogleLoading(false);
   }, [activeModal]);
 
   useEffect(() => {
@@ -178,6 +182,19 @@ export const ModalsAndDrawers: React.FC<ModalsAndDrawersProps> = ({
       setSignupConfirm('');
     } catch (err) {
       setAuthError(err instanceof Error ? err.message : 'Unable to create account right now.');
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setAuthError(null);
+    setGoogleLoading(true);
+
+    try {
+      await onGoogleSignIn();
+      // Supabase redirects to Google; the page navigates away on success.
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : 'Unable to sign in with Google.');
+      setGoogleLoading(false);
     }
   };
 
@@ -778,7 +795,7 @@ export const ModalsAndDrawers: React.FC<ModalsAndDrawersProps> = ({
               </div>
             )}
 
-            {/* LOGIN, SIGNUP & PATRON ACCOUNT MODAL */}
+            {/* LOGIN, SIGNUP MODAL */}
             {(activeModal === 'login' || activeModal === 'signup' || activeModal === 'account') && (
               <div className="space-y-5">
                 {authUser ? (
@@ -1160,12 +1177,69 @@ export const ModalsAndDrawers: React.FC<ModalsAndDrawersProps> = ({
                       </form>
                     )}
 
-                    <div className="pt-2 border-t border-[#DFCCA6] flex items-center gap-2 text-[11px] text-[#5E4346]">
-                      <ShieldCheck className="w-4 h-4 text-[#7D5718] shrink-0" aria-hidden="true" />
-                      <span>
-                        Passwords use scrypt hashing with verified HTTP-only session cookies.
-                      </span>
-                    </div>
+                  
+{/* Google OAuth Divider */}
+<div className="relative my-5">
+  <div className="absolute inset-0 flex items-center">
+    <div className="w-full border-t border-[#DFCCA6]" />
+  </div>
+
+  <div className="relative flex justify-center">
+    <span className="bg-[#FDF3DC] px-4 text-[10px] uppercase tracking-[0.15em] text-[#5E4346]">
+      Or continue with
+    </span>
+  </div>
+</div>
+
+{/* Google Sign In Button */}
+<button
+  type="button"
+  onClick={handleGoogleSignIn}
+  disabled={authLoading || googleLoading}
+  className="w-full flex items-center justify-center gap-3
+    py-3.5 px-4
+    bg-white border border-[#DFCCA6]
+    hover:border-[#4A0D1B] hover:bg-[#FFFDF8]
+    disabled:opacity-60 disabled:cursor-not-allowed
+    text-[#241214] text-[11px] font-semibold
+    tracking-[0.12em] uppercase
+    transition-all duration-200 min-h-[46px]"
+>
+  {googleLoading ? (
+    <span className="w-5 h-5 border-2 border-[#4A0D1B]
+      border-t-transparent rounded-full animate-spin" />
+  ) : (
+    <svg
+      className="w-5 h-5"
+      viewBox="0 0 48 48"
+      aria-hidden="true"
+    >
+      <path
+        fill="#4285F4"
+        d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15Z"
+      />
+      <path
+        fill="#34A853"
+        d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3C9.2 39.5 16.1 44 24 44Z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M12.6 27.5a12 12 0 0 1 0-7.1v-5.3H5.8a20 20 0 0 0 0 17.7l6.8-5.3Z"
+      />
+      <path
+        fill="#EA4335"
+        d="M24 12.1c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4 16.1 4 9.2 8.5 5.8 15.1l6.8 5.3c1.6-4.8 6.1-8.3 11.4-8.3Z"
+      />
+    </svg>
+  )}
+
+  <span>
+    {googleLoading
+      ? 'CONNECTING TO GOOGLE...'
+      : 'CONTINUE WITH GOOGLE'}
+  </span>
+</button>
+
                   </>
                 )}
               </div>

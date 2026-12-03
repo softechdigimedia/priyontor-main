@@ -7,6 +7,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import AdminPortal from './admin/AdminPortal';
 import { PRODUCTS } from './data/archiveData';
 import { PolicyEntry } from './data/priyontorInfo';
+import { AuthProvider } from './hooks/useAuth';
 import {
   AuthUser,
   BagItem,
@@ -27,6 +28,7 @@ import {
   syncPatronWishlist,
 } from './services/authApi';
 import { fetchPatronOrders } from './services/ordersApi';
+import { supabase } from './integrations/supabase/client';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { PriyontorLoadingScreen } from './components/PriyontorLoadingScreen';
@@ -41,7 +43,7 @@ import {AboutPage} from './pages/About';
 function StorefrontApp() {
   const [currentPage, setCurrentPage] = useState<PageRoute>('home');
   const [selectedProduct, setSelectedProduct] = useState<Product>(PRODUCTS[0]);
-  const [currency, setCurrency] = useState<CurrencyCode>('INR');
+  const [currency] = useState<CurrencyCode>('INR');
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
   const [bag, setBag] = useState<BagItem[]>([]);
   // PDF Requirement: 5% Welcome Discount [PRIYO5] pop-up opens right after launching the website
@@ -133,6 +135,25 @@ function StorefrontApp() {
       showToast(`Account created. Welcome to Priyontor, ${user.name}.`);
     } finally {
       setAuthLoading(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setAuthLoading(true);
+
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          // Supabase restores the session on this URL after Google authentication.
+          redirectTo: window.location.origin,
+        },
+      });
+
+      if (error) throw error;
+    } catch (error) {
+      setAuthLoading(false);
+      throw error;
     }
   };
 
@@ -320,6 +341,8 @@ function StorefrontApp() {
   const totalBagCount = bag.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
+
+        <AuthProvider>
     <div className="storefront-shell min-h-screen flex flex-col text-[#241214]">
       
 
@@ -474,6 +497,7 @@ function StorefrontApp() {
         onLogin={handleLogin}
         onSignup={handleSignup}
         onLogout={handleLogout}
+        onGoogleSignIn={handleGoogleSignIn}
       />
 
       {/* Accessible Live Toast Notification */}
@@ -489,6 +513,7 @@ function StorefrontApp() {
         )}
       </div>
     </div>
+    </AuthProvider>
   );
 }
 

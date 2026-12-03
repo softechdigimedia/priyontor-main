@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Heart, LogIn, LogOut, Menu, ShoppingBag, User, X } from 'lucide-react';
 import { AuthUser, PageRoute } from '../types/archive';
-import { LotusMotif } from './HeritageMotifs';
+
 
 interface HeaderProps {
   currentPage: PageRoute;
@@ -30,7 +30,6 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenLogin,
   onOpenSignup,
   onLogout,
-  onOpenPolicies,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
