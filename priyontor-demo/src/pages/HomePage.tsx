@@ -565,7 +565,7 @@ const featuredProducts = useMemo(
             <span>SHOP COLLECTIONS</span>
             <ArrowRight className="w-4 h-4 text-[#E5C37A]" aria-hidden="true" />
           </button>
-
+{/* 
           <button
             type="button"
             onClick={() => onNavigate('discover')}
@@ -584,7 +584,7 @@ const featuredProducts = useMemo(
             "
           >
             <span>STATE SAREES MAP</span>
-          </button>
+          </button> */}
 
         </div>
 
@@ -820,8 +820,6 @@ const featuredProducts = useMemo(
 
 
        {/* 8. INTERACTIVE 12-STATE SAREE MAP OF INDIA */}
-
-
     
 <section
   aria-labelledby="cartography-heading"
@@ -1043,7 +1041,7 @@ const featuredProducts = useMemo(
           <ArrowRight className="w-4 h-4 text-[#E5C37A] shrink-0" />
         </button>
 
-        <button
+        {/* <button
           type="button"
           onClick={() =>
             onNavigate('discover', `region-${activeCorridor.id}`)
@@ -1052,7 +1050,7 @@ const featuredProducts = useMemo(
         >
           <span>{activeCorridor.ctaLabel}</span>
           <ArrowRight className="w-4 h-4" />
-        </button>
+        </button> */}
 
       </div>
 

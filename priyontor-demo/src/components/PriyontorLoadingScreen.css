@@ -1,95 +1,100 @@
 
-:root{--gold:#e2c27a;--gold-d:#a8803a;--gold-l:#fff1c4;--bg:#3a0d10}
-.priyontor-loader-root *{box-sizing:border-box}
-.priyontor-loader-root{position:fixed;inset:0;width:100%;height:100%;z-index:2147483647;isolation:isolate;pointer-events:auto;overflow:hidden;font-family:Georgia,"Times New Roman",serif}
-
-#loader{position:absolute;inset:0;overflow:hidden;z-index:1;transition:opacity .9s ease,visibility .9s}
-#loader.done{opacity:0;visibility:hidden}
-#loader::before{content:"";position:absolute;inset:0;background:
- radial-gradient(ellipse at 50% 85%,rgba(120,10,20,.35),transparent 60%),
- linear-gradient(180deg,rgba(25,0,4,.65) 0%,rgba(40,4,8,.25) 40%,rgba(30,0,5,.6) 100%)}
-#loader::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 160px 40px rgba(15,0,3,.7);pointer-events:none}
-/* ornament */
-.orn{position:absolute;left:50%;bottom:-2%;width:min(118vw,760px);transform:translateX(-50%);opacity:0;animation:rise 1.6s .3s ease-out forwards;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
-@keyframes rise{from{opacity:0;transform:translate(-50%,40px) scale(.94)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
-.draw{fill:none;stroke:url(#g);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;stroke-dashoffset:400;animation:stroke 2.4s ease-out forwards}
-@keyframes stroke{to{stroke-dashoffset:0}}
-.fan {
-  fill: none !important;
-  stroke: none !important;
-}
-.dotring circle{fill:var(--gold);opacity:0;animation:pop .5s ease-out forwards}
-@keyframes pop{to{opacity:.95}}
-/* sparkle */
-.sp{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);pointer-events:none;opacity:0;animation:tw var(--d) var(--t) infinite ease-in-out}
-.sp::before,.sp::after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(90deg,transparent,#fff,transparent)}
-.sp::before{width:100%;height:2px;transform:translate(-50%,-50%)}
-.sp::after{width:2px;height:100%;transform:translate(-50%,-50%);background:linear-gradient(180deg,transparent,#fff,transparent)}
-.sp i{position:absolute;left:50%;top:50%;width:30%;height:30%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#fff,rgba(255,230,170,.6) 45%,transparent 70%)}
-@keyframes tw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}45%,55%{opacity:1;transform:scale(1) rotate(45deg)}}
-.apex{--s:90px}
-
-.logo{position:absolute;left:50%;top:15%;width:min(40vw,200px);transform:translate(-50%,-50%);padding:5px;border-radius:14px;opacity:0;animation:logoIn 1.4s .6s ease-out forwards;z-index:2}
-.logo img{display:block;width:100%;height:auto;border-radius:10px}
-@keyframes logoIn{from{opacity:0;transform:translate(-50%,-42%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-/* progress */
-.meta{position:absolute;left:0;right:0;top:38%;transform:translateY(-50%);text-align:center;color:var(--gold-l)}
-.meta .t{font-size:clamp(14px,3.6vw,18px);letter-spacing:.42em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.6);animation:fade 2.4s ease-in-out infinite}
-@keyframes fade{50%{opacity:.55}}
-.bar{width:min(52vw,240px);height:2px;margin:18px auto 0;background:rgba(226,194,122,.22);position:relative;overflow:hidden;border-radius:2px}
-.bar b{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--gold-d),var(--gold-l),var(--gold));box-shadow:0 0 10px var(--gold)}
-.pct{margin-top:10px;font-size:12px;letter-spacing:.3em;color:var(--gold);opacity:.85}
-
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
-
-#loader { transition: opacity .45s ease, visibility .45s ease; }
-#loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
-#loader .bar b { animation: loaderProgress 4s linear forwards; }
-@keyframes loaderProgress { from { width: 0; } to { width: 100%; } }
-
-/* Full-viewport top layer: no storefront UI can show through during loading. */
-.priyontor-loader-root,#loader{max-width:none!important;max-height:none!important}
-
-
-
-
-
-
-/* Clean textured background layer: subtle zoom in, then return to 1:1. */
-#loader .loader-background{
-  position:absolute;
-  inset:0;
-  z-index:0;
-  background-image:url(/public/images/priyontor-damask-background.webp);
-  background-size:cover;
-  background-position:center center;
-  background-repeat:no-repeat;
-  transform:scale(1);
-  transform-origin:center center;
-  animation:loaderBackgroundZoom 4s cubic-bezier(.4,0,.2,1) both;
-  will-change:transform;
-}
-@keyframes loaderBackgroundZoom{
-  0%{transform:scale(1)}
-  22%{transform:scale(1.065)}
-  100%{transform:scale(1)}
-}
-#loader::before{z-index:1}
-#loader::after{z-index:3}
-#loader .logo,#loader .meta,#loader .orn,#loader .sp{z-index:2}
-@media (prefers-reduced-motion:reduce){
-  #loader .loader-background{animation:none;transform:none}
+:root {
+  --gold: #e2c27a;
+  --gold-d: #a8803a;
+  --gold-l: #fff1c4;
+  --maroon: #4a0d1b;
+  --bg: #3a0d10;
 }
 
+.priyontor-loader-root * {
+  box-sizing: border-box;
+}
+
+.priyontor-loader-root {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2147483647;
+  isolation: isolate;
+  pointer-events: auto;
+  overflow: hidden;
+  font-family: Georgia, "Times New Roman", serif;
+}
 
 /* =========================================
-   PRIYONTOR LOADER - NEW ELEMENT POSITIONS
-   Keep original colors, textures and animations
+   MAIN LOADER
 ========================================= */
 
-/* 1. MANDALA AT THE TOP */
+#loader {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+  background: transparent;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+#loader.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Completely remove dark overlays and vignette */
+
+#loader::before,
+#loader::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* =========================================
+   BACKGROUND IMAGE
+========================================= */
+
+#loader .loader-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background-image: url("/images/priyontor-damask-background.webp");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  transform: scale(1);
+  transform-origin: center center;
+
+  animation: loaderBackgroundZoom 4s cubic-bezier(.4, 0, .2, 1) both;
+
+  will-change: transform;
+}
+
+@keyframes loaderBackgroundZoom {
+  0% {
+    transform: scale(1);
+  }
+
+  22% {
+    transform: scale(1.065);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* =========================================
+   MANDALA ORNAMENT
+========================================= */
+
 #loader .orn {
   position: absolute;
+
   left: 50%;
   top: -2%;
   bottom: auto;
@@ -97,11 +102,16 @@
   width: min(118vw, 760px);
 
   transform: translateX(-50%);
+  transform-origin: center;
+
+  opacity: 0;
+  z-index: 2;
 
   animation: mandalaTop 1.6s 0.3s ease-out forwards;
+
+  filter: none;
 }
 
-/* Mandala entrance */
 @keyframes mandalaTop {
   from {
     opacity: 0;
@@ -114,7 +124,155 @@
   }
 }
 
-/* 2. LOGO AT THE BOTTOM */
+/* Mandala drawing animation */
+
+.draw {
+  fill: none;
+  stroke: url(#g);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+
+  animation: stroke 2.4s ease-out forwards;
+}
+
+@keyframes stroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* No background shape behind mandala */
+
+.fan {
+  fill: none !important;
+  stroke: none !important;
+}
+
+/* Mandala decorative dots */
+
+.dotring circle {
+  fill: var(--gold);
+  opacity: 0;
+  animation: pop 0.5s ease-out forwards;
+}
+
+@keyframes pop {
+  to {
+    opacity: 0.95;
+  }
+}
+
+/* =========================================
+   GRADIENT SPARKLE EFFECTS
+========================================= */
+
+.sp {
+  position: absolute;
+
+  width: var(--s);
+  height: var(--s);
+
+  margin: calc(var(--s) / -2);
+
+  pointer-events: none;
+  opacity: 0;
+
+  z-index: 5;
+
+  animation: tw var(--d) var(--t) infinite ease-in-out;
+}
+
+/* Horizontal sparkle */
+
+.sp::before {
+  content: "";
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 100%;
+  height: 2px;
+
+  transform: translate(-50%, -50%);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #fff,
+    transparent
+  );
+}
+
+/* Vertical sparkle */
+
+.sp::after {
+  content: "";
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 2px;
+  height: 100%;
+
+  transform: translate(-50%, -50%);
+
+  background: linear-gradient(
+    180deg,
+    transparent,
+    #fff,
+    transparent
+  );
+}
+
+/* Sparkle centre glow */
+
+.sp i {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 30%;
+  height: 30%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    #fff 0%,
+    rgba(255, 230, 170, 0.8) 45%,
+    transparent 70%
+  );
+}
+
+@keyframes tw {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+
+  45%, 55% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+.apex {
+  --s: 90px;
+}
+
+/* =========================================
+   LOGO POSITION
+========================================= */
+
 #loader .logo {
   position: absolute;
 
@@ -124,12 +282,26 @@
 
   width: min(40vw, 200px);
 
+  padding: 5px;
+
   transform: translateX(-50%);
 
-  padding: 5px;
-  z-index: 2;
+  opacity: 0;
+  z-index: 6;
+
+  background: transparent !important;
+  box-shadow: none !important;
 
   animation: logoBottom 1.4s 0.6s ease-out forwards;
+}
+
+#loader .logo img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  border-radius: 0;
 }
 
 @keyframes logoBottom {
@@ -144,7 +316,10 @@
   }
 }
 
-/* 3. LOADING BAR AT THE BOTTOM */
+/* =========================================
+   LOADING TEXT
+========================================= */
+
 #loader .meta {
   position: absolute;
 
@@ -156,24 +331,155 @@
 
   transform: none;
 
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
   text-align: center;
-  color: var(--gold-l);
+
+  color: var(--maroon);
+
+  opacity: 1;
+  visibility: visible;
+
+  z-index: 10;
+
+  pointer-events: none;
 }
 
-/* Keep original loading typography */
+/* LOADING typography */
+
 #loader .meta .t {
+  display: block;
+
+  font-family: Georgia, "Times New Roman", serif;
+
   font-size: clamp(14px, 3.6vw, 18px);
+
+  font-weight: 500;
+
   letter-spacing: 0.42em;
+  text-transform: uppercase;
+
+  color: var(--maroon);
+
+  opacity: 1;
+  visibility: visible;
+
+  text-shadow: 0 1px 2px rgba(255, 241, 196, 0.8);
+
+  animation: fade 2.4s ease-in-out infinite;
 }
 
-/* Keep original progress bar */
+@keyframes fade {
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* =========================================
+   PROGRESS BAR
+========================================= */
+
 #loader .bar {
+  position: relative;
+
+  display: block;
+
   width: min(52vw, 240px);
+  height: 3px;
+
   margin: 18px auto 0;
+
+  overflow: hidden;
+
+  background: rgba(168, 128, 58, 0.35);
+
+  border-radius: 3px;
+
+  opacity: 1;
+  visibility: visible;
 }
 
-/* 4. RESPONSIVE MOBILE POSITIONING */
+/* Animated gold progress */
+
+#loader .bar b {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  display: block;
+
+  width: 0%;
+
+  background: linear-gradient(
+    90deg,
+    var(--gold-d),
+    var(--gold-l),
+    var(--gold)
+  );
+
+  box-shadow: 0 0 10px rgba(226, 194, 122, 0.65);
+
+  animation: loaderProgress 4s linear forwards;
+}
+
+@keyframes loaderProgress {
+  from {
+    width: 0%;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   PERCENTAGE TEXT
+========================================= */
+
+#loader .pct {
+  display: block;
+
+  margin-top: 10px;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 12px;
+
+  font-weight: 500;
+
+  letter-spacing: 0.3em;
+
+  color: var(--gold-d);
+
+  opacity: 1;
+  visibility: visible;
+
+  text-shadow: 0 1px 2px rgba(255, 241, 196, 0.8);
+}
+
+/* =========================================
+   FULL VIEWPORT
+========================================= */
+
+.priyontor-loader-root,
+#loader {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+/* =========================================
+   TABLET AND MOBILE
+========================================= */
+
 @media (max-width: 768px) {
+
   #loader .orn {
     top: 0;
     width: 125vw;
@@ -191,10 +497,15 @@
   #loader .bar {
     width: min(65vw, 240px);
   }
+
 }
 
-/* 5. SMALL HEIGHT SCREENS */
+/* =========================================
+   SMALL HEIGHT SCREENS
+========================================= */
+
 @media (max-height: 600px) {
+
   #loader .orn {
     width: min(90vw, 500px);
   }
@@ -207,4 +518,25 @@
   #loader .meta {
     bottom: 5%;
   }
+
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .priyontor-loader-root *,
+  .priyontor-loader-root *::before,
+  .priyontor-loader-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+
+  #loader .loader-background {
+    animation: none;
+    transform: none;
+  }
+
 }

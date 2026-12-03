@@ -290,9 +290,7 @@ export const Footer: React.FC<FooterProps> = ({
             <button type="button" onClick={() => onOpenPolicyTab('privacy')} className="hover:text-[#E5C37A]">
               PRIVACY POLICY
             </button>
-            <button type="button" onClick={() => onNavigate('home', 'about-heritage')} className="hover:text-[#E5C37A]">
-              FOUNDER STORY
-            </button>
+           
           </div>
         </div>
      
