@@ -209,17 +209,17 @@ export function PriyontorLoadingScreen({
             aria-hidden="true"
           >
             <defs>
-              <linearGradient
-                id="g"
-                x1="0"
-                y1="0"
-                x2="1"
-                y2="1"
-              >
-                <stop offset="0" stopColor="#f6dd9c" />
-                <stop offset=".5" stopColor="#c9a15a" />
-                <stop offset="1" stopColor="#8f6a2c" />
-              </linearGradient>
+         <linearGradient
+  id="g"
+  x1="0"
+  y1="0"
+  x2="1"
+  y2="1"
+>
+  <stop offset="0" stopColor="#7D263B" />
+  <stop offset=".5" stopColor="#4A0D1B" />
+  <stop offset="1" stopColor="#2F0710" />
+</linearGradient>
             </defs>
 
             <path
