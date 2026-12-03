@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { Heart, LogIn, LogOut, Menu, ShoppingBag, User, X } from 'lucide-react';
 import { AuthUser, PageRoute } from '../types/archive';
+import { supabase } from '../integrations/supabase/client';
+import { useEffect } from 'react';
+import { ShieldCheck } from 'lucide-react';
 
 
 interface HeaderProps {
@@ -76,6 +79,39 @@ export const Header: React.FC<HeaderProps> = ({
       action: () => onNavigate('home', 'contact-store'),
     },
   ];
+
+  const [isAdmin, setIsAdmin] = useState(false);
+
+useEffect(() => {
+  let active = true;
+
+  const checkAdminRole = async () => {
+    if (!authUser?.id) {
+      setIsAdmin(false);
+      return;
+    }
+
+    const { data, error } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', authUser.id);
+
+    if (!active) return;
+
+    setIsAdmin(
+      !error &&
+      (data || []).some((item) =>
+        ['admin', 'manager'].includes(item.role)
+      )
+    );
+  };
+
+  checkAdminRole();
+
+  return () => {
+    active = false;
+  };
+}, [authUser?.id]);
 
   return (
     <>
@@ -218,6 +254,20 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="hidden md:flex items-center justify-end gap-2.5 flex-1 font-semibold text-[10px] tracking-[0.12em] uppercase">
             {authUser ? (
               <div className="flex items-center gap-1.5">
+                {isAdmin && (
+  <button
+    type="button"
+    onClick={() => window.location.assign('/admin')}
+    className="inline-flex items-center gap-2 px-3 py-2
+      border border-[#B5832C] bg-[#4A0D1B]
+      text-[#FDF3DC] hover:bg-[#2F0710]
+      text-[10px] font-semibold tracking-wider
+      uppercase whitespace-nowrap"
+  >
+    <ShieldCheck size={15} />
+    ADMIN PORTAL
+  </button>
+)}
                 <button
                   type="button"
                   onClick={onOpenAccount}
@@ -328,6 +378,24 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="pt-2 pb-1">
               {authUser ? (
                 <div className="flex flex-wrap items-center justify-between gap-2 py-2">
+                  {isAdmin && (
+  <button
+    type="button"
+    onClick={() => {
+      window.location.assign('/admin');
+      setMobileMenuOpen(false);
+    }}
+    className="w-full flex items-center gap-2
+      px-3 py-3 mt-2
+      border border-[#B5832C]
+      bg-[#4A0D1B]
+      text-[#FDF3DC]
+      text-xs font-semibold tracking-widest"
+  >
+    <ShieldCheck size={16} />
+    ADMIN PORTAL
+  </button>
+)}
                   <button
                     type="button"
                     onClick={() => {
