@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { SAREE_MAP_HOTSPOTS } from '../data/archiveData';
 import { SareeMapCategoryId } from '../types/archive';
@@ -10,8 +11,7 @@ interface InteractiveSareeMapProps {
   productCounts: Record<SareeMapCategoryId, number>;
 }
 
-const SAREE_MAP_IMAGE_SRC =
-  '/assets/aistudio/map.jfif';
+const SAREE_MAP_IMAGE_SRC = '/assets/aistudio/map.jfif';
 
 export const InteractiveSareeMap: React.FC<InteractiveSareeMapProps> = ({
   activeHotspotId,
@@ -30,20 +30,22 @@ export const InteractiveSareeMap: React.FC<InteractiveSareeMapProps> = ({
           className="w-full h-full object-contain block"
         />
 
-        {/* Subtle Top-Left Cartographic Instruction Badge */}
-        <div className="pointer-events-none absolute bottom-2.5 right-2.5 bg-[#FDF3DC]/95 border border-[#DFCCA6] px-2.5 py-1 text-[9px] font-semibold tracking-[0.12em] uppercase text-[#4A0D1B] shadow-xs">
+        {/* Map Instruction Badge */}
+        <div className="pointer-events-none absolute bottom-2.5 right-2.5 bg-[#FDF3DC]/95 border border-[#DFCCA6] px-2.5 py-1.5 text-[13.5px] font-semibold tracking-[0.12em] uppercase text-[#4A0D1B] shadow-xs">
           CLICK ANY SAREE TO SHOP COLLECTION
         </div>
 
-        {/* 12 Clickable Saree Vignette & Label Hotspots */}
+        {/* 12 Clickable Saree Hotspots */}
         {SAREE_MAP_HOTSPOTS.map((hotspot) => {
           const isActive = hotspot.id === activeHotspotId;
-          const inCorridor = activeCorridorId ? hotspot.corridorId === activeCorridorId : false;
+          const inCorridor = activeCorridorId
+            ? hotspot.corridorId === activeCorridorId
+            : false;
           const count = productCounts[hotspot.id] ?? 0;
 
           return (
             <React.Fragment key={hotspot.id}>
-              {/* Folded Saree + Region Text Hotspot */}
+              {/* Saree Vignette Hotspot */}
               <button
                 type="button"
                 onMouseEnter={() => onPreviewHotspot(hotspot.id)}
@@ -65,7 +67,7 @@ export const InteractiveSareeMap: React.FC<InteractiveSareeMapProps> = ({
                 }`}
               >
                 <span
-                  className={`pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.5 text-[8px] font-bold tracking-[0.1em] uppercase transition-opacity shadow-xs ${
+                  className={`pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-1 text-[12px] font-bold tracking-[0.1em] uppercase transition-opacity shadow-xs ${
                     isActive
                       ? 'opacity-100 bg-[#4A0D1B] text-[#FDF3DC]'
                       : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 bg-[#2F0710] text-[#FDF3DC]'
@@ -75,7 +77,7 @@ export const InteractiveSareeMap: React.FC<InteractiveSareeMapProps> = ({
                 </span>
               </button>
 
-              {/* State Map Pin Hotspot */}
+              {/* State Map Pin */}
               <button
                 type="button"
                 onMouseEnter={() => onPreviewHotspot(hotspot.id)}
@@ -97,7 +99,9 @@ export const InteractiveSareeMap: React.FC<InteractiveSareeMapProps> = ({
                         : 'w-3 h-3 bg-[#2F0710]/80 border border-[#FDF3DC] hover:w-4.5 hover:h-4.5 hover:bg-[#4A0D1B]'
                   }`}
                 >
-                  {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#FDF3DC]" />}
+                  {isActive && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FDF3DC]" />
+                  )}
                 </span>
               </button>
             </React.Fragment>
@@ -108,12 +112,17 @@ export const InteractiveSareeMap: React.FC<InteractiveSareeMapProps> = ({
   );
 };
 
+
 /* -------------------------------------------------------------------------- */
-/* Textile image directory: moved out of InteractiveSareeMap so the section    */
-/* can render it as its own full-width row. Same data, same click behavior.    */
+/* Textile image directory                                                     */
 /* -------------------------------------------------------------------------- */
 
-const TEXTILE_REFERENCES: { label: string; craft: string; image: string; id: string }[] = [
+const TEXTILE_REFERENCES: {
+  label: string;
+  craft: string;
+  image: string;
+  id: string;
+}[] = [
   { label: 'Andhra Pradesh', craft: 'Mangalgiri', image: 'andhra-pradesh-mangalgiri.webp', id: 'mangalgiri' },
   { label: 'Uttar Pradesh', craft: 'Banarasi', image: 'benaras-up.webp', id: 'banarasi' },
   { label: 'Bihar', craft: 'Bhagalpur Ghicha Tussar', image: 'bhagalpur-ghicha-tussar.webp', id: 'bhagalpuri' },
@@ -143,23 +152,39 @@ export const SareeTextileGrid: React.FC<SareeTextileGridProps> = ({
 }) => {
   return (
     <div className="w-full bg-transparent p-3 sm:p-5 space-y-4">
+
+      {/* Textile Grid Heading */}
       <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
         <div>
-          <p className="text-[9px] tracking-[0.16em] uppercase font-semibold text-[#7D5718]">Explore by region</p>
-          <h3 className="font-serif text-xl sm:text-2xl text-[#4A0D1B]">Textiles across India</h3>
+          <p className="text-[13.5px] tracking-[0.16em] uppercase font-semibold text-[#7D5718]">
+            Explore by region
+          </p>
+
+          <h3 className="font-serif text-[30px] sm:text-4xl text-[#4A0D1B]">
+            Textiles across India
+          </h3>
         </div>
-        <span className="text-[10px] text-[#5E4346]">14 textile references · 12 map locations</span>
+
+        <span className="text-[15px] text-[#5E4346]">
+          14 textile references · 12 map locations
+        </span>
       </div>
 
-      <div className="w-full grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 ">
+      {/* Textile Cards */}
+      <div className="w-full grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
         {TEXTILE_REFERENCES.map((item) => {
           const isActive = item.id === activeHotspotId;
+
           return (
             <button
               key={item.image}
               type="button"
-              onClick={() => onSelectSareeCategory(item.id as SareeMapCategoryId)}
-              onMouseEnter={() => onPreviewHotspot(item.id as SareeMapCategoryId)}
+              onClick={() =>
+                onSelectSareeCategory(item.id as SareeMapCategoryId)
+              }
+              onMouseEnter={() =>
+                onPreviewHotspot(item.id as SareeMapCategoryId)
+              }
               className={`group text-left border transition-colors overflow-hidden ${
                 isActive
                   ? 'border-[#4A0D1B] ring-1 ring-[#4A0D1B]'
@@ -174,9 +199,15 @@ export const SareeTextileGrid: React.FC<SareeTextileGridProps> = ({
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
+
               <div className="px-2.5 py-2.5 bg-[#FDF3DC]">
-                <span className="block text-[9px] uppercase tracking-[0.1em] text-[#7D5718]">{item.label}</span>
-                <span className="block text-[11px] font-semibold text-[#4A0D1B] mt-0.5">{item.craft}</span>
+                <span className="block text-[13.5px] uppercase tracking-[0.1em] text-[#7D5718]">
+                  {item.label}
+                </span>
+
+                <span className="block text-[16.5px] font-semibold text-[#4A0D1B] mt-1">
+                  {item.craft}
+                </span>
               </div>
             </button>
           );
