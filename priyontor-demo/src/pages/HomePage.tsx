@@ -1589,7 +1589,7 @@ const featuredProducts = useMemo(
               <p className="text-sm sm:text-base text-[#4A0D1B] leading-relaxed">
                 Explore Sarees, Designer Sarees, Women&apos;s Co-Ord &amp; Kurta Sets, Blouses, Mens&apos; Ethnic Punjabi, and Kids&apos; Ethnic Wear.
               </p>
-              <div className="flex flex-wrap gap-3 pt-1">
+              {/* <div className="flex flex-wrap gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => onOpenPolicyTab('size-chart')}
@@ -1598,7 +1598,7 @@ const featuredProducts = useMemo(
                   <span>VIEW SIZE CHART &amp; CARE</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
-              </div>
+              </div> */}
             </div>
 
             <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1617,7 +1617,7 @@ const featuredProducts = useMemo(
                   <button
                     type="button"
                     onClick={() => onFilterByCategory(pillar.category)}
-                    className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.14em] uppercase text-[#E5C37A] hover:text-[#FDF3DC]"
+                    className="cursor-pointer inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.14em] uppercase text-[#E5C37A] hover:text-[#FDF3DC]"
                   >
                     <span>{pillar.cta}</span>
                     <ArrowRight className="w-3 h-3" aria-hidden="true" />

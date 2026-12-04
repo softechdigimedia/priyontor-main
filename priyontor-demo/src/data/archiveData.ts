@@ -1540,7 +1540,7 @@ export const OCCASION_PILLARS = [
     description:
       '12 Indian state-wise traditional sarees, contemporary Designer Sarees (₹1,200–₹25,000), tailored Blouses (₹800–₹2,000), and breathable Co-Ord & Kurta Sets (Sizes 38–44).',
     bullets: ['Free Size Heritage Sarees', 'Breathable Sets (Sizes 38–44)', 'Tailored Blouses (₹800–₹2,000)'],
-    cta: 'EXPLORE HER WARDROBE',
+    cta: 'EXPLORE WEAR',
     category: 'sarees' as const,
   },
   {
@@ -1549,7 +1549,7 @@ export const OCCASION_PILLARS = [
     description:
       "Refined Mens' Ethnic Punjabis crafted in pure breathable Cotton and celebratory Silk across chest sizes 38 to 44 (₹1,000–₹6,000).",
     bullets: ['Pure Cotton & Festive Silk', 'Sizes 38, 40, 42 & 44', 'Priced ₹1,000 – ₹6,000'],
-    cta: "EXPLORE MENS' PUNJABI",
+    cta: "EXPLORE  WEAR",
     category: 'mens-punjabi' as const,
   },
   {
@@ -1558,7 +1558,7 @@ export const OCCASION_PILLARS = [
     description:
       "Thoughtfully tailored ethnic ensembles for children: Boys' Ethnic Punjabis (Sizes 18–36, 1–15 Years at ₹1,900) and Girls' Lehenga Dupatta Sets (1–10 Years at ₹2,000).",
     bullets: ['Boys Punjabi ₹1,900 (1–15 Yrs)', 'Girls Lehenga Set ₹2,000 (1–10 Yrs)', 'Soft Skin-Friendly Linings'],
-    cta: "EXPLORE KIDS' WEAR",
+    cta: "EXPLORE  WEAR",
     category: 'kids-wear' as const,
   },
 ];
