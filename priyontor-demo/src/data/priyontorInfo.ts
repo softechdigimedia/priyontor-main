@@ -21,7 +21,7 @@ export const BRAND_INFO = {
   bulkThresholdINR: 20000,
   bulkDiscountPercent: 10,
   firstStoreDiscountPercent: 10,
-  socialPlatforms: ['Instagram', 'Facebook', 'Pinterest'] as const,
+  socialPlatforms: ['Instagram', 'Facebook', ] as const,
 };
 
 export const ABOUT_PRIYONTOR = {
