@@ -62,7 +62,7 @@ export const Header: React.FC<HeaderProps> = ({
     // },
   {
   id: 'about',
-  label: 'ABOUT & FOUNDER',
+  label: 'ABOUT US',
   active: currentPage === 'about',
   action: () => onNavigate('about'),
 },
@@ -74,7 +74,7 @@ export const Header: React.FC<HeaderProps> = ({
     // },
     {
       id: 'contact',
-      label: 'CONTACT & STORE',
+      label: 'CONTACT US',
       active: false,
       action: () => onNavigate('home', 'contact-store'),
     },
@@ -214,7 +214,7 @@ useEffect(() => {
 
 
             ))}
-            <div className="flex items-center gap-2.5 ml-4 ">
+            <div className="flex items-center gap-2.5 ml-50 ">
                <button
               type="button"
               onClick={onOpenWishlist}
