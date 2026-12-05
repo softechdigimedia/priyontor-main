@@ -115,12 +115,12 @@
 @keyframes mandalaTop {
   from {
     opacity: 0;
-    transform: translate(-50%, -40px) scale(0.94);
+    transform: translate(-50%, -40px) scale(0.94) scaleY(-1);
   }
 
   to {
     opacity: 1;
-    transform: translate(-50%, 0) scale(1);
+    transform: translate(-50%, 0) scale(1) scaleY(-1);
   }
 }
 

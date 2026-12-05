@@ -119,7 +119,10 @@ useEffect(() => {
         {/* Deep Wine Announcement Strip */}
         <div className="bg-[#4A0D1B] text-[#FDF3DC] px-4 py-2 text-center border-b border-[#B5832C]/60">
           <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase truncate">
-            REDEFINING INDIAN HERITAGE &amp; CULTURE TO THE WORLD &nbsp;✦&nbsp; USE CODE PRIYO5 FOR 5% OFF ON 1ST ORDER
+            REDEFINING INDIAN HERITAGE &amp; CULTURE TO THE WORLD &nbsp;✦&nbsp; Through Fashion 
+          </p>
+          <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase truncate">
+     USE CODE PRIYO5 FOR 5% OFF ON 1ST ORDER
           </p>
         </div>
 

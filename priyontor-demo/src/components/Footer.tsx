@@ -158,7 +158,7 @@ export const Footer: React.FC<FooterProps> = ({
               <img
                 src="/assets/loadsrceen.png"
                 alt="PRIYONTOR Logo"
-                className="h-32 w-52 object-contain [mask-image:radial-gradient(ellipse_at_center,black_82%,transparent_100%)]"
+                className="h-32 w-62 object-contain [mask-image:radial-gradient(ellipse_at_center,black_82%,transparent_100%)]"
               />
               
             </div>

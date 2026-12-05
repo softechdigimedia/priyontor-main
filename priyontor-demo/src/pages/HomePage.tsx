@@ -77,7 +77,7 @@ const HERO_SLIDES: {
 }[] = [
   {
     kicker: 'LONDON MAHOTSAV 2026',
-    body: "Celebrating India's diverse textile heritage — exquisite handloom sarees, designer drapes, and traditional attire for men and children.",
+    body: "Celebrating India's diverse textile heritage — exquisite handloom sarees, designer drapes, and traditional attire for men, women, and children.",
     origin: 'UTTAR PRADESH · BANARASI',
     productId: 'up-banarasi-silk',
     silkMain: '#98311D',
@@ -440,12 +440,7 @@ const featuredProducts = useMemo(
       </span>
     </h1>
 
-    {/* =========================================
-        COMPACT EDITORIAL CONTENT AREA
 
-        The model image is ABSOLUTE on desktop.
-        It does not contribute to section height.
-    ========================================= */}
 
     <div className="relative mt-6 sm:mt-2">
 
@@ -522,7 +517,7 @@ const featuredProducts = useMemo(
         <div className="flex items-start gap-8 sm:gap-12 mt-6">
 
           <div>
-            <p className="font-sans font-bold text-3xl sm:text-4xl text-[#241214] tabular-nums leading-none">
+            <p className="font-sans font-bold text-3xl sm:text-4xl text-[#241214] tabular-nums leading-none text-center">
               12
             </p>
             <p className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#5E4346] mt-2">
@@ -531,7 +526,7 @@ const featuredProducts = useMemo(
           </div>
 
           <div>
-            <p className="font-sans font-bold text-3xl sm:text-4xl text-[#241214] tabular-nums leading-none">
+            <p className="font-sans font-bold text-3xl sm:text-4xl text-[#241214] tabular-nums leading-none text-center">
               6
             </p>
             <p className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#5E4346] mt-2">
@@ -560,6 +555,7 @@ const featuredProducts = useMemo(
               uppercase
               transition-colors
               min-h-[44px]
+              cursor-pointer
             "
           >
             <span>SHOP COLLECTIONS</span>
@@ -685,33 +681,43 @@ const featuredProducts = useMemo(
 
       {/* LEFT PANEL - WOVEN STORIES */}
       <div className="flex">
-        <div className="jharokha-panel w-full min-h-[420px] border border-[#B5832C]/65 bg-white px-7 sm:px-9 pt-12 pb-9 flex flex-col justify-center space-y-4">
+        <div className="jharokha-panel w-full min-h-[420px] border border-[#B5832C]/65 bg-white px-7 sm:px-9 pt-12 pb-9 flex flex-col items-center justify-center text-center space-y-4">
 
-          <p className="text-[10px] text-center font-semibold tracking-[0.22em] uppercase text-[#4A0D1B]">
-            INDIAN ETHNIC WEAR
+          <LotusMotif
+            className="w-9 h-6"
+            color="#E5C37A"
+            accentColor="#D87277"
+          />
+
+          <div className="space-y-1">
+
+            <p className="font-serif text-2xl sm:text-3xl tracking-[0.06em] text-[#4A0D1B]">
+             Woven 
+            </p>
+
+            <p className="font-serif text-2xl sm:text-3xl tracking-[0.06em] text-[#4A0D1B]">
+           Stories
+            </p>
+
+          </div>
+
+          <p className="text-sm text-[#4A0D1B] max-w-xs leading-relaxed">
+            indian ethnic wear crafted into timeless drapes for every generation.
           </p>
 
-          <h2
-            id="grace-drape-heading"
-            className="font-serif text-4xl sm:text-5xl text-[#4A0D1B] leading-[1.04] text-center italic"
-          >
-            Woven
-            <span className="block font-normal mt-1">
-              Stories
-            </span>
-          </h2>
+          <BenarasGhatMotif
+            className="w-32 h-8"
+            color="#4A0D1B"
+            accentColor="#D87277"
+          />
 
-          <p className="text-sm sm:text-base text-[#4A0D1B] leading-relaxed max-w-xs mx-auto text-center">
-            Heritage weaves and contemporary designs, crafted into timeless drapes for every generation.
-          </p>
-
-          <div className="pt-2 flex justify-center">
+          <div className="pt-1">
             <button
               type="button"
               onClick={() => onNavigate('collections')}
-              className="inline-flex items-center gap-2.5 px-5 py-3 border border-[#E5C37A] hover:bg-[#B5832C] hover:text-[#2F0710] text-[#4A0D1B] text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[42px]"
+              className="inline-flex items-center gap-2.5 px-6 py-3 border border-[#E5C37A] bg-[#4A0D1B] hover:bg-[#E5C37A] hover:text-[#2F0710] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[42px] cursor-pointer"
             >
-              <span>EXPLORE COLLECTION</span>
+              <span>SHOP NOW</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
@@ -756,7 +762,7 @@ const featuredProducts = useMemo(
             <button
               type="button"
               onClick={() => onNavigate('collections')}
-              className="inline-flex items-center gap-2.5 px-6 py-3 border border-[#E5C37A] bg-[#4A0D1B] hover:bg-[#E5C37A] hover:text-[#2F0710] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[42px]"
+              className="inline-flex items-center gap-2.5 px-6 py-3 border border-[#E5C37A] bg-[#4A0D1B] hover:bg-[#E5C37A] hover:text-[#2F0710] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[42px] cursor-pointer"
             >
               <span>SHOP NOW</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -789,21 +795,21 @@ const featuredProducts = useMemo(
 
           </div>
 
+
+          <p className="text-sm text-[#4A0D1B] max-w-xs leading-relaxed">
+            Traditional craftsmanship reimagined in versatile, contemporary styles for wardrobe.
+          </p>
+
           <BenarasGhatMotif
             className="w-32 h-8"
             color="#4A0D1B"
             accentColor="#D87277"
           />
-
-          <p className="text-sm text-[#4A0D1B] max-w-xs leading-relaxed">
-            Traditional craftsmanship reimagined in versatile, contemporary styles for today’s wardrobe.
-          </p>
-
           <div className="pt-1">
             <button
               type="button"
               onClick={() => onNavigate('collections')}
-              className="inline-flex items-center gap-2.5 px-6 py-3 border border-[#E5C37A] bg-[#4A0D1B] hover:bg-[#E5C37A] hover:text-[#2F0710] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[42px]"
+              className="inline-flex items-center gap-2.5 px-6 py-3 border border-[#E5C37A] bg-[#4A0D1B] hover:bg-[#E5C37A] hover:text-[#2F0710] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[42px] cursor-pointer"
             >
               <span>SHOP NOW</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1032,7 +1038,7 @@ const featuredProducts = useMemo(
         <button
           type="button"
           onClick={() => onSelectMapCategory(activeHotspot.id)}
-          className="inline-flex items-center justify-center gap-3 w-full bg-[#4A0D1B] hover:bg-[#390914] text-[#FDF3DC] px-5 py-4 text-[14px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[54px]"
+          className="inline-flex items-center justify-center gap-3 w-full bg-[#4A0D1B] hover:bg-[#390914] text-[#FDF3DC] px-5 py-4 text-[14px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[54px] cursor-pointer"
         >
           <span>
             SHOP {activeHotspot.sareeName.toUpperCase()}
@@ -1216,7 +1222,7 @@ const featuredProducts = useMemo(
               className="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-[#FDF3DC]/95 border border-[#DFCCA6] flex items-center justify-center text-[#4A0D1B]"
             >
               <Heart
-                className={`w-4 h-4 ${
+                className={`w-4 h-4 cursor-pointer ${
                   isSaved ? 'fill-[#D87277] text-[#D87277]' : ''
                 }`}
                 aria-hidden="true"
@@ -1305,7 +1311,7 @@ const featuredProducts = useMemo(
                   onClick={() => onSelectProduct(targetProduct)}
                   className="group flex flex-col items-center text-center"
                 >
-                  <div className=" w-full aspect-[3/4] p-[3px] bg-[#B5832C] group-hover:bg-[#E5C37A] relative shadow-lg">
+                  <div className=" w-full aspect-[3/4] p-[3px] bg-[#B5832C] group-hover:bg-[#E5C37A] relative shadow-lg cursor-pointer transition-colors">
                     <div className=" w-full h-full overflow-hidden bg-[#2F0710] relative">
                     <TextileArtwork
                       artworkId={item.artworkId}
@@ -1399,7 +1405,7 @@ const featuredProducts = useMemo(
                       className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#FDF3DC]/95 flex items-center justify-center text-[#4A0D1B]"
                     >
                       <Heart
-                        className={`w-4 h-4 ${isSaved ? 'fill-[#D87277] text-[#D87277]' : ''}`}
+                        className={`w-4 h-4 cursor-pointer ${isSaved ? 'fill-[#D87277] text-[#D87277]' : ''}`}
                         aria-hidden="true"
                       />
                     </button>
@@ -1428,7 +1434,7 @@ const featuredProducts = useMemo(
                   <button
                     type="button"
                     onClick={() => onQuickAdd(product)}
-                    className="w-full py-2.5 bg-[#4A0D1B] hover:bg-[#390914] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2 transition-colors min-h-[40px]"
+                    className="w-full py-2.5 bg-[#4A0D1B] hover:bg-[#390914] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2 transition-colors min-h-[40px] cursor-pointer"
                   >
                     <ShoppingBag className="w-3.5 h-3.5 text-[#E5C37A]" aria-hidden="true" />
                     <span>Add to Bag</span>
@@ -1458,7 +1464,7 @@ const featuredProducts = useMemo(
               <button
                 type="button"
                 onClick={handleCopyCode}
-                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-[#E5C37A] bg-[#2F0710] hover:bg-[#B5832C] hover:text-[#2F0710] text-xs font-mono tracking-wider transition-colors min-h-[42px]"
+                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-[#E5C37A] bg-[#2F0710] hover:bg-[#B5832C] hover:text-[#2F0710] text-xs font-mono tracking-wider transition-colors min-h-[42px] cursor-pointer"
               >
                 <span>Use Code: {BRAND_INFO.welcomePromoCode}</span>
                 {copiedCode ? (
