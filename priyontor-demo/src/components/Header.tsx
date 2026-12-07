@@ -198,8 +198,8 @@ useEffect(() => {
                 aria-current={item.active ? 'page' : undefined}
                 className={`rounded-xl cursor-pointer relative px-3.5 xl:px-4 h-14 sm:h-16 inline-flex items-center text-[20px] font-semibold tracking-[0.17em] uppercase whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C37A] ${
                   item.active
-                    ? 'text-[#E5C37A] bg-[#5C1223]/75'
-                    : 'text-[#4A0D1B] hover:text-[#E5C37A] hover:bg-[#5C1223]/80'
+                    ? 'text-[#E5C37A] bg-[#5C1223]'
+                    : 'text-[#4A0D1B] hover:text-[#E5C37A] hover:bg-[#5C1223]'
                 }`}
               >
                 <span>{item.label}</span>
