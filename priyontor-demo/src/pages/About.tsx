@@ -24,7 +24,7 @@ export const AboutPage: React.FC<AboutProps> = ({
   onOpenContact,
 }) => {
   return (
-    <main className="flex-1 bg-[#FDF3DC]">
+    <main className="flex-1 ">
       <section
         id="about-heritage"
         aria-labelledby="about-heading"

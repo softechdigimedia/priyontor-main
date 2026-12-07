@@ -576,9 +576,9 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
   };
 
   return (
-    <div className="bg-[#FDF3DC]">
+    <div className="bg-transparent">
       {/* Breadcrumb Bar */}
-      <div className="border-b border-[#DFCCA6] bg-[#FDF3DC]">
+      <div className=" ">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2 text-[10px] tracking-[0.14em] uppercase">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[#5E4346]">
             <button type="button" onClick={() => onNavigate('home')} className="hover:text-[#241214]">
