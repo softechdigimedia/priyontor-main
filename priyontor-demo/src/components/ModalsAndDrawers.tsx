@@ -497,7 +497,7 @@ export const ModalsAndDrawers: React.FC<ModalsAndDrawersProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close dialog"
-              className="absolute top-4 right-4 min-w-[40px] min-h-[40px] flex items-center justify-center text-[#241214] hover:text-[#4A0D1B]"
+              className="cursor-pointer absolute top-4 right-4 min-w-[40px] min-h-[40px] flex items-center justify-center text-[#241214] hover:text-[#4A0D1B]"
             >
               <X className="w-5 h-5" />
             </button>
@@ -531,7 +531,7 @@ export const ModalsAndDrawers: React.FC<ModalsAndDrawersProps> = ({
                     <button
                       type="button"
                       onClick={handleCopyWelcome}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#B5832C] hover:bg-[#D4A44B] text-[#2F0710] text-[10px] font-bold tracking-[0.14em] uppercase min-h-[40px]"
+                      className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 bg-[#B5832C] hover:bg-[#D4A44B] text-[#2F0710] text-[10px] font-bold tracking-[0.14em] uppercase min-h-[40px]"
                     >
                       {copiedWelcomeCode ? (
                         <>
@@ -563,14 +563,14 @@ export const ModalsAndDrawers: React.FC<ModalsAndDrawersProps> = ({
                       onClose();
                       onExploreCollections();
                     }}
-                    className="w-full sm:w-auto px-7 py-3.5 bg-[#4A0D1B] hover:bg-[#2F0710] text-[#FDF3DC] text-[11px] font-semibold tracking-[0.16em] uppercase min-h-[44px]"
+                    className="cursor-pointer w-full sm:w-auto px-7 py-3.5 bg-[#4A0D1B] hover:bg-[#2F0710] text-[#FDF3DC] text-[11px] font-semibold tracking-[0.16em] uppercase min-h-[44px]"
                   >
                     APPLY PRIYO5 &amp; SHOP NOW
                   </button>
                   <button
                     type="button"
                     onClick={onClose}
-                    className="w-full sm:w-auto px-6 py-3.5 border border-[#DFCCA6] hover:border-[#4A0D1B] text-[#5E4346] text-[11px] font-semibold tracking-[0.14em] uppercase min-h-[44px]"
+                    className="cursor-pointer w-full sm:w-auto px-6 py-3.5 border border-[#DFCCA6] hover:border-[#4A0D1B] text-[#5E4346] text-[11px] font-semibold tracking-[0.14em] uppercase min-h-[44px]"
                   >
                     CONTINUE BROWSING
                   </button>
