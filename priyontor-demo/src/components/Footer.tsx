@@ -492,7 +492,7 @@ export const Footer: React.FC<FooterProps> = ({
               PRIVACY POLICY
             </button>
   <p className="  text-[#DFCCA6]">
-                GST NO: {BRAND_INFO.gstNumber} · PAYMENT: UPI &amp; CARD ONLY
+              PAYMENT: UPI &amp; CARD ONLY
               </p>
           </div>
 

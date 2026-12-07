@@ -246,7 +246,7 @@ export const ContactStoreSection: React.FC<ContactStoreSectionProps> = ({
             <span>
               GST NO: <strong className="font-mono text-[#E5C37A]">{BRAND_INFO.gstNumber}</strong>
             </span>
-            <span>{BRAND_INFO.socialPlatforms.join(' · ')}</span>
+            {/* <span>{BRAND_INFO.socialPlatforms.join(' · ')}</span> */}
           </div>
         </div>
 
@@ -334,7 +334,7 @@ export const ContactStoreSection: React.FC<ContactStoreSectionProps> = ({
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Your full name"
-                    className="w-full bg-[#FDF3DC]/45 border border-[#DFCCA6] focus:border-[#4A0D1B] focus:outline-none px-3.5 py-2.5 text-sm text-[#241214] min-h-[44px]"
+                    className="rounded-lg w-full bg-[#FDF3DC]/45 border border-[#DFCCA6] focus:border-[#4A0D1B] focus:outline-none px-3.5 py-2.5 text-sm text-[#241214] min-h-[44px]"
                   />
                 </div>
                 <div>
@@ -352,7 +352,7 @@ export const ContactStoreSection: React.FC<ContactStoreSectionProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full bg-[#FDF3DC]/45 border border-[#DFCCA6] focus:border-[#4A0D1B] focus:outline-none px-3.5 py-2.5 text-sm text-[#241214] min-h-[44px]"
+                    className="rounded-lg w-full bg-[#FDF3DC]/45 border border-[#DFCCA6] focus:border-[#4A0D1B] focus:outline-none px-3.5 py-2.5 text-sm text-[#241214] min-h-[44px]"
                   />
                 </div>
               </div>
@@ -373,7 +373,7 @@ export const ContactStoreSection: React.FC<ContactStoreSectionProps> = ({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98318 09747"
-                    className="w-full bg-[#FDF3DC]/45 border border-[#DFCCA6] focus:border-[#4A0D1B] focus:outline-none px-3.5 py-2.5 text-sm text-[#241214] min-h-[44px]"
+                    className="rounded-lg w-full bg-[#FDF3DC]/45 border border-[#DFCCA6] focus:border-[#4A0D1B] focus:outline-none px-3.5 py-2.5 text-sm text-[#241214] min-h-[44px]"
                   />
                 </div>
                 <div>
@@ -387,7 +387,7 @@ export const ContactStoreSection: React.FC<ContactStoreSectionProps> = ({
                     id={compact ? 'modal-inq-topic' : 'home-inq-topic'}
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    className="w-full bg-[#FDF3DC]/45 border border-[#DFCCA6] focus:border-[#4A0D1B] focus:outline-none px-3.5 py-2.5 text-sm text-[#241214] min-h-[44px]"
+                    className="rounded-lg w-full bg-[#FDF3DC]/45 border border-[#DFCCA6] focus:border-[#4A0D1B] focus:outline-none px-3.5 py-2.5 text-sm text-[#241214] min-h-[44px]"
                   >
                     {INQUIRY_TOPICS.map((item) => (
                       <option key={item} value={item} className="">
@@ -411,7 +411,7 @@ export const ContactStoreSection: React.FC<ContactStoreSectionProps> = ({
                     type="date"
                     value={visitDate}
                     onChange={(e) => setVisitDate(e.target.value)}
-                    className="w-full sm:w-64 bg-[#FDF3DC]/45 border border-[#DFCCA6] focus:border-[#4A0D1B] focus:outline-none px-3.5 py-2.5 text-sm text-[#241214] min-h-[44px]"
+                    className="rounded-lg w-full sm:w-64 bg-[#FDF3DC]/45 border border-[#DFCCA6] focus:border-[#4A0D1B] focus:outline-none px-3.5 py-2.5 text-sm text-[#241214] min-h-[44px]"
                   />
                 </div>
               )}
@@ -431,7 +431,7 @@ export const ContactStoreSection: React.FC<ContactStoreSectionProps> = ({
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share the saree state/weave, garment sizes (38–44 or kids age), or store visit timing you would like assistance with..."
-                  className="w-full bg-[#FDF3DC]/45 border border-[#DFCCA6] focus:border-[#4A0D1B] focus:outline-none px-3.5 py-2.5 text-sm text-[#241214]"
+                  className="rounded-lg w-full bg-[#FDF3DC]/45 border border-[#DFCCA6] focus:border-[#4A0D1B] focus:outline-none px-3.5 py-2.5 text-sm text-[#241214]"
                 />
               </div>
 

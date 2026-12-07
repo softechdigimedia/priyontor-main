@@ -877,7 +877,7 @@ const featuredProducts = useMemo(
             aria-selected={isSelected}
             type="button"
             onClick={() => handleSelectCorridorTab(region.id)}
-            className={`rounded-lgpx-6 py-3 text-[15px] font-semibold tracking-[0.12em] uppercase border transition-colors min-h-[46px] rounded-lg cursor-pointer ${
+            className={`rounded-lg px-6 py-3 text-[15px] font-semibold tracking-[0.12em] uppercase border transition-colors min-h-[46px] rounded-lg cursor-pointer ${
               isSelected
                 ? 'bg-[#4A0D1B] text-[#FDF3DC] border-[#4A0D1B] '
                 : 'bg-[#FFFFFF]/20 text-[#5E4346] border-[#DFCCA6] hover:border-[#4A0D1B]'
@@ -1199,7 +1199,7 @@ const featuredProducts = useMemo(
               type="button"
               onClick={() => onSelectProduct(product)}
               aria-label={`Inspect ${product.title}`}
-              className="w-full h-full block"
+              className="w-full h-full block cursor-pointer"
             >
               <TextileArtwork
                 artworkId={product.artworkId}
@@ -1383,7 +1383,7 @@ const featuredProducts = useMemo(
                     <button
                       type="button"
                       onClick={() => onSelectProduct(product)}
-                      className="w-full h-full block "
+                      className="w-full h-full block cursor-pointer"
                       aria-label={`Inspect ${product.title}`}
                     >
                       <TextileArtwork
