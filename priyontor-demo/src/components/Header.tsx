@@ -265,7 +265,7 @@ useEffect(() => {
       border border-[#B5832C] bg-[#4A0D1B]
       text-[#FDF3DC] hover:bg-[#2F0710]
       text-[10px] font-semibold tracking-wider
-      uppercase whitespace-nowrap"
+      uppercase whitespace-nowrap rounded-lg"
   >
     <ShieldCheck size={15} />
     ADMIN PORTAL
@@ -284,7 +284,7 @@ useEffect(() => {
                   type="button"
                   onClick={onLogout}
                   aria-label="Log out of your account"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#DFCCA6] bg-[#FFFFFF]/70 hover:border-[#4A0D1B] text-[#4A0D1B] text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[38px] whitespace-nowrap cursor-pointer"
+                  className="rounded-lg inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#DFCCA6] bg-[#FFFFFF]/70 hover:border-[#4A0D1B] text-[#4A0D1B] text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[38px] whitespace-nowrap cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>LOG OUT</span>
@@ -295,7 +295,7 @@ useEffect(() => {
                 <button
                   type="button"
                   onClick={onOpenLogin}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#DFCCA6] bg-[#FFFFFF]/80 hover:border-[#4A0D1B] text-[#4A0D1B] text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[38px] whitespace-nowrap cursor-pointer"
+                  className="rounded-lg inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#DFCCA6] bg-[#FFFFFF]/80 hover:border-[#4A0D1B] text-[#4A0D1B] text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[38px] whitespace-nowrap cursor-pointer"
                 >
                   <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>SIGN IN</span>
@@ -303,7 +303,7 @@ useEffect(() => {
                 <button
                   type="button"
                   onClick={onOpenSignup}
-                  className="inline-flex items-center px-3 py-1.5 border border-[#B5832C] bg-[#F7E8C6] hover:bg-[#EBD8AC] text-[#4A0D1B] text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[38px] whitespace-nowrap cursor-pointer"
+                  className="rounded-lg inline-flex items-center px-3 py-1.5 border border-[#B5832C] bg-[#F7E8C6] hover:bg-[#EBD8AC] text-[#4A0D1B] text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[38px] whitespace-nowrap cursor-pointer"
                 >
                   SIGN UP
                 </button>

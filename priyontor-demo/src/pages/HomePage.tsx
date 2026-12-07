@@ -553,6 +553,7 @@ const featuredProducts = useMemo(
               transition-colors
               min-h-[44px]
               cursor-pointer
+              rounded-lg
             "
           >
             <span>SHOP COLLECTIONS</span>
@@ -712,7 +713,7 @@ const featuredProducts = useMemo(
             <button
               type="button"
               onClick={() => onNavigate('collections')}
-              className="inline-flex items-center gap-2.5 px-6 py-3 border border-[#E5C37A] bg-[#4A0D1B] hover:bg-[#E5C37A] hover:text-[#2F0710] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[42px] cursor-pointer"
+              className="rounded-lg inline-flex items-center gap-2.5 px-6 py-3 border border-[#E5C37A] bg-[#4A0D1B] hover:bg-[#E5C37A] hover:text-[#2F0710] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[42px] cursor-pointer"
             >
               <span>SHOP NOW</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -759,7 +760,7 @@ const featuredProducts = useMemo(
             <button
               type="button"
               onClick={() => onNavigate('collections')}
-              className="inline-flex items-center gap-2.5 px-6 py-3 border border-[#E5C37A] bg-[#4A0D1B] hover:bg-[#E5C37A] hover:text-[#2F0710] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[42px] cursor-pointer"
+              className="rounded-lg inline-flex items-center gap-2.5 px-6 py-3 border border-[#E5C37A] bg-[#4A0D1B] hover:bg-[#E5C37A] hover:text-[#2F0710] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[42px] cursor-pointer"
             >
               <span>SHOP NOW</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -806,7 +807,7 @@ const featuredProducts = useMemo(
             <button
               type="button"
               onClick={() => onNavigate('collections')}
-              className="inline-flex items-center gap-2.5 px-6 py-3 border border-[#E5C37A] bg-[#4A0D1B] hover:bg-[#E5C37A] hover:text-[#2F0710] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[42px] cursor-pointer"
+              className="rounded-lg inline-flex items-center gap-2.5 px-6 py-3 border border-[#E5C37A] bg-[#4A0D1B] hover:bg-[#E5C37A] hover:text-[#2F0710] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors min-h-[42px] cursor-pointer"
             >
               <span>SHOP NOW</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -876,9 +877,9 @@ const featuredProducts = useMemo(
             aria-selected={isSelected}
             type="button"
             onClick={() => handleSelectCorridorTab(region.id)}
-            className={`px-6 py-3 text-[15px] font-semibold tracking-[0.12em] uppercase border transition-colors min-h-[46px] rounded-lg cursor-pointer ${
+            className={`rounded-lgpx-6 py-3 text-[15px] font-semibold tracking-[0.12em] uppercase border transition-colors min-h-[46px] rounded-lg cursor-pointer ${
               isSelected
-                ? 'bg-[#4A0D1B] text-[#FDF3DC] border-[#4A0D1B]'
+                ? 'bg-[#4A0D1B] text-[#FDF3DC] border-[#4A0D1B] '
                 : 'bg-[#FFFFFF]/20 text-[#5E4346] border-[#DFCCA6] hover:border-[#4A0D1B]'
             }`}
           >
@@ -928,7 +929,7 @@ const featuredProducts = useMemo(
 
             <div className="flex items-center gap-3">
 
-              <span className="px-3 py-2 bg-[#4A0D1B] text-[#FDF3DC]">
+              <span className="px-3 py-2 bg-[#4A0D1B] text-[#FDF3DC] rounded-lg">
                 {activeHotspot.state.toUpperCase()}
               </span>
 
@@ -962,7 +963,7 @@ const featuredProducts = useMemo(
           {/* FIBER AND WEAVING INFORMATION */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
 
-            <div className="bg-[#FDF3DC] border border-[#DFCCA6] p-4">
+            <div className="bg-[#FDF3DC] border border-[#DFCCA6] p-4 rounded-lg">
 
               <p className="text-[13.5px] font-semibold tracking-[0.14em] uppercase text-[#7D5718]">
                 PRIMARY FIBER
@@ -974,7 +975,7 @@ const featuredProducts = useMemo(
 
             </div>
 
-            <div className="bg-[#FDF3DC] border border-[#DFCCA6] p-4">
+            <div className="bg-[#FDF3DC] border border-[#DFCCA6] p-4 rounded-lg">
 
               <p className="text-[13.5px] font-semibold tracking-[0.14em] uppercase text-[#7D5718]">
                 WEAVE &amp; TECHNIQUE
@@ -1008,7 +1009,7 @@ const featuredProducts = useMemo(
             onClick={() => onSelectProduct(item)}
             className="w-full rounded-lg flex items-center gap-3 p-3 bg-[#FDF3DC]/65 hover:bg-[#FDF3DC] border border-[#DFCCA6] hover:border-[#4A0D1B] text-left transition-colors group min-h-[145px]"
           >
-            <div className="w-16 h-20 shrink-0 overflow-hidden bg-[#F7E8C6] border border-[#DFCCA6]">
+            <div className="w-16 h-20 shrink-0 overflow-hidden bg-[#F7E8C6] border border-[#DFCCA6] rounded-lg">
               <TextileArtwork
                 artworkId={item.artworkId}
                 alt={item.title}
@@ -1035,7 +1036,7 @@ const featuredProducts = useMemo(
         <button
           type="button"
           onClick={() => onSelectMapCategory(activeHotspot.id)}
-          className="inline-flex items-center justify-center gap-3 w-full bg-[#4A0D1B] hover:bg-[#390914] text-[#FDF3DC] px-5 py-4 text-[14px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[54px] cursor-pointer"
+          className="rounded-lg inline-flex items-center justify-center gap-3 w-full bg-[#4A0D1B] hover:bg-[#390914] text-[#FDF3DC] px-5 py-4 text-[14px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[54px] cursor-pointer"
         >
           <span>
             SHOP {activeHotspot.sareeName.toUpperCase()}
@@ -1183,17 +1184,17 @@ const featuredProducts = useMemo(
               <div className="h-[1px] flex-1 bg-[#B5832C]/50" aria-hidden="true" />
             </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 ">
   {featuredProducts.map((product) => {
     const isSaved = wishlistSet.has(product.id);
 
     return (
       <article
         key={product.id}
-        className="bg-white/10  p-3 flex flex-col justify-between"
+        className="bg-white/10  p-3 flex flex-col justify-between "
       >
         <div>
-          <div className="relative aspect-[3/4] overflow-hidden bg-[#F7E8C6] ">
+          <div className="relative aspect-[3/4] overflow-hidden bg-[#F7E8C6] rounded-lg">
             <button
               type="button"
               onClick={() => onSelectProduct(product)}
@@ -1255,7 +1256,7 @@ const featuredProducts = useMemo(
         <button
           type="button"
           onClick={() => onQuickAdd(product)}
-          className="w-full py-2.5 border border-[#4A0D1B] bg-white/10 cursor-pointer hover:bg-[#4A0D1B] text-[#4A0D1B] hover:text-[#FDF3DC] text-[10px] font-semibold tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2 transition-colors min-h-[40px] "
+          className="w-full py-2.5 border border-[#4A0D1B] bg-white/10 cursor-pointer hover:bg-[#4A0D1B] text-[#4A0D1B] hover:text-[#FDF3DC] text-[10px] font-semibold tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2 transition-colors min-h-[40px] rounded-lg"
         >
           <span>ADD TO BAG</span>
           <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1306,9 +1307,9 @@ const featuredProducts = useMemo(
                   key={item.title}
                   type="button"
                   onClick={() => onSelectProduct(targetProduct)}
-                  className="group flex flex-col items-center text-center"
+                  className="group flex flex-col items-center text-center "
                 >
-                  <div className=" w-full aspect-[3/4] p-[3px] bg-[#B5832C] group-hover:bg-[#E5C37A] relative shadow-lg cursor-pointer transition-colors">
+                  <div className=" w-full aspect-[3/4] p-[3px] bg-[#B5832C] group-hover:bg-[#E5C37A] relative shadow-lg cursor-pointer transition-colors rounded-lg">
                     <div className=" w-full h-full overflow-hidden bg-[#2F0710] relative">
                     <TextileArtwork
                       artworkId={item.artworkId}
@@ -1357,7 +1358,7 @@ const featuredProducts = useMemo(
                 key={fiber}
                 type="button"
                 onClick={() => setFiberFilter(fiber)}
-                className={`px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase border transition-colors min-h-[34px] cursor-pointer ${
+                className={`rounded-lg px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase border transition-colors min-h-[34px] cursor-pointer ${
                   fiberFilter === fiber
                     ? 'bg-[#4A0D1B] text-[#FDF3DC] border-[#4A0D1B]'
                     : 'bg-[#FFFFFF]/20 text-[#5E4346] border-[#DFCCA6] hover:border-[#4A0D1B]'
@@ -1378,7 +1379,7 @@ const featuredProducts = useMemo(
                 className="bg-[#FFFFFF]/10  flex flex-col justify-between group hover:shadow-md transition-shadow"
               >
                 <div>
-                  <div className="relative aspect-[3/4] overflow-hidden bg-[#F7E8C6] ">
+                  <div className="relative aspect-[3/4] overflow-hidden bg-[#F7E8C6] rounded-lg">
                     <button
                       type="button"
                       onClick={() => onSelectProduct(product)}
@@ -1431,7 +1432,7 @@ const featuredProducts = useMemo(
                   <button
                     type="button"
                     onClick={() => onQuickAdd(product)}
-                    className="w-full py-2.5 bg-[#4A0D1B] hover:bg-[#390914] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2 transition-colors min-h-[40px] cursor-pointer"
+                    className="w-full py-2.5 bg-[#4A0D1B] hover:bg-[#390914] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2 transition-colors min-h-[40px] cursor-pointer rounded-lg"
                   >
                     <ShoppingBag className="w-3.5 h-3.5 text-[#E5C37A]" aria-hidden="true" />
                     <span>Add to Bag</span>
