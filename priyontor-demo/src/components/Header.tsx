@@ -240,10 +240,10 @@ useEffect(() => {
               title="Shopping Bag"
               className="cursor-pointer relative min-w-[42px] min-h-[42px] flex items-center justify-center text-[#E5C37A]"
             >
-              <ShoppingBag
-  size={23}
-  strokeWidth={2}
-  className="text-[#4A0D1B]"
+<img
+  src="Organic Leaf Shopping Bag Logo.png"
+  alt=""
+  className="w-7 h-7 object-contain"
 />
               {bagCount > 0 && (
                 <span className="absolute top-1.5 right-1 w-3.5 h-3.5 rounded-full bg-[#FDF3DC] text-[#4A0D1B] text-[8px] font-bold flex items-center justify-center">
@@ -342,7 +342,11 @@ useEffect(() => {
               aria-label={`Shopping bag (${bagCount})`}
               className="relative min-w-[42px] min-h-[42px] flex items-center justify-center text-[#4A0D1B]"
             >
-              <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+             <img
+  src="Organic Leaf Shopping Bag Logo.png"
+  alt=""
+  className="w-6 h-6 object-contain z-100"
+/>
               {bagCount > 0 && (
                 <span className="absolute top-1.5 right-1 w-3.5 h-3.5 rounded-full bg-[#FDF3DC] text-[#4A0D1B] text-[8px] font-bold flex items-center justify-center">
                   {bagCount}

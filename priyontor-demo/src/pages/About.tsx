@@ -73,61 +73,81 @@ export const AboutPage: React.FC<AboutProps> = ({
           </div>
 
           {/* Founder Story */}
-          <div className="lg:col-span-6 bg-[#4A0D1B] text-[#FDF3DC] border-2 border-[#B5832C] p-6 sm:p-9 space-y-4 flex flex-col justify-between dark-surface rounded-lg">
 
-            <div className="space-y-4">
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#E5C37A]">
-                  {FOUNDER_STORY.kicker}
-                </p>
+{/* Founder Story */}
+<div
+  className="lg:col-span-6 relative overflow-hidden rounded-lg border-2 border-[#B5832C] min-h-[520px] flex flex-col justify-between p-6 sm:p-9"
+>
 
-                <BenarasGhatMotif
-                  className="w-24 h-7"
-                  color="#E5C37A"
-                  accentColor="#D87277"
-                />
-              </div>
+  {/* Background Image */}
+  <img
+    src="/assets/homepage/shop-by-category/img-1835.webp"
+    alt=""
+    aria-hidden="true"
+    className="absolute inset-0 w-full h-full object-cover object-center"
+  />
 
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#FDF3DC]">
-                {FOUNDER_STORY.title}
-              </h2>
+  {/* Dark Burgundy Overlay */}
+  <div className="absolute inset-0 bg-gradient-to-br from-[#4A0D1B]/95 via-[#4A0D1B]/75 to-[#2F0710]/50" />
 
-              <div className="space-y-3 text-xs sm:text-sm leading-relaxed text-[#E9DAC0]">
-                {FOUNDER_STORY.paragraphs.map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))}
-              </div>
-            </div>
+  {/* Content */}
+  <div className="relative z-10 space-y-4">
 
-            {/* Store and Contact */}
-            <div className="pt-5 border-t border-[#B5832C]/40 flex flex-wrap items-center justify-between gap-3">
+    <div className="flex items-center justify-between gap-3">
+      <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#E5C37A]">
+        {FOUNDER_STORY.kicker}
+      </p>
 
-              <div className="text-xs">
-                <p className="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#E5C37A]">
-                  KOLKATA STORE &amp; WHATSAPP
-                </p>
+      <BenarasGhatMotif
+        className="w-24 h-7"
+        color="#E5C37A"
+        accentColor="#D87277"
+      />
+    </div>
 
-                <p className="text-[#FDF3DC] mt-0.5">
-                  Astra Tower, Newtown, Kolkata – 700161
-                </p>
-              </div>
+    <h2 className="font-serif text-2xl sm:text-3xl text-[#FDF3DC]">
+      {FOUNDER_STORY.title}
+    </h2>
 
-              <button
-                type="button"
-                onClick={onOpenContact}
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#B5832C] hover:bg-[#D4A44B] text-[#2F0710] text-[10px] font-bold tracking-[0.14em] uppercase min-h-[40px] transition-colors"
-              >
-                <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>STORE &amp; CONTACT INFO</span>
-              </button>
+    <div className="space-y-3 text-xs sm:text-sm leading-relaxed text-[#FDF3DC]">
+      {FOUNDER_STORY.paragraphs.map((para, i) => (
+        <p key={i}>{para}</p>
+      ))}
+    </div>
 
-            </div>
-          </div>
+  </div>
+
+  {/* Store and Contact */}
+  <div className="relative z-10 pt-5 mt-8 border-t border-[#E5C37A]/40 flex flex-wrap items-center justify-between gap-3">
+
+    <div className="text-xs">
+      <p className="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#E5C37A]">
+        KOLKATA STORE &amp; WHATSAPP
+      </p>
+
+      <p className="text-[#FDF3DC] mt-1">
+        Astra Tower, Newtown, Kolkata – 700161
+      </p>
+    </div>
+
+    <button
+      type="button"
+      onClick={onOpenContact}
+      className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#B5832C] hover:bg-[#D4A44B] text-[#2F0710] text-[10px] font-bold tracking-[0.14em] uppercase min-h-[40px] transition-colors"
+    >
+      <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+      <span>STORE &amp; CONTACT INFO</span>
+    </button>
+
+  </div>
+
+</div>
+
 
         </div>
       </section>
 
-      <section aria-labelledby="team-heading" className="bg-transparent ">
+      {/* <section aria-labelledby="team-heading" className="bg-transparent ">
               <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-8">
                 <div className="text-center max-w-3xl mx-auto space-y-3">
                   <LotusMotif className="w-9 h-6 mx-auto" color="#4A0D1B" accentColor="#B5832C" />
@@ -153,7 +173,7 @@ export const AboutPage: React.FC<AboutProps> = ({
                   ))}
                 </div>
               </div>
-            </section>
+            </section> */}
       
     </main>
   );
