@@ -39,7 +39,7 @@ import {
 } from '../types/archive';
 import { ContactStoreSection } from '../components/ContactStoreSection';
 import { BenarasGhatMotif, LotusMotif } from '../components/HeritageMotifs';
-import { InteractiveSareeMap,SareeTextileGrid } from '../components/InteractiveSareeMap';
+import { InteractiveSareeMap } from '../components/InteractiveSareeMap';
 // import { TestimonialsSection } from '../components/TestimonialsSection';
 import {
   HeroStarSparkle,
@@ -233,8 +233,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   onQuickAdd,
   onNavigate,
   onFilterByCategory,
-  onFilterByWardrobe,
-  onFilterByRegion,
   onSelectMapCategory,
   onApplyPromoCode,
   onOpenPolicyTab,
@@ -258,8 +256,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [copiedCode, setCopiedCode] = useState(false);
 
   const activeSlide = HERO_SLIDES[heroIdx];
-  const activeCorridor =
-    CORRIDOR_REGIONS.find((c) => c.id === activeCorridorId) ?? CORRIDOR_REGIONS[0];
+
   const activeHotspot =
     SAREE_MAP_HOTSPOTS.find((h) => h.id === previewHotspotId) ?? SAREE_MAP_HOTSPOTS[7];
 
@@ -1496,74 +1493,10 @@ const featuredProducts = useMemo(
         </div>
       </section>
 
-      {/* 7. CURATED COLLECTIONS & LOOKBOOKS */}
-      <section id="curated-lookbooks" aria-labelledby="lookbooks-heading" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-11">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-          <div>
-            <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#7D5718] mb-1">
-              LONDON TO KOLKATA
-            </p>
-            <h2 id="lookbooks-heading" className="font-serif text-4xl sm:text-5xl text-[#4A0D1B]">
-              Collections &amp; Brand Milestones
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('collections')}
-            className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#4A0D1B] hover:text-[#7D5718]"
-          >
-            <span>BROWSE FULL CATALOG</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {LOOKBOOKS.map((book) => (
-            <article
-              key={book.id}
-              className="bg-[#FFFFFF]/30 border border-[#DFCCA6] flex flex-col overflow-hidden group rounded-lg"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <TextileArtwork
-                  artworkId={book.artworkId}
-                  alt={book.title}
-                  className="w-full h-full group-hover:scale-[1.02] transition-transform duration-200"
-                />
-                <span className="absolute top-4 left-4 bg-[#FDF3DC]/95 border border-[#DFCCA6] px-3 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase text-[#4A0D1B]">
-                  {book.volume}
-                </span>
-              </div>
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <h3 className="font-serif text-3xl text-[#241214]">{book.title}</h3>
-                  <p className="text-sm sm:text-base leading-relaxed text-[#5E4346]">
-                    {book.description}
-                  </p>
-                </div>
-                <div className="flex items-center justify-between pt-3 border-t border-[#F7E8C6]">
-                  <button
-                    type="button"
-                    onClick={() => onFilterByRegion(book.regionFilter)}
-                    className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#4A0D1B] hover:text-[#7D5718]"
-                  >
-                    <span>{book.cta}</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                  <span className="font-serif italic text-xs text-[#5E4346]">{book.editionNote}</span>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+      
 
       
       {/* 11. PATRON TESTIMONIALS */}
-
-
-
-
-
 
       {/* <TestimonialsSection /> */}
 
