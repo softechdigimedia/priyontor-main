@@ -55,25 +55,25 @@ export const PRIYONTOR_TEAM = [
   {
     name: 'Sauvik Sabui',
     role: 'International Business Development Strategist',
-    image: '/images/team/sauvik-sabui.jpg',
+    image: '/images/team/sabui.webp',
     bio: 'Sauvik Sabui is the Executive Director of a leading engineering company, bringing over 20 years of professional experience in business leadership, international business development and strategic partnerships. He represented India at the Indo-German Business Partnership Programme, having been selected by Germany’s Ministry of Economic Affairs. Associated with FIEO, CII, GNI and IamSMEofIndia, he brings industry knowledge, strategic insight and a strong professional network to business growth and international market opportunities.',
   },
   {
     name: 'Ankita Ganguly',
     role: 'Export Marketing & Market Entry Strategist | Operations & Sales',
-    image: '/images/team/ankita-ganguly.jpg',
+    image: '/images/team/ankita.webp',
     bio: 'Ankita Ganguly is a certified Export Marketing professional from the Indian Institute of Foreign Trade (IIFT), Kolkata. She specialises in export market-entry strategies, international market research and business development. Alongside overseeing operational functions, she contributes to sales development, client relationship management and business coordination.',
   },
   {
     name: 'Ritwika Bahadur',
     role: 'Digital Marketing & Market Expansion | Content Strategy & Sales',
-    image: '/images/team/ritwika-bahadur.jpg',
+    image: '/images/team/ritwika.webp',
     bio: 'Ritwika Bahadur leads digital marketing, content development and market expansion initiatives. With an academic background in Behavioural Psychology, she brings an understanding of consumer behaviour and audience engagement to marketing strategies. Her experience in content creation and modelling strengthens her approach to visual storytelling, brand positioning and digital presence. She also contributes to sales development and customer engagement.',
   },
   {
     name: 'Parama Mondal',
     role: 'Vendor Relations, Supply Chain & Inventory Management | Sales',
-    image: '/images/team/parama-mondal.jpg',
+    image: '/images/team/parama.webp',
     bio: 'Parama Mondal oversees vendor management, supply-chain coordination and inventory operations. She manages supplier relationships, streamlines procurement processes and maintains inventory control. She is also involved in sales activities and customer coordination, contributing to smooth business operations and growth.',
   },
 ] as const;

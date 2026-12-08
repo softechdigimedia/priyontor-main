@@ -120,11 +120,12 @@ const HERO_SLIDES: {
 ];
 
 const HERO_IMAGE_SLIDES = [
-  { src: '/assets/homepage/hero-banner-slides/Purple Sari at the Historic Ghat.png', alt: 'Priyontor heritage textile editorial' },
+  { src: '/assets/homepage/hero-banner-slides/Purple Sari at the Historic Ghat.webp', alt: 'Priyontor heritage textile editorial' },
   { src: '/assets/homepage/hero-banner-slides/img-1505.webp', alt: 'Priyontor handloom saree collection' },
   { src: '/assets/homepage/hero-banner-slides/img-9738.webp', alt: 'Priyontor traditional Indian attire' },
   { src: '/assets/homepage/hero-banner-slides/img-9978.webp', alt: 'Priyontor artisan textile collection' },
   { src: '/assets/homepage/hero-banner-slides/sri03153.webp', alt: 'Priyontor heritage saree editorial' },
+   { src: '/assets/homepage/hero-banner-slides/Elegant Red Saree Studio Portrait.webp', alt: 'Priyontor heritage saree editorial' }
 ];
 
 const FRAMED_SHOP_CATEGORIES: {
@@ -472,7 +473,7 @@ const productCardWidth = 100 / productVisibleCount;
           }
           className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FDF3DC]/90 text-[#4A0D1B] flex items-center justify-center opacity-80 hover:opacity-100"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4 cursor-pointer" />
         </button>
 
         <button
@@ -485,7 +486,7 @@ const productCardWidth = 100 / productVisibleCount;
           }
           className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FDF3DC]/90 text-[#4A0D1B] flex items-center justify-center opacity-80 hover:opacity-100"
         >
-          <ArrowRight className="w-4 h-4" />
+          <ArrowRight className="w-4 h-4 cursor-pointer" />
         </button>
 
         <div className="absolute bottom-3 right-4 flex gap-1.5">

@@ -94,7 +94,7 @@ export const AboutPage: React.FC<AboutProps> = ({
 
         {/* FOUNDER BACKGROUND IMAGE */}
         <img
-          src="/assets/homepage/shop-by-category/IMG_4338.jpeg"
+          src="/assets/homepage/shop-by-category/IMG_4338.webp"
           alt="Founder of Priyontor"
           className={`absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 ease-in-out ${
             isFounderExpanded ? "scale-110" : "scale-100"
@@ -292,12 +292,12 @@ export const AboutPage: React.FC<AboutProps> = ({
             <div className="absolute inset-0 bg-gradient-to-t from-[#2F0710]/45 via-transparent to-transparent opacity-70" />
 
             {/* Member Number */}
-            <span className="absolute top-4 left-4 font-serif text-3xl text-[#FDF3DC] drop-shadow-md">
+            {/* <span className="absolute top-4 left-4 font-serif text-3xl text-[#FDF3DC] drop-shadow-md">
               0{index + 1}
-            </span>
+            </span> */}
 
             {/* Decorative Motif */}
-            <div className="absolute top-4 right-4">
+            {/* <div className="absolute top-4 right-4">
               {index % 2 === 0 ? (
                 <LotusMotif
                   className="w-7 h-5"
@@ -311,7 +311,7 @@ export const AboutPage: React.FC<AboutProps> = ({
                   accentColor="#E5C37A"
                 />
               )}
-            </div>
+            </div> */}
 
           </div>
 
