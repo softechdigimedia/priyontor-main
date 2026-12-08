@@ -276,14 +276,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 <span className="font-semibold tracking-[0.14em] uppercase text-[#5E4346]">
                   SELECT SIZE: <strong className="text-[#4A0D1B]">{selectedSize}</strong>
                 </span>
-                <button
-                  type="button"
-                  onClick={() => onOpenPolicyTab('size-chart')}
-                  className="inline-flex items-center gap-1 font-semibold tracking-[0.12em] uppercase text-[#4A0D1B] hover:text-[#7D5718] underline underline-offset-2"
-                >
-                  <Ruler className="w-3 h-3" aria-hidden="true" />
-                  <span>SIZE CHART</span>
-                </button>
+          
               </div>
               <div className="flex flex-wrap gap-2">
                 {product.availableSizes.map((sz) => {

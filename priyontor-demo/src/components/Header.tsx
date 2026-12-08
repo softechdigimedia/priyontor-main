@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Heart, LogIn, LogOut, Menu, ShoppingBag, User, X } from 'lucide-react';
+import { Heart, LogIn, LogOut, Menu, Facebook, Instagram , User, X } from 'lucide-react';
 import { AuthUser, PageRoute } from '../types/archive';
 import { supabase } from '../integrations/supabase/client';
 import { useEffect } from 'react';
@@ -115,20 +115,51 @@ useEffect(() => {
 
   return (
     <>
-      <div className="site-header-shell">
-        {/* Deep Wine Announcement Strip */}
-        <div className="bg-[#4A0D1B] text-[#FDF3DC] px-4 py-2 text-center border-b border-[#B5832C]/60">
-          <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase truncate">
-            REDEFINING INDIAN HERITAGE &amp; CULTURE TO THE WORLD &nbsp;✦&nbsp; Through Fashion 
-          </p>
-          <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase truncate">
-     USE CODE PRIYO5 FOR 5% OFF ON 1ST ORDER
-          </p>
-        </div>
 
-        {/* Centered Logo Crest Row (Desktop & Tablet) */}
+<div className="site-header-shell">
+  {/* Deep Wine Announcement Strip */}
+  <div className="relative bg-[#4A0D1B] text-[#FDF3DC] px-4 py-2 border-b border-[#B5832C]/60">
 
-      </div>
+    {/* Announcement Text */}
+    <div className="text-center">
+      <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase truncate">
+        REDEFINING INDIAN HERITAGE &amp; CULTURE TO THE WORLD
+        &nbsp;✦&nbsp; Through Fashion
+      </p>
+      <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase truncate">
+        USE CODE PRIYO5 FOR 5% OFF ON 1ST ORDER
+      </p>
+    </div>
+
+    {/* Social Links */}
+    <div className="flex items-center justify-center gap-4 mt-2 sm:mt-0 sm:absolute sm:right-6 sm:top-1/2 sm:-translate-y-1/2">
+      <a
+        href="https://www.facebook.com/YOUR_PAGE"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook"
+        className="text-[#FDF3DC] hover:text-[#B5832C] transition-colors duration-300"
+      >
+        <Facebook size={16} strokeWidth={1.8} />
+      </a>
+
+      <a
+        href="https://www.instagram.com/YOUR_PAGE"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+        className="text-[#FDF3DC] hover:text-[#B5832C] transition-colors duration-300"
+      >
+        <Instagram size={16} strokeWidth={1.8} />
+      </a>
+    </div>
+
+  </div>
+
+  {/* Centered Logo Crest Row (Desktop & Tablet) */}
+
+</div>
+
 
       {/* Sticky Prominent Deep Wine & Antique Gold Navigation Bar */}
       <header className="sticky top-0 z-40  text-[#FDF3DC] bg-[#F7E8C6] border-t-2 border-b-2 border-[#B5832C] shadow-[0_8px_24px_rgba(47,7,16,0.28)] dark-surface font-semibold  text-[12px] xl:text-[13px] tracking-[0.14em] uppercase">

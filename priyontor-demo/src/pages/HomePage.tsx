@@ -13,6 +13,8 @@ import {
   RefreshCw,
   ShieldCheck,
   ShoppingBag,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import {
   CORRIDOR_REGIONS,
@@ -40,7 +42,7 @@ import {
 import { ContactStoreSection } from '../components/ContactStoreSection';
 import { BenarasGhatMotif, LotusMotif } from '../components/HeritageMotifs';
 import { InteractiveSareeMap } from '../components/InteractiveSareeMap';
-// import { TestimonialsSection } from '../components/TestimonialsSection';
+import { TestimonialsSection } from '../components/TestimonialsSection';
 import {
   HeroStarSparkle,
 } from '../components/HeroEditorialVisuals';
@@ -118,7 +120,7 @@ const HERO_SLIDES: {
 ];
 
 const HERO_IMAGE_SLIDES = [
-  // { src: '/assets/homepage/hero-banner-slides/img-1486.jpeg', alt: 'Priyontor heritage textile editorial' },
+  { src: '/assets/homepage/hero-banner-slides/Purple Sari at the Historic Ghat.png', alt: 'Priyontor heritage textile editorial' },
   { src: '/assets/homepage/hero-banner-slides/img-1505.webp', alt: 'Priyontor handloom saree collection' },
   { src: '/assets/homepage/hero-banner-slides/img-9738.webp', alt: 'Priyontor traditional Indian attire' },
   { src: '/assets/homepage/hero-banner-slides/img-9978.webp', alt: 'Priyontor artisan textile collection' },
@@ -166,6 +168,22 @@ const FRAMED_SHOP_CATEGORIES: {
     category: 'mens-punjabi',
   },
   {
+    id: 'cat-kids',
+    label: "KIDS' ETHNIC WEAR",
+    sub: 'Boys ₹1,900 · Girls ₹2,000',
+    artworkId: 'rajputi-poshak',
+    image: '/assets/homepage/shop-by-category/img-1149.webp',
+    category: 'kids-wear',
+  },
+    {
+    id: 'cat-kids',
+    label: "KIDS' ETHNIC WEAR",
+    sub: 'Boys ₹1,900 · Girls ₹2,000',
+    artworkId: 'rajputi-poshak',
+    image: '/assets/homepage/shop-by-category/img-1149.webp',
+    category: 'kids-wear',
+  },
+    {
     id: 'cat-kids',
     label: "KIDS' ETHNIC WEAR",
     sub: 'Boys ₹1,900 · Girls ₹2,000',
@@ -241,6 +259,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const [heroIdx, setHeroIdx] = useState(0);
   const [heroImageIdx, setHeroImageIdx] = useState(0);
+  
 
   useEffect(() => {
     const timer = window.setInterval(() => setHeroImageIdx((index) => (index + 1) % HERO_IMAGE_SLIDES.length), 5000);
@@ -320,6 +339,83 @@ const featuredProducts = useMemo(
       ),
   [productsById]
 );
+const [categoryIndex, setCategoryIndex] = useState(0);
+const [productIndex, setProductIndex] = useState(0);
+
+const [categoryVisibleCount, setCategoryVisibleCount] = useState(5);
+const [productVisibleCount, setProductVisibleCount] = useState(5);
+
+const [isCategoryPaused, setIsCategoryPaused] = useState(false);
+const [isProductPaused, setIsProductPaused] = useState(false);
+
+useEffect(() => {
+  const updateVisibleCount = () => {
+    const width = window.innerWidth;
+
+    if (width < 640) {
+      setCategoryVisibleCount(2);
+      setProductVisibleCount(2);
+    } else if (width < 1024) {
+      setCategoryVisibleCount(3);
+      setProductVisibleCount(3);
+    } else {
+      setCategoryVisibleCount(5);
+      setProductVisibleCount(5);
+    }
+  };
+
+  updateVisibleCount();
+  window.addEventListener("resize", updateVisibleCount);
+
+  return () => window.removeEventListener("resize", updateVisibleCount);
+}, []);
+
+const categoryMaxIndex = Math.max(
+  0,
+  FRAMED_SHOP_CATEGORIES.length - categoryVisibleCount
+);
+
+const productMaxIndex = Math.max(
+  0,
+  featuredProducts.length - productVisibleCount
+);
+
+useEffect(() => {
+  setCategoryIndex((current) => Math.min(current, categoryMaxIndex));
+}, [categoryMaxIndex]);
+
+useEffect(() => {
+  setProductIndex((current) => Math.min(current, productMaxIndex));
+}, [productMaxIndex]);
+
+useEffect(() => {
+  if (isCategoryPaused || categoryMaxIndex === 0) return;
+
+  const interval = window.setInterval(() => {
+    setCategoryIndex((current) =>
+      current >= categoryMaxIndex ? 0 : current + 1
+    );
+  }, 4000);
+
+  return () => window.clearInterval(interval);
+}, [isCategoryPaused, categoryMaxIndex, categoryIndex]);
+
+useEffect(() => {
+  if (isProductPaused || productMaxIndex === 0) return;
+
+  const interval = window.setInterval(() => {
+    setProductIndex((current) =>
+      current >= productMaxIndex ? 0 : current + 1
+    );
+  }, 4500);
+
+  return () => window.clearInterval(interval);
+}, [isProductPaused, productMaxIndex, productIndex]);
+
+const categoryCardWidth = 100 / categoryVisibleCount;
+const productCardWidth = 100 / productVisibleCount;
+
+
   return (
     <div id="top" className="bg-transparent">
       {/* 1. EDITORIAL TYPOGRAPHIC HERO BANNER */}
@@ -1082,203 +1178,324 @@ const featuredProducts = useMemo(
 
 
       {/* 3. SHOP BY CATEGORY (PDF Categories + Her / His / Little Wardrobe Strip) & FEATURED SELECTION */}
-      <section className="bg-transparent py-8 sm:py-10 border-b border-[#DFCCA6] shop-category-section">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-9">
-          {/* 5-Column Category Cards + Wardrobe Row */}
-          <div>
-            <div className="flex items-center gap-4 mb-6">
-              <div className="h-[1px] flex-1 bg-[#B5832C]/50" aria-hidden="true" />
-              <div className="flex items-center gap-2.5">
-                <LotusMotif className="w-6 h-4" color="#4A0D1B" accentColor="#B5832C" />
-                <h2 className="font-serif text-2xl sm:text-3xl tracking-[0.16em] uppercase text-[#4A0D1B] whitespace-nowrap">
-                  SHOP BY CATEGORY
-                </h2>
-              </div>
-              <div className="h-[1px] flex-1 bg-[#B5832C]/50" aria-hidden="true" />
-            </div>
+     
+<section className="bg-transparent py-8 sm:py-10 border-b border-[#DFCCA6] shop-category-section">
+  <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 shop-category-grid ">
-              {FRAMED_SHOP_CATEGORIES.map((cat) => (
+    {/* SHOP BY CATEGORY */}
+    <div>
+      <div className="flex items-center gap-4 mb-6">
+        <div className="h-[1px] flex-1 bg-[#B5832C]/50" aria-hidden="true" />
+
+        <div className="flex items-center gap-2.5">
+          <LotusMotif
+            className="w-6 h-4"
+            color="#4A0D1B"
+            accentColor="#B5832C"
+          />
+
+          <h2 className="font-serif text-2xl sm:text-3xl tracking-[0.16em] uppercase text-[#4A0D1B] whitespace-nowrap">
+            SHOP BY CATEGORY
+          </h2>
+        </div>
+
+        <div className="h-[1px] flex-1 bg-[#B5832C]/50" aria-hidden="true" />
+      </div>
+
+      <div
+        className="relative"
+        onMouseEnter={() => setIsCategoryPaused(true)}
+        onMouseLeave={() => setIsCategoryPaused(false)}
+        onFocus={() => setIsCategoryPaused(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+            setIsCategoryPaused(false);
+          }
+        }}
+      >
+        <div className="overflow-hidden">
+          <div
+            className="flex transition-transform duration-700 ease-in-out"
+            style={{
+              transform: `translateX(-${categoryIndex * categoryCardWidth}%)`,
+            }}
+          >
+            {FRAMED_SHOP_CATEGORIES.map((cat) => (
+              <div
+                key={cat.id}
+                className="shrink-0 px-1.5 sm:px-2"
+                style={{ width: `${categoryCardWidth}%` }}
+              >
                 <button
-                  key={cat.id}
                   type="button"
                   onClick={() => onFilterByCategory(cat.category)}
-                  className="group relative aspect-[3/4] overflow-hidden text-left shop-category-card jharokha-panel cursor-pointer"
+                  className="group relative block w-full aspect-[3/4] overflow-hidden text-left shop-category-card jharokha-panel cursor-pointer"
                 >
-                <img
-  src={cat.image}
-  alt={cat.label}
-  loading="lazy"
-  decoding="async"
-  fetchPriority="low"
-  width={900}
-  height={1200}
-  className="w-full h-full object-cover "
-/>
+                  <img
+                    src={cat.image}
+                    alt={cat.label}
+                    loading="lazy"
+                    decoding="async"
+                    width={900}
+                    height={1200}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+
                   <div className="absolute inset-0 bg-gradient-to-t from-[#2F0710]/95 via-[#2F0710]/25 to-transparent" />
+
                   <div className="absolute inset-2 border border-[#E5C37A]/35 pointer-events-none" />
+
                   <div className="absolute bottom-3.5 inset-x-4 space-y-1">
                     <span className="block font-serif text-sm sm:text-base tracking-[0.1em] uppercase text-[#FDF3DC]">
                       {cat.label}
                     </span>
-                    <span className="block text-[10px] text-[#E5C37A]">{cat.sub}</span>
+
+                    <span className="block text-[10px] text-[#E5C37A]">
+                      {cat.sub}
+                    </span>
+
                     <p className="inline-flex items-center gap-1.5 text-[17px] font-medium text-[#FDF3DC] pt-1 group-hover:translate-x-0.5 transition-transform">
                       <span>Explore</span>
-                      <ArrowRight className="w-3 h-3 text-[#E5C37A]" aria-hidden="true" />
+                      <ArrowRight
+                        className="w-3 h-3 text-[#E5C37A]"
+                        aria-hidden="true"
+                      />
                     </p>
                   </div>
                 </button>
-              ))}
-            </div>
-
-            {/* PDF Page 3 Wardrobe Strip: HER WARDROBE · HIS WARDROBE · LITTLE WARDROBE (+ Blouses link) */}
-            {/* <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 ">
-              {[
-                {
-                  label: 'HER WARDROBE',
-                  sub: 'Sarees, Designer Sarees & Co-Ord Sets',
-                  action: () => onFilterByWardrobe('her'),
-                },
-                {
-                  label: 'HIS WARDROBE',
-                  sub: "Mens' Ethnic Punjabi (Cotton & Silk)",
-                  action: () => onFilterByWardrobe('his'),
-                },
-                {
-                  label: 'LITTLE WARDROBE',
-                  sub: "Boys' Punjabi & Girls' Lehenga Dupatta",
-                  action: () => onFilterByWardrobe('little'),
-                },
-                {
-                  label: 'BLOUSES FOR WOMEN',
-                  sub: 'Tailored Silk & Cotton (₹800–₹2,000)',
-                  action: () => onFilterByCategory('blouses'),
-                },
-              ].map((w) => (
-                <button
-                  key={w.label}
-                  type="button"
-                  onClick={w.action}
-                  className="bg-[#FFFFFF]/20 border border-[#DFCCA6] hover:border-[#4A0D1B] p-4 text-left transition-colors group rounded-lg hover:bg-[#4A0D1B]/10 "
-                >
-                  <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#4A0D1B] flex items-center justify-between">
-                    <span>{w.label}</span>
-                    <ArrowRight
-                      className="w-3.5 h-3.5 text-[#B5832C] group-hover:translate-x-0.5 transition-transform"
-                      aria-hidden="true"
-                    />
-                  </p>
-                  <p className="text-[11px] text-[#5E4346] mt-1">{w.sub}</p>
-                </button>
-              ))}
-            </div> */}
-          </div>
-
-          {/* 5-Column Featured Products */}
-          <div>
-            <div className="flex items-center gap-4 mb-6">
-              <div className="h-[1px] flex-1 bg-[#B5832C]/50" aria-hidden="true" />
-              <h2 className="font-serif text-2xl sm:text-3xl tracking-[0.16em] uppercase text-[#4A0D1B] whitespace-nowrap">
-                CURATED SIGNATURES
-              </h2>
-              <div className="h-[1px] flex-1 bg-[#B5832C]/50" aria-hidden="true" />
-            </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 ">
-  {featuredProducts.map((product) => {
-    const isSaved = wishlistSet.has(product.id);
-
-    return (
-      <article
-        key={product.id}
-        className="bg-white/10  p-3 flex flex-col justify-between "
-      >
-        <div>
-          <div className="relative aspect-[3/4] overflow-hidden bg-[#F7E8C6] rounded-lg">
-            <button
-              type="button"
-              onClick={() => onSelectProduct(product)}
-              aria-label={`Inspect ${product.title}`}
-              className="w-full h-full block cursor-pointer"
-            >
-              <TextileArtwork
-                artworkId={product.artworkId}
-                alt={product.title}
-                className="w-full h-full"
-              />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onToggleWishlist(product.id)}
-              aria-label={
-                isSaved
-                  ? `Remove ${product.title}`
-                  : `Save ${product.title}`
-              }
-              aria-pressed={isSaved}
-              className="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-[#FDF3DC]/95 border border-[#DFCCA6] flex items-center justify-center text-[#4A0D1B]"
-            >
-              <Heart
-                className={`w-4 h-4 cursor-pointer ${
-                  isSaved ? 'fill-[#D87277] text-[#D87277]' : ''
-                }`}
-                aria-hidden="true"
-              />
-            </button>
-
-            <span className="absolute bottom-2 right-2 bg-[#4A0D1B]/90 text-[#FDF3DC] px-2 py-0.5 text-[8px] font-semibold tracking-[0.12em] uppercase">
-              {product.secondaryBadge}
-            </span>
-          </div>
-
-          <div className="pt-3 pb-2 space-y-1">
-            <p className="text-[9px] font-semibold tracking-[0.12em] uppercase text-[#7D5718]">
-              {product.categoryLabel}
-            </p>
-
-            <h3 className="font-serif text-base sm:text-lg text-[#241214] leading-snug line-clamp-1">
-              <button
-                type="button"
-                onClick={() => onSelectProduct(product)}
-                className="text-left"
-              >
-                {product.title}
-              </button>
-            </h3>
-
-            <p className="text-sm font-semibold text-[#4A0D1B] tabular-nums">
-              {formatPrice(product.priceINR, currency)}
-            </p>
+              </div>
+            ))}
           </div>
         </div>
 
+        {categoryMaxIndex > 0 && (
+          <div className="flex items-center justify-center gap-4 mt-5">
+            <button
+              type="button"
+              onClick={() =>
+                setCategoryIndex((current) =>
+                  current <= 0 ? categoryMaxIndex : current - 1
+                )
+              }
+              aria-label="Previous categories"
+              className="w-8 h-8 flex items-center justify-center rounded-full border border-[#B5832C]/60 text-[#4A0D1B] hover:bg-[#4A0D1B] hover:text-[#FDF3DC] transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <div className="flex items-center gap-2">
+              {Array.from({ length: categoryMaxIndex + 1 }).map((_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  onClick={() => setCategoryIndex(index)}
+                  aria-label={`Go to category slide ${index + 1}`}
+                  aria-current={categoryIndex === index ? "true" : undefined}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    categoryIndex === index
+                      ? "w-7 bg-[#4A0D1B]"
+                      : "w-1.5 bg-[#B5832C]/50"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                setCategoryIndex((current) =>
+                  current >= categoryMaxIndex ? 0 : current + 1
+                )
+              }
+              aria-label="Next categories"
+              className="w-8 h-8 flex items-center justify-center rounded-full border border-[#B5832C]/60 text-[#4A0D1B] hover:bg-[#4A0D1B] hover:text-[#FDF3DC] transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+
+    {/* CURATED SIGNATURES */}
+    <div>
+      <div className="flex items-center gap-4 mb-6">
+        <div className="h-[1px] flex-1 bg-[#B5832C]/50" />
+
+        <h2 className="font-serif text-2xl sm:text-3xl tracking-[0.16em] uppercase text-[#4A0D1B] whitespace-nowrap">
+          CURATED SIGNATURES
+        </h2>
+
+        <div className="h-[1px] flex-1 bg-[#B5832C]/50" />
+      </div>
+
+      <div
+        onMouseEnter={() => setIsProductPaused(true)}
+        onMouseLeave={() => setIsProductPaused(false)}
+        onFocus={() => setIsProductPaused(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+            setIsProductPaused(false);
+          }
+        }}
+      >
+        <div className="overflow-hidden">
+          <div
+            className="flex transition-transform duration-700 ease-in-out"
+            style={{
+              transform: `translateX(-${productIndex * productCardWidth}%)`,
+            }}
+          >
+            {featuredProducts.map((product) => {
+              const isSaved = wishlistSet.has(product.id);
+
+              return (
+                <div
+                  key={product.id}
+                  className="shrink-0 px-1.5 sm:px-2"
+                  style={{ width: `${productCardWidth}%` }}
+                >
+                  <article className="h-full bg-white/10 p-3 flex flex-col justify-between">
+                    <div>
+                      <div className="relative aspect-[3/4] overflow-hidden bg-[#F7E8C6] rounded-lg">
+                        <button
+                          type="button"
+                          onClick={() => onSelectProduct(product)}
+                          aria-label={`Inspect ${product.title}`}
+                          className="w-full h-full block cursor-pointer"
+                        >
+                          <TextileArtwork
+                            artworkId={product.artworkId}
+                            alt={product.title}
+                            className="w-full h-full"
+                          />
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => onToggleWishlist(product.id)}
+                          aria-label={
+                            isSaved
+                              ? `Remove ${product.title}`
+                              : `Save ${product.title}`
+                          }
+                          aria-pressed={isSaved}
+                          className="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-[#FDF3DC]/95 border border-[#DFCCA6] flex items-center justify-center text-[#4A0D1B]"
+                        >
+                          <Heart
+                            className={`w-4 h-4 ${
+                              isSaved
+                                ? "fill-[#D87277] text-[#D87277]"
+                                : ""
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </button>
+
+                        <span className="absolute bottom-2 right-2 bg-[#4A0D1B]/90 text-[#FDF3DC] px-2 py-0.5 text-[8px] font-semibold tracking-[0.12em] uppercase">
+                          {product.secondaryBadge}
+                        </span>
+                      </div>
+
+                      <div className="pt-3 pb-2 space-y-1">
+                        <p className="text-[9px] font-semibold tracking-[0.12em] uppercase text-[#7D5718]">
+                          {product.categoryLabel}
+                        </p>
+
+                        <h3 className="font-serif text-base sm:text-lg text-[#241214] leading-snug line-clamp-1">
+                          <button
+                            type="button"
+                            onClick={() => onSelectProduct(product)}
+                            className="text-left"
+                          >
+                            {product.title}
+                          </button>
+                        </h3>
+
+                        <p className="text-sm font-semibold text-[#4A0D1B] tabular-nums">
+                          {formatPrice(product.priceINR, currency)}
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => onQuickAdd(product)}
+                      className="w-full py-2.5 border border-[#4A0D1B] bg-white/10 cursor-pointer hover:bg-[#4A0D1B] text-[#4A0D1B] hover:text-[#FDF3DC] text-[10px] font-semibold tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2 transition-colors min-h-[40px] rounded-lg"
+                    >
+                      <span>ADD TO BAG</span>
+                      <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  </article>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {productMaxIndex > 0 && (
+          <div className="flex items-center justify-center gap-4 mt-5">
+            <button
+              type="button"
+              onClick={() =>
+                setProductIndex((current) =>
+                  current <= 0 ? productMaxIndex : current - 1
+                )
+              }
+              aria-label="Previous products"
+              className="w-8 h-8 flex items-center justify-center rounded-full border border-[#B5832C]/60 text-[#4A0D1B] hover:bg-[#4A0D1B] hover:text-[#FDF3DC] transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <div className="flex items-center gap-2">
+              {Array.from({ length: productMaxIndex + 1 }).map((_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  onClick={() => setProductIndex(index)}
+                  aria-label={`Go to product slide ${index + 1}`}
+                  aria-current={productIndex === index ? "true" : undefined}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    productIndex === index
+                      ? "w-7 bg-[#4A0D1B]"
+                      : "w-1.5 bg-[#B5832C]/50"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                setProductIndex((current) =>
+                  current >= productMaxIndex ? 0 : current + 1
+                )
+              }
+              aria-label="Next products"
+              className="w-8 h-8 flex items-center justify-center rounded-full border border-[#B5832C]/60 text-[#4A0D1B] hover:bg-[#4A0D1B] hover:text-[#FDF3DC] transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* VIEW ALL COLLECTIONS */}
+      <div className="pt-8 text-center">
         <button
           type="button"
-          onClick={() => onQuickAdd(product)}
-          className="w-full py-2.5 border border-[#4A0D1B] bg-white/10 cursor-pointer hover:bg-[#4A0D1B] text-[#4A0D1B] hover:text-[#FDF3DC] text-[10px] font-semibold tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2 transition-colors min-h-[40px] rounded-lg"
+          onClick={() => onNavigate("collections")}
+          className="inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.18em] uppercase text-[#4A0D1B] hover:text-[#7D5718] border-b border-[#B5832C] pb-1 transition-colors cursor-pointer"
         >
-          <span>ADD TO BAG</span>
-          <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>VIEW ALL COLLECTIONS ({PRODUCTS.length} ITEMS)</span>
+          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </button>
-      </article>
-    );
-  })}
-</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <div className="pt-8 text-center">
-              <button
-                type="button"
-                onClick={() => onNavigate('collections')}
-                className="inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.18em] uppercase text-[#4A0D1B] hover:text-[#7D5718] border-b border-[#B5832C] pb-1 transition-colors cursor-pointer"
-              >
-                <span>VIEW ALL COLLECTIONS ({PRODUCTS.length} ITEMS)</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* 4. ROYAL ARCHWAY SHOWCASE BAND (Benaras Ghat & State Weaves) */}
       <section
@@ -1499,7 +1716,7 @@ const featuredProducts = useMemo(
       
       {/* 11. PATRON TESTIMONIALS */}
 
-      {/* <TestimonialsSection /> */}
+      <TestimonialsSection />
 
       {/* 11. CONTACT FORM & NEWTOWN STORE DETAILS */}
       <ContactStoreSection

@@ -299,3 +299,26 @@ body {
   .brand-logo-img { height: 62px !important; max-width: 44vw !important; }
 }
 
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF6F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4A0D1B;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #641629;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4A0D1B #FAF6F4;
+}

@@ -493,7 +493,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
             <button
               type="button"
               onClick={() => onSelectProduct(product)}
-              className="w-full h-full block text-left"
+              className="w-full h-full block text-left cursor-pointer"
               aria-label={`Inspect ${product.title}`}
             >
               <TextileArtwork
@@ -519,7 +519,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
               onClick={() => onToggleWishlist(product.id)}
               aria-label={isSaved ? `Remove ${product.title} from wishlist` : `Save ${product.title}`}
               aria-pressed={isSaved}
-              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#FDF3DC]/95 flex items-center justify-center text-[#241214] hover:text-[#4A0D1B]"
+              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#FDF3DC]/95 flex items-center justify-center text-[#241214] hover:text-[#4A0D1B] cursor-pointer"
             >
               <Heart
                 className={`w-4 h-4 ${isSaved ? 'fill-[#4A0D1B] text-[#4A0D1B]' : ''}`}
@@ -565,7 +565,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
           <button
             type="button"
             onClick={() => onQuickAdd(product)}
-            className="px-3.5 py-2 bg-[#4A0D1B] hover:bg-[#2F0710] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.12em] uppercase inline-flex items-center gap-1.5 min-h-[36px]"
+            className="cursor-pointer px-3.5 py-2 bg-[#4A0D1B] hover:bg-[#2F0710] text-[#FDF3DC] text-[10px] font-semibold tracking-[0.12em] uppercase inline-flex items-center gap-1.5 min-h-[36px]"
           >
             <ShoppingBag className="w-3.5 h-3.5 text-[#E5C37A]" aria-hidden="true" />
             <span>ADD TO BAG</span>

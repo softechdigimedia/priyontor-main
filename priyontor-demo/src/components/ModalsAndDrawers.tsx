@@ -508,7 +508,7 @@ export const ModalsAndDrawers: React.FC<ModalsAndDrawersProps> = ({
                 <div className="flex flex-col items-center gap-2">
                   <LotusMotif className="w-12 h-8" color="#4A0D1B" accentColor="#B5832C" />
                   <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#7D5718]">
-                    WELCOME TO {BRAND_INFO.name} · {BRAND_INFO.debutMilestone.toUpperCase()}
+                    WELCOME TO {BRAND_INFO.name}
                   </p>
                 </div>
 

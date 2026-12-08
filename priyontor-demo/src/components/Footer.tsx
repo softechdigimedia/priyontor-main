@@ -149,55 +149,27 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 items-start">
 
           {/* Brand, Addresses & GST Column */}
-          <div className="lg:col-span-4 space-y-4">
-
-            <div className="inline-block px-5 py-1">
-              <img
-                src="/assets/loadsrceen.png"
-                alt="PRIYONTOR Logo"
-                className="h-32 w-62 object-contain [mask-image:radial-gradient(ellipse_at_center,black_82%,transparent_100%)]"
-              />
-              
-            </div>
-            
-{/* 
-            <div className="space-y-2 text-[11px] text-[#4A0D1B]">
-
-              <p className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-[#4A0D1B] shrink-0 mt-0.5" aria-hidden="true" />
-
-                <span>
-                  <strong className="text-[#4A0D1B]">Store Address:</strong>{' '}
-                  {BRAND_INFO.storeAddress}
-                </span>
-              </p>
-
-              <p className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-[#4A0D1B] shrink-0 mt-0.5" aria-hidden="true" />
-
-                <span>
-                  <strong className="text-[#4A0D1B]">Registered Address:</strong>{' '}
-                  {BRAND_INFO.registeredAddress}
-                </span>
-              </p>
-
-              <p className="text-[10px] font-mono text-[#4A0D1B] pt-1">
-                GST NO: {BRAND_INFO.gstNumber} · PAYMENT: UPI &amp; CARD ONLY
-              </p>
-
-            </div> */}
-          </div>
+      {/* Brand, Addresses & GST Column */}
+{/* Brand Logo Column */}
+<div className="lg:col-span-4 flex items-start justify-start">
+  <div className="-mt-10 w-full p-0 m-0">
+    <img
+      src="/assets/loadsrceen.png"
+      alt="PRIYONTOR Logo"
+      className="block w-74 max-w-full h-auto object-contain"
+    />
+  </div>
+</div>
 
           {/* Collections */}
-          <div className="lg:col-span-2">
+       <div className="lg:col-span-2 self-start">
 
-            <h3 className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#4A0D1B] mb-4">
-              COLLECTIONS
-            </h3>
-
+  <h3 className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#4A0D1B] mb-4">
+    COLLECTIONS
+  </h3>
             <ul className="space-y-2.5 text-xs text-[#4A0D1B]">
 
               <li>
@@ -312,16 +284,7 @@ export const Footer: React.FC<FooterProps> = ({
                 </button>
               </li>
 
-              {/* <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenPolicyTab('size-chart')}
-                  className="hover:text-[#B5832C] transition-colors text-left cursor-pointer"
-                >
-                  Garment Size Chart (38–44 &amp; Kids)
-                </button>
-              </li> */}
-
+        
               <li>
                 <button
                   type="button"
@@ -402,35 +365,7 @@ export const Footer: React.FC<FooterProps> = ({
        
 
             </div> 
-            {/* Newsletter Subscription */}
-            {/* <form onSubmit={handleJoin} className="flex gap-2 pt-1">
-
-              <label htmlFor="footer-newsletter" className="sr-only">
-                Email address for Priyontor updates
-              </label>
-
-              <input
-                id="footer-newsletter"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  setJoined(false);
-                }}
-                placeholder="Your email for festive updates"
-                className="flex-1 min-w-0 bg-[#4A0D1B] border border-[#B5832C]/60 px-3 py-2.5 text-xs text-[#FDF3DC] placeholder:text-[#DFCCA6]/70 min-h-[42px] font-semibold focus:outline-none focus:ring-2 focus:ring-[#D4A44B] focus:border-[#D4A44B] transition-colors rounded-lg"
-              />
-
-              <button
-                type="submit"
-                aria-label="Subscribe to newsletter"
-                className="bg-[#B5832C] hover:bg-[#D4A44B] text-[#2F0710] px-4 flex items-center justify-center transition-colors min-h-[42px] rounded-lg cursor-pointer"
-              >
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-
-            </form> */}
+           
 
             {joined && (
               <p
