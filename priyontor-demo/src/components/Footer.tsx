@@ -1,5 +1,4 @@
-
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -81,6 +80,55 @@ export const Footer: React.FC<FooterProps> = ({
   const [email, setEmail] = useState('');
   const [joined, setJoined] = useState(false);
 
+  // Scroll-linked reveal of the giant wordmark: 0 = hidden, 1 = fully emerged.
+  // Reaches 1 only when the footer's bottom edge meets the bottom of the viewport
+  // (i.e. the very end of the page).
+  const footerRef = useRef<HTMLElement | null>(null);
+  const wordmarkRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const footerEl = footerRef.current;
+    const wordEl = wordmarkRef.current;
+    if (!footerEl || !wordEl) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let frame = 0;
+
+    const apply = (p: number) => {
+      wordEl.style.transform = `translateY(${(1 - p) * 100}%)`;
+      wordEl.style.opacity = String(Math.min(1, p * 1.4));
+    };
+
+    const update = () => {
+      frame = 0;
+      if (reduceMotion) {
+        apply(1);
+        return;
+      }
+      const rect = footerEl.getBoundingClientRect();
+      const viewH = window.innerHeight;
+      // How much of the footer is inside the viewport, 0..1
+      const visible = viewH - rect.top;
+      const p = Math.min(1, Math.max(0, visible / rect.height));
+      // Hold it hidden until most of the footer is on screen, then rise to the end
+      const eased = Math.min(1, Math.max(0, (p - 0.55) / 0.45));
+      apply(eased);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   const handleJoin = (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -91,7 +139,7 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="bg-transparent text-[#4A0D1B] border-t-2 border-[#B5832C] dark-surface">
+    <footer ref={footerRef} className="bg-transparent text-[#4A0D1B] border-t-2 border-[#B5832C] dark-surface">
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
 
@@ -155,11 +203,11 @@ export const Footer: React.FC<FooterProps> = ({
       {/* Brand, Addresses & GST Column */}
 {/* Brand Logo Column */}
 <div className="lg:col-span-4 flex items-start justify-start">
-  <div className="-mt-10 w-full p-0 m-0">
+  <div className="-mt-10 w-full p-0 m-0 flex items-center justify-center">
     <img
       src="/assets/loadsrceen.png"
       alt="PRIYONTOR Logo"
-      className="block w-74 max-w-full h-auto object-contain"
+      className="block w-74 max-w-full h-auto object-contain "
     />
   </div>
 </div>
@@ -409,7 +457,7 @@ export const Footer: React.FC<FooterProps> = ({
           </p>
 
       
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-5">
 
             <button
               type="button"
@@ -431,6 +479,20 @@ export const Footer: React.FC<FooterProps> = ({
               </p>
           </div>
 
+        </div>
+      </div>
+
+      {/* Giant PRIYONTOR wordmark - emerges from the footer at the end of the page */}
+      <div
+        aria-hidden="true"
+        className="bg-[#23050C] overflow-hidden select-none pointer-events-none px-2 sm:px-4  "
+      >
+        <div
+          ref={wordmarkRef}
+          className="font-serif font-bold uppercase text-center whitespace-nowrap text-[#E5C37A]/25 tracking-[0.04em] leading-[0.85] pt-4 text-[13.5vw] will-change-transform "
+          style={{ transform: 'translateY(100%)', opacity: 0 }}
+        >
+          PRIYONTOR
         </div>
       </div>
 

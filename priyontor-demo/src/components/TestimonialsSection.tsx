@@ -312,7 +312,7 @@ export const TestimonialsSection: React.FC = () => {
                   aria-label="Previous testimonials"
                   className="w-10 h-10 flex items-center justify-center rounded-full border border-[#DFCCA6] text-[#4A0D1B] hover:bg-[#4A0D1B] hover:text-[#FDF3DC] transition-colors"
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="w-4 h-4 cursor-pointer" />
                 </button>
 
                 <button
@@ -321,7 +321,7 @@ export const TestimonialsSection: React.FC = () => {
                   aria-label="Next testimonials"
                   className="w-10 h-10 flex items-center justify-center rounded-full border border-[#DFCCA6] text-[#4A0D1B] hover:bg-[#4A0D1B] hover:text-[#FDF3DC] transition-colors"
                 >
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="w-4 h-4 cursor-pointer" />
                 </button>
 
               </div>

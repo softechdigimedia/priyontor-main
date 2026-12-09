@@ -162,7 +162,7 @@ const FRAMED_SHOP_CATEGORIES: {
   },
   {
     id: 'cat-mens-punjabi',
-    label: "MENS' PUNJABI",
+    label: "MENS' KURTA",
     sub: 'Cotton & Silk · ₹1,000–₹6,000',
     artworkId: 'bandhgala-sherwani',
     image: '/assets/homepage/shop-by-category/sri03031.webp',
@@ -208,31 +208,22 @@ const ARCHWAY_SHOWCASE: {
   artworkId: TextileArtworkId;
   productId: string;
 }[] = [
-  {
-    title: 'Banarasi Brocade Silk',
-    origin: 'UTTAR PRADESH',
-    artworkId: 'empress-varanasi',
-    productId: 'up-banarasi-silk',
-  },
-  {
-    title: 'Jamdani & Kantha',
-    origin: 'WEST BENGAL',
-    artworkId: 'dhakai-jamdani',
-    productId: 'wb-jamdani-kantha',
-  },
-  {
-    title: 'Kani & Ari Work',
-    origin: 'JAMMU & KASHMIR',
-    artworkId: 'darbar-sozni',
-    productId: 'jk-kani-ari',
-  },
-  {
-    title: 'Bhagalpuri Ghicha Tussar',
-    origin: 'BIHAR',
-    artworkId: 'khasi-ryndia',
-    productId: 'bihar-bhagalpuri-tussar',
-  },
+  { title: 'Banarasi Brocade Silk', origin: 'UTTAR PRADESH', artworkId: 'empress-varanasi', productId: 'up-banarasi-silk' },
+  { title: 'Jamdani & Kantha', origin: 'WEST BENGAL', artworkId: 'dhakai-jamdani', productId: 'wb-jamdani-kantha' },
+  { title: 'Kani & Ari Work', origin: 'JAMMU & KASHMIR', artworkId: 'darbar-sozni', productId: 'jk-kani-ari' },
+  { title: 'Bhagalpuri Ghicha Tussar', origin: 'BIHAR', artworkId: 'khasi-ryndia', productId: 'bihar-bhagalpuri-tussar' },
+  { title: 'Moirang Phee', origin: 'MANIPUR', artworkId: 'meitei-wangkhei', productId: 'manipur-moirang-phee' },
+  { title: 'Pochampally Ikat', origin: 'TELANGANA', artworkId: 'sambalpuri-bomkai', productId: 'telangana-pochampally-ikat' },
+  { title: 'Chanderi & Maheshwari', origin: 'MADHYA PRADESH', artworkId: 'chanderi-angrakha', productId: 'mp-chanderi-maheshwari' },
+  { title: 'Ajrakh Block Print', origin: 'GUJARAT', artworkId: 'dhamadka-ajrakh', productId: 'gujarat-ajrakh-saree' },
+  { title: 'Bandhej Tie-Dye', origin: 'RAJASTHAN', artworkId: 'rajputana-bandhej', productId: 'rajasthan-bandhej-saree' },
+  { title: 'Chikankari', origin: 'LUCKNOW', artworkId: 'lucknowi-mukaish', productId: 'lucknow-chikankari-saree' },
+  { title: 'Muga Cotton', origin: 'ASSAM', artworkId: 'assam-muga', productId: 'assam-muga-cotton-saree' },
+  { title: 'Mangalgiri Cotton', origin: 'ANDHRA PRADESH', artworkId: 'balaramapuram-kasavu', productId: 'ap-mangalgiri-saree' },
 ];
+
+const ARCHWAY_GAP_PX = 20;
+const ARCHWAY_AUTOPLAY_MS = 3500;
 
 const CORRIDOR_DEFAULT_HOTSPOT: Record<string, SareeMapCategoryId> = {
   east: 'jamdani-kantha',
@@ -274,6 +265,39 @@ export const HomePage: React.FC<HomePageProps> = ({
     'ALL'
   );
   const [copiedCode, setCopiedCode] = useState(false);
+
+  // Archway carousel (state-wise sarees)
+  const [archwayIdx, setArchwayIdx] = useState(0);
+  const [archwayPaused, setArchwayPaused] = useState(false);
+  const [archwayPerView, setArchwayPerView] = useState(4);
+  const archwayTouchX = React.useRef<number | null>(null);
+  const archwayMaxIdx = Math.max(0, ARCHWAY_SHOWCASE.length - archwayPerView);
+
+  useEffect(() => {
+    const update = () => {
+      const w = window.innerWidth;
+      setArchwayPerView(w >= 1024 ? 4 : w >= 640 ? 3 : 2);
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  useEffect(() => {
+    setArchwayIdx((i) => Math.min(i, archwayMaxIdx));
+  }, [archwayMaxIdx]);
+
+  useEffect(() => {
+    if (archwayPaused) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => {
+      setArchwayIdx((i) => (i >= archwayMaxIdx ? 0 : i + 1));
+    }, ARCHWAY_AUTOPLAY_MS);
+    return () => window.clearInterval(timer);
+  }, [archwayPaused, archwayMaxIdx]);
+
+  const archwayPrev = () => setArchwayIdx((i) => (i <= 0 ? archwayMaxIdx : i - 1));
+  const archwayNext = () => setArchwayIdx((i) => (i >= archwayMaxIdx ? 0 : i + 1));
 
   const activeSlide = HERO_SLIDES[heroIdx];
 
@@ -1258,7 +1282,7 @@ const productCardWidth = 100 / productVisibleCount;
                     <p className="inline-flex items-center gap-1.5 text-[17px] font-medium text-[#FDF3DC] pt-1 group-hover:translate-x-0.5 transition-transform">
                       <span>Explore</span>
                       <ArrowRight
-                        className="w-3 h-3 text-[#E5C37A]"
+                        className="w-3 h-3 text-[#E5C37A] cursor-pointer"
                         aria-hidden="true"
                       />
                     </p>
@@ -1281,7 +1305,7 @@ const productCardWidth = 100 / productVisibleCount;
               aria-label="Previous categories"
               className="w-8 h-8 flex items-center justify-center rounded-full border border-[#B5832C]/60 text-[#4A0D1B] hover:bg-[#4A0D1B] hover:text-[#FDF3DC] transition-colors"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft className="w-4 h-4 cursor-pointer" />
             </button>
 
             <div className="flex items-center gap-2">
@@ -1311,7 +1335,7 @@ const productCardWidth = 100 / productVisibleCount;
               aria-label="Next categories"
               className="w-8 h-8 flex items-center justify-center rounded-full border border-[#B5832C]/60 text-[#4A0D1B] hover:bg-[#4A0D1B] hover:text-[#FDF3DC] transition-colors"
             >
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4 cursor-pointer" />
             </button>
           </div>
         )}
@@ -1516,38 +1540,106 @@ const productCardWidth = 100 / productVisibleCount;
             <BenarasGhatMotif className="w-28 h-8 shrink-0" color="#E5C37A" accentColor="#D87277" />
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {ARCHWAY_SHOWCASE.map((item) => {
-              const targetProduct =
-                PRODUCTS.find((p) => p.id === item.productId) ?? PRODUCTS[0];
-              return (
-                <button
-                  key={item.title}
-                  type="button"
-                  onClick={() => onSelectProduct(targetProduct)}
-                  className="group flex flex-col items-center text-center "
-                >
-                  <div className=" w-full aspect-[3/4] p-[3px] bg-[#B5832C] group-hover:bg-[#E5C37A] relative shadow-lg cursor-pointer transition-colors rounded-lg">
-                    <div className=" w-full h-full overflow-hidden bg-[#2F0710] relative">
-                    <TextileArtwork
-                      artworkId={item.artworkId}
-                      alt={item.title}
-                      className="w-full h-full group-hover:scale-[1.04] transition-transform duration-200"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#2F0710]/85 via-transparent to-transparent" />
-                    <div className="absolute bottom-3 inset-x-3">
-                      <span className="block text-[9px] font-semibold tracking-[0.16em] uppercase text-[#E5C37A]">
-                        {item.origin}
-                      </span>
-                      <span className="block font-serif text-lg sm:text-xl text-[#FDF3DC] mt-0.5">
-                        {item.title}
-                      </span>
-                    </div>
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
+          <div
+            className="relative"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Signature sarees across India"
+            onMouseEnter={() => setArchwayPaused(true)}
+            onMouseLeave={() => setArchwayPaused(false)}
+            onFocus={() => setArchwayPaused(true)}
+            onBlur={() => setArchwayPaused(false)}
+            onTouchStart={(e) => {
+              archwayTouchX.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              if (archwayTouchX.current === null) return;
+              const dx = e.changedTouches[0].clientX - archwayTouchX.current;
+              archwayTouchX.current = null;
+              if (Math.abs(dx) > 40) (dx < 0 ? archwayNext : archwayPrev)();
+            }}
+          >
+            <div className="overflow-hidden py-2">
+              <div
+                className="flex transition-transform duration-500 ease-out"
+                aria-live={archwayPaused ? 'polite' : 'off'}
+                style={{
+                  gap: `${ARCHWAY_GAP_PX}px`,
+                  transform: `translateX(calc(-1 * ${archwayIdx} * (100% + ${ARCHWAY_GAP_PX}px) / ${archwayPerView}))`,
+                }}
+              >
+                {ARCHWAY_SHOWCASE.map((item, index) => {
+                  const targetProduct =
+                    PRODUCTS.find((p) => p.id === item.productId) ?? PRODUCTS[0];
+                  const isVisible = index >= archwayIdx && index < archwayIdx + archwayPerView;
+                  return (
+                    <button
+                      key={item.productId}
+                      type="button"
+                      onClick={() => onSelectProduct(targetProduct)}
+                      aria-hidden={!isVisible}
+                      tabIndex={isVisible ? 0 : -1}
+                      aria-label={`${item.title}, ${item.origin}`}
+                      className="group flex flex-col items-center text-center flex-none"
+                      style={{
+                        width: `calc((100% - ${(archwayPerView - 1) * ARCHWAY_GAP_PX}px) / ${archwayPerView})`,
+                      }}
+                    >
+                      <div className="w-full aspect-[3/4] p-[3px] bg-[#B5832C] group-hover:bg-[#E5C37A] relative shadow-lg cursor-pointer transition-colors rounded-lg">
+                        <div className="w-full h-full overflow-hidden bg-[#2F0710] relative">
+                          <TextileArtwork
+                            artworkId={item.artworkId}
+                            alt={item.title}
+                            className="w-full h-full group-hover:scale-[1.04] transition-transform duration-200"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#2F0710]/85 via-transparent to-transparent" />
+                          <div className="absolute bottom-3 inset-x-3">
+                            <span className="block text-[9px] font-semibold tracking-[0.16em] uppercase text-[#E5C37A]">
+                              {item.origin}
+                            </span>
+                            <span className="block font-serif text-lg sm:text-xl text-[#FDF3DC] mt-0.5">
+                              {item.title}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={archwayPrev}
+              aria-label="Previous states"
+              className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#2F0710]/80 border border-[#E5C37A] text-[#E5C37A] hover:bg-[#E5C37A] hover:text-[#2F0710] shadow-lg transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={archwayNext}
+              aria-label="Next states"
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#2F0710]/80 border border-[#E5C37A] text-[#E5C37A] hover:bg-[#E5C37A] hover:text-[#2F0710] shadow-lg transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="flex items-center justify-center gap-2 mt-5">
+            {Array.from({ length: archwayMaxIdx + 1 }).map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                onClick={() => setArchwayIdx(index)}
+                aria-label={`Go to slide ${index + 1}`}
+                aria-current={archwayIdx === index ? 'true' : undefined}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  archwayIdx === index ? 'w-7 bg-[#E5C37A]' : 'w-1.5 bg-[#B5832C]/60'
+                }`}
+              />
+            ))}
           </div>
         </div>
       </section>
