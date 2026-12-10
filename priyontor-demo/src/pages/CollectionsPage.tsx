@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   ChevronDown,
@@ -23,7 +23,7 @@ import {
   WardrobeSegment,
 } from '../types/archive';
 import { BenarasGhatMotif, LotusMotif } from '../components/HeritageMotifs';
-import { TextileArtwork } from '../components/TextileArtwork';
+import { supabase } from '../integrations/supabase/client';
 
 interface CollectionsPageProps {
   currency: CurrencyCode;
@@ -51,6 +51,55 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
   onOpenContact,
 }) => {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [databaseImagesByProductId, setDatabaseImagesByProductId] = useState<Record<string, string[]>>({});
+
+  // Load the real product photos for the collection grid from Supabase.
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadCollectionImages = async () => {
+      try {
+        const { data: productRows, error: productsError } = await supabase
+          .from('products')
+          .select('id, slug, name')
+          .eq('status', 'active');
+        if (productsError) throw productsError;
+
+        const { data: imageRows, error: imagesError } = await supabase
+          .from('product_images')
+          .select('product_id, image_url, is_primary, display_order')
+          .in('product_id', (productRows || []).map((row: any) => row.id).filter(Boolean))
+          .order('is_primary', { ascending: false })
+          .order('display_order', { ascending: true });
+        if (imagesError) throw imagesError;
+
+        const localIdByDatabaseId = new Map<string, string>();
+        (productRows || []).forEach((row: any) => {
+          const slug = String(row.slug || '').trim().toLowerCase();
+          const name = String(row.name || '').trim().toLowerCase();
+          const localProduct =
+            PRODUCTS.find((item) => slug && String(item.slug || '').trim().toLowerCase() === slug) ||
+            PRODUCTS.find((item) => name && String(item.title || '').trim().toLowerCase() === name);
+          if (localProduct && row.id) localIdByDatabaseId.set(String(row.id), localProduct.id);
+        });
+
+        const next: Record<string, string[]> = {};
+        (imageRows || []).forEach((row: any) => {
+          const localId = localIdByDatabaseId.get(String(row.product_id));
+          const url = String(row.image_url || '').trim();
+          if (!localId || !/^https?:\/\//i.test(url)) return;
+          (next[localId] ||= []).push(url);
+        });
+        if (!cancelled) setDatabaseImagesByProductId(next);
+      } catch (error) {
+        console.error('Collection product images failed to load:', error);
+        if (!cancelled) setDatabaseImagesByProductId({});
+      }
+    };
+
+    void loadCollectionImages();
+    return () => { cancelled = true; };
+  }, []);
   const [gridCols, setGridCols] = useState<3 | 2>(3);
   const [openAccordions, setOpenAccordions] = useState<Record<string, boolean>>({
     region: true,
@@ -496,11 +545,14 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
               className="w-full h-full block text-left cursor-pointer"
               aria-label={`Inspect ${product.title}`}
             >
-              <TextileArtwork
-                artworkId={product.artworkId}
-                alt={product.title}
-                className="w-full h-full group-hover:scale-[1.03] transition-transform duration-200"
-              />
+              {databaseImagesByProductId[product.id]?.[0] ? (
+                <img
+                  src={databaseImagesByProductId[product.id][0]}
+                  alt={product.title}
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200"
+                  loading="lazy"
+                />
+              ) : null}
             </button>
 
             <div className="absolute top-3 left-3 flex flex-col items-start gap-1">
@@ -578,17 +630,15 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
   return (
     <div className="bg-transparent">
       {/* Breadcrumb Bar */}
-      <div className=" ">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2 text-[10px] tracking-[0.14em] uppercase">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[#5E4346]">
-            <button type="button" onClick={() => onNavigate('home')} className="hover:text-[#241214]">
-              HOME
-            </button>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#241214] font-semibold">SHOP COLLECTIONS</span>
+      <div className="border-b border-[#DFCCA6]/80 bg-[#FDF3DC]/85">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-[10px] tracking-[0.12em] uppercase">
+            <button type="button" onClick={() => onNavigate('home')} className="text-[#806B61] hover:text-[#4A0D1B] transition-colors">Home</button>
+            <span aria-hidden="true" className="text-[#B5832C]">/</span>
+            <span aria-current="page" className="font-semibold text-[#4A0D1B]">Shop Collections</span>
           </nav>
-          <span className="font-semibold text-[#7D5718]">
-            {BRAND_INFO.debutMilestone.toUpperCase()} · USE CODE {BRAND_INFO.welcomePromoCode} (5% OFF 1ST ORDER)
+          <span className="text-[9px] sm:text-[10px] font-semibold tracking-[0.08em] text-[#7D5718] uppercase">
+            {BRAND_INFO.debutMilestone.toUpperCase()} <span className="text-[#B5832C] px-1">·</span> USE CODE {BRAND_INFO.welcomePromoCode} <span className="whitespace-nowrap">(5% OFF FIRST ORDER)</span>
           </span>
         </div>
       </div>
@@ -637,7 +687,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
         <div
           role="tablist"
           aria-label="Product Categories"
-          className="mt-8 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
+          className="collection-category-tabs mt-7 flex flex-nowrap lg:flex-wrap items-center gap-2 overflow-x-auto lg:overflow-visible no-scrollbar pb-2 lg:pb-0"
         >
           {categoryTabs.map((tab) => {
             const active = filters.category === tab.id;
@@ -648,7 +698,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
                 aria-selected={active}
                 type="button"
                 onClick={() => onFiltersChange((prev) => ({ ...prev, category: tab.id }))}
-                className={`px-4 py-2.5 text-[10px] font-semibold tracking-[0.12em] uppercase whitespace-nowrap border transition-colors min-h-[40px] ${
+                className={`collection-category-tab shrink-0 px-3.5 sm:px-4 py-2.5 text-[10px] font-semibold tracking-[0.10em] uppercase whitespace-nowrap border transition-colors min-h-[40px] ${
                   active
                     ? 'bg-[#4A0D1B] text-[#FDF3DC] border-[#4A0D1B]'
                     : 'bg-[#FFFFFF] text-[#241214] border-[#DFCCA6] hover:border-[#4A0D1B]'
@@ -666,7 +716,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <aside
             aria-label="Catalog Filters"
-            className="hidden lg:block lg:col-span-3 bg-[#F7E8C6]/60 border border-[#DFCCA6] p-5 sticky top-24"
+            className="collection-filter-sidebar hidden lg:block lg:col-span-3 self-start bg-[#F7E8C6]/60 border border-[#DFCCA6] p-5"
           >
             {renderSidebarContent()}
           </aside>

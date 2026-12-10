@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Award,
@@ -22,7 +22,7 @@ import { PRODUCTS, formatPrice } from '../data/archiveData';
 import { BRAND_INFO, PolicyEntry } from '../data/priyontorInfo';
 import { CurrencyCode, PageRoute, Product } from '../types/archive';
 import { BenarasGhatMotif, LotusMotif } from '../components/HeritageMotifs';
-import { TextileArtwork } from '../components/TextileArtwork';
+import { supabase } from '../integrations/supabase/client';
 
 interface ProductDetailPageProps {
   product: Product;
@@ -41,7 +41,7 @@ interface ProductDetailPageProps {
   onNavigate: (page: PageRoute) => void;
   onOpenPolicyTab: (tab: PolicyEntry['id'] | 'size-chart') => void;
   onOpenContact: () => void;
-  onOpenMacroZoom: (product: Product) => void;
+  onOpenMacroZoom: (product: Product, imageUrls: string[]) => void;
 }
 
 export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
@@ -56,12 +56,98 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   onOpenContact,
   onOpenMacroZoom,
 }) => {
+  const [databaseImageUrls, setDatabaseImageUrls] = useState<string[]>([]);
+  const [productImageMap, setProductImageMap] = useState<Record<string, string[]>>({});
+  const [databaseImagesLoading, setDatabaseImagesLoading] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const normalizeImageUrl = (rawValue: unknown) => {
+      const rawUrl = String(rawValue || '').trim();
+      if (!rawUrl) return '';
+      if (/^https?:\/\//i.test(rawUrl)) return rawUrl;
+      return supabase.storage
+        .from('product-images')
+        .getPublicUrl(rawUrl.replace(/^product-images\//, '').replace(/^\//, '')).data.publicUrl;
+    };
+
+    const loadProductImages = async () => {
+      setDatabaseImagesLoading(true);
+      setDatabaseImageUrls([]);
+
+      try {
+        // First use alt_text because it is the stable, human-readable product
+        // label saved with the uploaded image. This avoids depending on a
+        // storefront slug matching the database slug or status filter.
+        const { data: imagesByAltText, error: altTextError } = await supabase
+          .from('product_images')
+          .select('product_id,image_url,is_primary,display_order,alt_text')
+          .ilike('alt_text', product.title)
+          .order('is_primary', { ascending: false })
+          .order('display_order', { ascending: true });
+
+        if (altTextError) throw altTextError;
+
+        let matchingImages = imagesByAltText || [];
+
+        // Fallback for legacy rows whose alt_text is empty or differs from
+        // the storefront title: resolve the product by slug/name without
+        // filtering on status, then query its image rows by product UUID.
+        if (matchingImages.length === 0) {
+          const { data: productRows, error: productError } = await supabase
+            .from('products')
+            .select('id,slug,name')
+            .or(`slug.eq.${product.slug},name.eq.${product.title}`);
+          if (productError) throw productError;
+
+          const matchingRow = (productRows || []).find((row: any) =>
+            (row.slug && String(row.slug).trim().toLowerCase() === product.slug.trim().toLowerCase()) ||
+            (row.name && String(row.name).trim().toLowerCase() === product.title.trim().toLowerCase())
+          );
+
+          if (matchingRow?.id) {
+            const { data, error } = await supabase
+              .from('product_images')
+              .select('product_id,image_url,is_primary,display_order,alt_text')
+              .eq('product_id', matchingRow.id)
+              .order('is_primary', { ascending: false })
+              .order('display_order', { ascending: true });
+            if (error) throw error;
+            matchingImages = data || [];
+          }
+        }
+
+        const urls = matchingImages
+          .map((row: any) => normalizeImageUrl(row.image_url))
+          .filter(Boolean);
+
+        if (!cancelled) setDatabaseImageUrls(urls);
+      } catch (error) {
+        console.error('Product detail image loading failed:', error);
+        if (!cancelled) setDatabaseImageUrls([]);
+      } finally {
+        if (!cancelled) setDatabaseImagesLoading(false);
+      }
+    };
+
+    void loadProductImages();
+    return () => { cancelled = true; };
+  }, [product.id, product.slug, product.title]);
+
   const galleryViews = product.galleryArtworks ?? [
     { label: 'FULL LOOK', artworkId: product.artworkId },
     { label: 'MOTIF DETAIL', artworkId: 'empress-kadhwa-macro' as const },
     { label: 'REVERSE WEAVE', artworkId: 'empress-reverse-weave' as const },
     { label: 'HANDLOOM CRAFT', artworkId: 'empress-pit-loom' as const },
   ];
+
+  const displayGalleryViews = databaseImageUrls.length > 0
+    ? databaseImageUrls.map((_, idx) => ({
+        label: idx === 0 ? 'FULL LOOK' : `PRODUCT VIEW ${idx + 1}`,
+        artworkId: galleryViews[idx % galleryViews.length].artworkId,
+      }))
+    : galleryViews;
 
   const isSaree = product.category === 'sarees' || product.category === 'designer-sarees';
 
@@ -128,27 +214,18 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   return (
     <div className="bg-[#FDF3DC]">
       {/* Breadcrumb Bar */}
-      <div className="border-b border-[#DFCCA6] bg-[#FDF3DC]">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2 text-[10px] tracking-[0.14em] uppercase">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[#5E4346]">
-            <button type="button" onClick={() => onNavigate('home')} className="hover:text-[#4A0D1B]">
-              HOME
-            </button>
-            <span aria-hidden="true">/</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('collections')}
-              className="hover:text-[#4A0D1B]"
-            >
-              COLLECTIONS
-            </button>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#4A0D1B] font-semibold">{product.title}</span>
+      <div className="border-b border-[#DFCCA6]/80 bg-[#FDF3DC]/90">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <nav aria-label="Breadcrumb" className="flex min-w-0 flex-wrap items-center gap-2 text-[10px] tracking-[0.11em] uppercase">
+            <button type="button" onClick={() => onNavigate('home')} className="text-[#806B61] hover:text-[#4A0D1B] transition-colors">Home</button>
+            <span aria-hidden="true" className="text-[#B5832C]">/</span>
+            <button type="button" onClick={() => onNavigate('collections')} className="text-[#806B61] hover:text-[#4A0D1B] transition-colors">Shop Collections</button>
+            <span aria-hidden="true" className="text-[#B5832C]">/</span>
+            <span aria-current="page" title={product.title} className="max-w-[52vw] sm:max-w-[520px] truncate font-semibold text-[#4A0D1B]">{product.title}</span>
           </nav>
-
-          <div className="flex items-center gap-3 font-mono text-[10px]">
-            <span className="text-[#4A0D1B] font-semibold">REF: {product.archiveRef}</span>
-            <span className="text-[#B5832C]" aria-hidden="true">|</span>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[9px] font-mono tracking-[0.04em]">
+            <span className="font-semibold text-[#4A0D1B]">REF: {product.archiveRef}</span>
+            <span className="text-[#B5832C]" aria-hidden="true">·</span>
             <span className="text-[#5E4346]">{product.categoryLabel.toUpperCase()}</span>
           </div>
         </div>
@@ -159,9 +236,12 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* LEFT: Gallery */}
           <div className="lg:col-span-6 space-y-4">
+            {databaseImagesLoading && (
+              <p className="text-[10px] tracking-[0.12em] uppercase text-[#806B61]">Loading product photographs…</p>
+            )}
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
               <div className="sm:col-span-2 flex sm:flex-col gap-2.5 order-2 sm:order-1 overflow-x-auto no-scrollbar">
-                {galleryViews.map((view, idx) => {
+                {displayGalleryViews.map((view, idx) => {
                   const active = idx === activeGalleryIdx;
                   return (
                     <button
@@ -174,11 +254,14 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                         active ? 'border-[#4A0D1B]' : 'border-[#DFCCA6] opacity-75 hover:opacity-100'
                       }`}
                     >
-                      <TextileArtwork
-                        artworkId={view.artworkId}
-                        alt={`${product.title} — ${view.label}`}
-                        className="w-full h-full"
-                      />
+                      {databaseImageUrls.length > 0 ? (
+                        <img
+                          src={databaseImageUrls[idx % databaseImageUrls.length]}
+                          alt={`${product.title} — ${view.label}`}
+                          className="w-full h-full object-cover"
+                          loading="lazy"
+                        />
+                      ) : null}
                       <span className="absolute bottom-0 inset-x-0 bg-[#2F0710]/85 text-[#FDF3DC] text-[8px] font-semibold tracking-[0.1em] uppercase py-1 text-center">
                         {view.label}
                       </span>
@@ -189,11 +272,13 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
               <div className="sm:col-span-10 order-1 sm:order-2">
                 <div className="relative aspect-[4/5] border-2 border-[#B5832C] bg-[#F7E8C6] overflow-hidden">
-                  <TextileArtwork
-                    artworkId={galleryViews[activeGalleryIdx].artworkId}
-                    alt={`${product.title} — ${galleryViews[activeGalleryIdx].label}`}
-                    className="w-full h-full"
-                  />
+                  {databaseImageUrls.length > 0 ? (
+                    <img
+                      src={databaseImageUrls[activeGalleryIdx % databaseImageUrls.length]}
+                      alt={`${product.title} — ${displayGalleryViews[activeGalleryIdx]?.label || 'PRODUCT IMAGE'}`}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : null}
 
                   <div className="absolute top-3.5 left-3.5 flex flex-col items-start gap-1.5">
                     <span className="bg-[#FDF3DC]/95 border border-[#DFCCA6] px-2.5 py-1 text-[9px] font-semibold tracking-[0.14em] uppercase text-[#4A0D1B]">
@@ -206,7 +291,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
                   <button
                     type="button"
-                    onClick={() => onOpenMacroZoom(product)}
+                    onClick={() => onOpenMacroZoom(product, databaseImageUrls)}
                     className="absolute bottom-3.5 right-3.5 bg-[#2F0710]/90 hover:bg-[#4A0D1B] border border-[#B5832C] text-[#FDF3DC] px-3 py-2 text-[9px] font-semibold tracking-[0.14em] uppercase inline-flex items-center gap-1.5 transition-colors min-h-[36px]"
                   >
                     <ZoomIn className="w-3.5 h-3.5 text-[#E5C37A]" aria-hidden="true" />
@@ -616,8 +701,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 key={acc.id}
                 className="bg-[#FFFFFF] border border-[#DFCCA6] p-4 sm:p-5 flex flex-col sm:flex-row gap-5 items-stretch"
               >
-                <div className="sm:w-36 aspect-square shrink-0 border border-[#F7E8C6] overflow-hidden">
-                  <TextileArtwork artworkId={acc.artworkId} alt={acc.title} className="w-full h-full" />
+                <div className="sm:w-36 aspect-square shrink-0 border border-[#F7E8C6] overflow-hidden bg-[#F7E8C6]">
+                  {productImageMap[acc.id]?.[0] ? <img src={productImageMap[acc.id][0]} alt={acc.title} className="w-full h-full object-cover" loading="lazy" /> : null}
                 </div>
                 <div className="flex-1 flex flex-col justify-between space-y-3">
                   <div>
@@ -679,11 +764,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     className="w-full h-full block"
                     aria-label={`Inspect ${item.title}`}
                   >
-                    <TextileArtwork
-                      artworkId={item.artworkId}
-                      alt={item.title}
-                      className="w-full h-full group-hover:scale-[1.03] transition-transform duration-200"
-                    />
+                    {productImageMap[item.id]?.[0] ? <img src={productImageMap[item.id][0]} alt={item.title} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200" loading="lazy" /> : null}
                   </button>
                   <span className="absolute top-3 left-3 bg-[#FDF3DC]/95 border border-[#DFCCA6] px-2 py-0.5 text-[9px] font-semibold tracking-[0.12em] uppercase text-[#4A0D1B]">
                     {item.originBadge}

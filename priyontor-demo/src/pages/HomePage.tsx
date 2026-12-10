@@ -47,6 +47,9 @@ import {
   HeroStarSparkle,
 } from '../components/HeroEditorialVisuals';
 import { TextileArtwork } from '../components/TextileArtwork';
+import { supabase } from '../integrations/supabase/client';
+
+type StorefrontProduct = Product & { imageUrls?: string[] };
 
 interface HomePageProps {
   currency: CurrencyCode;
@@ -162,7 +165,7 @@ const FRAMED_SHOP_CATEGORIES: {
   },
   {
     id: 'cat-mens-punjabi',
-    label: "MENS' KURTA",
+    label: "MENS' PUNJABI",
     sub: 'Cotton & Silk · ₹1,000–₹6,000',
     artworkId: 'bandhgala-sherwani',
     image: '/assets/homepage/shop-by-category/sri03031.webp',
@@ -249,9 +252,79 @@ export const HomePage: React.FC<HomePageProps> = ({
   onOpenContact,
   onInquirySubmitted,
 }) => {
+  const [storefrontProducts, setStorefrontProducts] = useState<StorefrontProduct[]>(PRODUCTS);
   const [heroIdx, setHeroIdx] = useState(0);
   const [heroImageIdx, setHeroImageIdx] = useState(0);
-  
+
+  // Load saved product image URLs without replacing the original homepage catalogue.
+  // Keeping PRODUCTS as the source of the homepage cards preserves every section,
+  // product order, filter and carousel even if a database row has a different slug.
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadProductImages = async () => {
+      const { data: rows, error: productsError } = await supabase
+        .from('products')
+        .select('id,slug,name')
+        .eq('status', 'active');
+
+      if (productsError) {
+        console.error('Homepage product lookup failed:', productsError.message);
+        return;
+      }
+      if (!rows?.length) return;
+
+      const productIds = rows.map((row: any) => row.id).filter(Boolean);
+      if (!productIds.length) return;
+
+      const { data: imageRows, error: imagesError } = await supabase
+        .from('product_images')
+        .select('product_id,image_url,is_primary,display_order')
+        .in('product_id', productIds)
+        .order('is_primary', { ascending: false })
+        .order('display_order', { ascending: true });
+
+      if (imagesError) {
+        console.error('Homepage product image lookup failed:', imagesError.message);
+        return;
+      }
+
+      const templateBySlug = new Map(PRODUCTS.map((product) => [product.slug, product]));
+      const templateByName = new Map(
+        PRODUCTS.map((product) => [product.title.trim().toLowerCase(), product])
+      );
+      const templateSlugByDatabaseId = new Map<string, string>();
+      rows.forEach((row: any) => {
+        if (!row.id) return;
+        const bySlug = row.slug ? templateBySlug.get(String(row.slug)) : undefined;
+        const byName = row.name
+          ? templateByName.get(String(row.name).trim().toLowerCase())
+          : undefined;
+        const template = bySlug || byName;
+        if (template) templateSlugByDatabaseId.set(String(row.id), template.slug);
+      });
+
+      const imageUrlsBySlug = new Map<string, string[]>();
+      (imageRows || []).forEach((image: any) => {
+        const slug = templateSlugByDatabaseId.get(String(image.product_id));
+        if (!slug || !image.image_url) return;
+        const current = imageUrlsBySlug.get(slug) || [];
+        current.push(String(image.image_url));
+        imageUrlsBySlug.set(slug, current);
+      });
+
+      if (cancelled) return;
+      setStorefrontProducts(
+        PRODUCTS.map((product) => ({
+          ...product,
+          imageUrls: imageUrlsBySlug.get(product.slug) || [],
+        }))
+      );
+    };
+
+    void loadProductImages();
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => setHeroImageIdx((index) => (index + 1) % HERO_IMAGE_SLIDES.length), 5000);
@@ -334,8 +407,8 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const curatedCatalogSelection =
     fiberFilter === 'ALL'
-      ? PRODUCTS.filter((p) => p.featuredOnHome)
-      : PRODUCTS.filter((p) => p.fiberTag === fiberFilter).slice(0, 8);
+      ? storefrontProducts.filter((p) => p.featuredOnHome)
+      : storefrontProducts.filter((p) => p.fiberTag === fiberFilter).slice(0, 8);
 
   const handleCopyCode = () => {
     if (navigator.clipboard) {
@@ -346,8 +419,8 @@ export const HomePage: React.FC<HomePageProps> = ({
     window.setTimeout(() => setCopiedCode(false), 2500);
   };
   const productsById = useMemo(
-  () => new Map(PRODUCTS.map((product) => [product.id, product])),
-  []
+  () => new Map(storefrontProducts.map((product) => [product.id, product])),
+  [storefrontProducts]
 );
 
 const wishlistSet = useMemo(
@@ -1389,11 +1462,11 @@ const productCardWidth = 100 / productVisibleCount;
                           aria-label={`Inspect ${product.title}`}
                           className="w-full h-full block cursor-pointer"
                         >
-                          <TextileArtwork
-                            artworkId={product.artworkId}
-                            alt={product.title}
-                            className="w-full h-full"
-                          />
+                          {product.imageUrls?.[0] ? (
+                            <img src={product.imageUrls[0]} alt={product.title} className="w-full h-full object-cover" loading="lazy" />
+                          ) : (
+                            <TextileArtwork artworkId={product.artworkId} alt={product.title} className="w-full h-full" />
+                          )}
                         </button>
 
                         <button
@@ -1696,11 +1769,11 @@ const productCardWidth = 100 / productVisibleCount;
                       className="w-full h-full block cursor-pointer"
                       aria-label={`Inspect ${product.title}`}
                     >
-                      <TextileArtwork
-                        artworkId={product.artworkId}
-                        alt={product.title}
-                        className="w-full h-full group-hover:scale-[1.03] transition-transform duration-200"
-                      />
+                      {product.imageUrls?.[0] ? (
+                        <img src={product.imageUrls[0]} alt={product.title} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200" loading="lazy" />
+                      ) : (
+                        <TextileArtwork artworkId={product.artworkId} alt={product.title} className="w-full h-full group-hover:scale-[1.03] transition-transform duration-200" />
+                      )}
                     </button>
                     <span className="absolute bottom-3 left-3 bg-[#FDF3DC]/95 px-2 py-0.5 text-[9px] font-semibold tracking-[0.12em] uppercase text-[#4A0D1B]">
                       {product.originBadge}
