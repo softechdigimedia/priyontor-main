@@ -289,14 +289,14 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     </span>
                   </div>
 
-                  <button
+                  {/* <button
                     type="button"
                     onClick={() => onOpenMacroZoom(product, databaseImageUrls)}
                     className="absolute bottom-3.5 right-3.5 bg-[#2F0710]/90 hover:bg-[#4A0D1B] border border-[#B5832C] text-[#FDF3DC] px-3 py-2 text-[9px] font-semibold tracking-[0.14em] uppercase inline-flex items-center gap-1.5 transition-colors min-h-[36px]"
                   >
                     <ZoomIn className="w-3.5 h-3.5 text-[#E5C37A]" aria-hidden="true" />
                     <span>4K WEAVE ZOOM</span>
-                  </button>
+                  </button> */}
                 </div>
               </div>
             </div>
