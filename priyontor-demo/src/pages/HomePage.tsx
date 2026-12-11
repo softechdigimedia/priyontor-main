@@ -131,7 +131,7 @@ const HERO_IMAGE_SLIDES = [
     description: "Rooted in centuries of royal craftsmanship, Banarasi sarees are celebrated for their luxurious silk, intricate zari work and elaborate brocade patterns. Inspired by Mughal artistry, every weave reflects the grandeur and timeless elegance of India's textile heritage."
   },
   {
-    src: '/assets/homepage/hero-banner-slides/img-1505.webp',
+    src: '/assets/homepage/hero-banner-slides/Elegant Saree by the City Lights.webp',
     alt: 'Ghicha Tussar silk saree from Bhagalpur',
     location: 'BHAGALPUR, BIHAR',
     title: 'The Natural Beauty of Ghicha Tussar',
@@ -152,14 +152,14 @@ const HERO_IMAGE_SLIDES = [
     description: 'Pochampally Ikat is renowned for its striking geometric patterns created through the intricate tie-and-dye technique of resist-dyeing yarns before weaving. Each design demands exceptional precision, transforming individually dyed threads into beautifully harmonious patterns.'
   },
   {
-    src: '/assets/homepage/hero-banner-slides/sri03153.webp',
+    src: '/assets/homepage/hero-banner-slides/Elegant Saree by the City Lights.webp',
     alt: 'Chanderi silk cotton saree from Madhya Pradesh',
     location: 'CHANDERI, MADHYA PRADESH',
     title: 'The Grace of Lightweight Luxury',
     description: 'Known for its sheer texture, delicate motifs and understated lustre, Chanderi weaving represents the refined elegance of Madhya Pradesh. Its exquisite blend of silk and cotton creates an exceptionally lightweight fabric that embodies effortless sophistication.'
   },
   {
-    src: '/assets/homepage/hero-banner-slides/Elegant Red Saree Studio Portrait.webp',
+    src: '/assets/homepage/hero-banner-slides/Radiant Woman in Golden Sari.webp',
     alt: 'Jamdani and Kantha textile traditions of Bengal',
     location: 'KANTHA & JAMDA​NI, WEST BENGAL',
     title: 'The Heritage of Jamdani & Kantha',
@@ -187,7 +187,7 @@ const HERO_IMAGE_SLIDES = [
     description: 'Rooted in the textile traditions of Kutch, Ajrakh is an intricate art of hand block printing celebrated for its symmetrical patterns and rich hues of indigo, madder red and black. Through natural dyeing, resist printing and repeated layering of carved wooden blocks, every textile reflects generations of craftsmanship.'
   },
   {
-    src: '/assets/homepage/hero-banner-slides/Elegant Saree Portrait in a Modern Room.webp',
+    src: '/assets/homepage/hero-banner-slides/Elegant Festive Saree Portrait.webp',
     alt: 'Bandhej tie-dye saree from Rajasthan',
     location: 'BANDHEJ, RAJASTHAN',
     title: 'The Vibrant Art of Bandhej',
@@ -1879,7 +1879,9 @@ const productCardWidth = 100 / productVisibleCount;
                       {product.imageUrls?.[0] ? (
                         <img src={product.imageUrls[0]} alt={product.title} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200" loading="lazy" />
                       ) : (
-                        <TextileArtwork artworkId={product.artworkId} alt={product.title} className="w-full h-full group-hover:scale-[1.03] transition-transform duration-200" />
+                        <div className="w-full h-full bg-[#F7E8C6] flex items-center justify-center text-[#5E4346] text-sm">
+                          No Image Available
+                        </div>
                       )}
                     </button>
                     <span className="absolute bottom-3 left-3 bg-[#FDF3DC]/95 px-2 py-0.5 text-[9px] font-semibold tracking-[0.12em] uppercase text-[#4A0D1B]">
@@ -1912,9 +1914,9 @@ const productCardWidth = 100 / productVisibleCount;
                         {product.title}
                       </button>
                     </h3>
-                    <p className="text-sm font-semibold text-[#4A0D1B] tabular-nums">
+                    {/* <p className="text-sm font-semibold text-[#4A0D1B] tabular-nums">
                       {formatPrice(product.priceINR, currency)}
-                    </p>
+                    </p> */}
                   </div>
                 </div>
 
