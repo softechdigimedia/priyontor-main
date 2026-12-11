@@ -135,6 +135,7 @@ export interface Product {
   giMarks: string[];
   featuredOnHome?: boolean;
   varanasiTreasure?: boolean;
+  imageUrls?: string[];
 }
 
 export interface CorridorPin {

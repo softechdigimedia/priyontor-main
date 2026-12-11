@@ -18,11 +18,11 @@ import {
 } from 'lucide-react';
 import {
   CORRIDOR_REGIONS,
-  LOOKBOOKS,
   OCCASION_PILLARS,
   PRODUCTS,
   SAREE_MAP_HOTSPOTS,
   formatPrice,
+  STATE_WISE_IMAGES,
 } from '../data/archiveData';
 import {
   BRAND_INFO,
@@ -123,13 +123,85 @@ const HERO_SLIDES: {
 ];
 
 const HERO_IMAGE_SLIDES = [
-  { src: '/assets/homepage/hero-banner-slides/Purple Sari at the Historic Ghat.webp', alt: 'Priyontor heritage textile editorial' },
-  { src: '/assets/homepage/hero-banner-slides/img-1505.webp', alt: 'Priyontor handloom saree collection' },
-  { src: '/assets/homepage/hero-banner-slides/img-9738.webp', alt: 'Priyontor traditional Indian attire' },
-  { src: '/assets/homepage/hero-banner-slides/img-9978.webp', alt: 'Priyontor artisan textile collection' },
-  { src: '/assets/homepage/hero-banner-slides/sri03153.webp', alt: 'Priyontor heritage saree editorial' },
-   { src: '/assets/homepage/hero-banner-slides/Elegant Red Saree Studio Portrait.webp', alt: 'Priyontor heritage saree editorial' }
+  {
+    src: '/assets/homepage/hero-banner-slides/Purple Sari at the Historic Ghat.webp',
+    alt: 'Banarasi silk saree from Varanasi',
+    location: 'VARANASI, UTTAR PRADESH',
+    title: 'The Timeless Elegance of Banarasi Weaves',
+    description: "Rooted in centuries of royal craftsmanship, Banarasi sarees are celebrated for their luxurious silk, intricate zari work and elaborate brocade patterns. Inspired by Mughal artistry, every weave reflects the grandeur and timeless elegance of India's textile heritage."
+  },
+  {
+    src: '/assets/homepage/hero-banner-slides/img-1505.webp',
+    alt: 'Ghicha Tussar silk saree from Bhagalpur',
+    location: 'BHAGALPUR, BIHAR',
+    title: 'The Natural Beauty of Ghicha Tussar',
+    description: "Celebrated for its distinctive texture and natural golden sheen, Ghicha Tussar reflects the rustic elegance of Bihar's silk-weaving heritage. Its characteristic slubs, organic texture and earthy appeal make every saree a celebration of nature and traditional craftsmanship."
+  },
+  {
+    src: '/assets/homepage/hero-banner-slides/img-9738.webp',
+    alt: 'Moirang Phee traditional textile from Manipur',
+    location: 'MOIRANG, MANIPUR',
+    title: 'The Cultural Legacy of Moirang Phee',
+    description: "An expression of Manipur's rich cultural identity, Moirang Phee is renowned for its distinctive geometric motifs and traditional patterns. Rooted in local folklore and heritage, its motifs transform the fabric into a remarkable expression of indigenous artistry."
+  },
+  {
+    src: '/assets/homepage/hero-banner-slides/img-9978.webp',
+    alt: 'Pochampally Ikat saree from Telangana',
+    location: 'POCHAMPALLY, TELANGANA',
+    title: 'The Art of Intricate Ikat',
+    description: 'Pochampally Ikat is renowned for its striking geometric patterns created through the intricate tie-and-dye technique of resist-dyeing yarns before weaving. Each design demands exceptional precision, transforming individually dyed threads into beautifully harmonious patterns.'
+  },
+  {
+    src: '/assets/homepage/hero-banner-slides/sri03153.webp',
+    alt: 'Chanderi silk cotton saree from Madhya Pradesh',
+    location: 'CHANDERI, MADHYA PRADESH',
+    title: 'The Grace of Lightweight Luxury',
+    description: 'Known for its sheer texture, delicate motifs and understated lustre, Chanderi weaving represents the refined elegance of Madhya Pradesh. Its exquisite blend of silk and cotton creates an exceptionally lightweight fabric that embodies effortless sophistication.'
+  },
+  {
+    src: '/assets/homepage/hero-banner-slides/Elegant Red Saree Studio Portrait.webp',
+    alt: 'Jamdani and Kantha textile traditions of Bengal',
+    location: 'KANTHA & JAMDA​NI, WEST BENGAL',
+    title: 'The Heritage of Jamdani & Kantha',
+    description: "Celebrating Bengal's rich textile heritage, Jamdani is renowned for its delicate motifs intricately woven into fine fabric, while Kantha showcases the artistry of hand embroidery through layers of fine running stitches. Together, these crafts embody Bengal's timeless tradition of storytelling through textiles."
+  },
+  {
+    src: '/assets/homepage/hero-banner-slides/Radiant Woman in Golden Sari.webp',
+    alt: 'Maheshwari silk cotton saree from Madhya Pradesh',
+    location: 'MAHESHWARI, MADHYA PRADESH',
+    title: 'A Legacy Woven Along the Narmada',
+    description: 'Inspired by the vision of Queen Ahilyabai Holkar, Maheshwari sarees are distinguished by their elegant borders, fine stripes and reversible designs. Woven with a beautiful interplay of silk and cotton, they preserve a royal legacy of artistry and grace.'
+  },
+  {
+    src: '/assets/homepage/hero-banner-slides/Elegant Saree by the City Lights.webp',
+    alt: 'Kani weaving and Aari embroidery from Kashmir',
+    location: 'KANI & AARI WEAVING, KASHMIR',
+    title: 'The Exquisite Craftsmanship of Kani & Ari',
+    description: "Inspired by Kashmir's celebrated textile traditions, Kani and Ari showcase two distinctive forms of craftsmanship. While Kani is renowned for intricate patterns woven using small wooden bobbins, Ari is distinguished by elaborate hook-needle embroidery."
+  },
+  {
+    src: '/assets/homepage/hero-banner-slides/Elegant Festive Saree Portrait.webp',
+    alt: 'Ajrakh hand block printing from Gujarat',
+    location: 'AJRAKH, GUJARAT',
+    title: 'The Timeless Art of Ajrakh Block Printing',
+    description: 'Rooted in the textile traditions of Kutch, Ajrakh is an intricate art of hand block printing celebrated for its symmetrical patterns and rich hues of indigo, madder red and black. Through natural dyeing, resist printing and repeated layering of carved wooden blocks, every textile reflects generations of craftsmanship.'
+  },
+  {
+    src: '/assets/homepage/hero-banner-slides/Elegant Saree Portrait in a Modern Room.webp',
+    alt: 'Bandhej tie-dye saree from Rajasthan',
+    location: 'BANDHEJ, RAJASTHAN',
+    title: 'The Vibrant Art of Bandhej',
+    description: "Rooted in Rajasthan's rich textile heritage, Bandhej is a traditional tie-and-dye art celebrated for its intricate patterns and vibrant colours. Created by carefully tying tiny sections of fabric before dyeing, this age-old craft produces distinctive dots, waves and elaborate motifs."
+  }
 ];
+
+const OCCASION_IMAGES = {
+  FESTIVE: '/public/assets/homepage/SHOP BY OCCASSION/IMG_6996.webp',
+  // WEDDING: '/public/assets/homepage/SHOP BY OCCASSION/IMG_9781.webp',
+  PARTY: '/public/assets/homepage/SHOP BY OCCASSION/IMG_9781.webp',
+  'DAILY WEAR': '/public/assets/homepage/SHOP BY OCCASSION/IMG_2535.webp',
+  'SPECIAL OCCASIONS': '/public/assets/homepage/SHOP BY OCCASSION/IMG_2489.webp',
+};
 
 const FRAMED_SHOP_CATEGORIES: {
   id: string;
@@ -141,7 +213,7 @@ const FRAMED_SHOP_CATEGORIES: {
 }[] = [
   {
     id: 'cat-sarees',
-    label: 'HERITAGE SAREES',
+    label: 'TRADITIONAL SAREES',
     sub: '12 States · ₹1,200–₹25,000',
     artworkId: 'empress-varanasi',
     image: '/assets/homepage/shop-by-category/sri02586.webp',
@@ -180,20 +252,12 @@ const FRAMED_SHOP_CATEGORIES: {
     category: 'kids-wear',
   },
     {
-    id: 'cat-kids',
-    label: "KIDS' ETHNIC WEAR",
-    sub: 'Boys ₹1,900 · Girls ₹2,000',
-    artworkId: 'rajputi-poshak',
-    image: '/assets/homepage/shop-by-category/img-1149.webp',
-    category: 'kids-wear',
-  },
-    {
-    id: 'cat-kids',
-    label: "KIDS' ETHNIC WEAR",
-    sub: 'Boys ₹1,900 · Girls ₹2,000',
-    artworkId: 'rajputi-poshak',
-    image: '/assets/homepage/shop-by-category/img-1149.webp',
-    category: 'kids-wear',
+    id: 'Winter Wears',
+    label: "WINTER ETHNIC WEAR",
+    sub: '',
+    artworkId: '',
+    image: '/assets/homepage/shop-by-category/',
+    category: 'winter-wear',
   },
 ];
 
@@ -204,6 +268,21 @@ const FIVE_FEATURED_IDS = [
   'mens-silk-punjabi',
   'womens-breathable-coord-set',
 ];
+
+const STATE_WISE_IMAGES: Record<string, string> = {
+  'UTTAR PRADESH': '/public/assets/homepage/shop-by-state/benaras-up.webp',
+  'WEST BENGAL': '/public/assets/homepage/shop-by-state/west-bengal-jamdani.webp',
+  'JAMMU & KASHMIR': '/public/assets/homepage/shop-by-state/kashmir-aari.webp',
+  'BIHAR': '/public/assets/homepage/shop-by-state/bhagalpur-ghicha-tussar.webp',
+  'MANIPUR': '/public/assets/homepage/shop-by-state/moirang-phee-manipur.webp',
+  'TELANGANA': '/public/assets/homepage/shop-by-state/pochampally-ikat-telengana.webp',
+  'MADHYA PRADESH': '/public/assets/homepage/shop-by-state/madhya-pradesh-maheshwari.webp',
+  'GUJARAT': '/public/assets/homepage/shop-by-state/gujarat-ajrakh.webp',
+  'RAJASTHAN': '/public/assets/homepage/shop-by-state/rajasthan-bandhej.webp',
+  'LUCKNOW': '/public/assets/homepage/shop-by-state/lucknow-chkiankari.webp',
+  'ASSAM': '/public/assets/homepage/shop-by-state/muga-cotton-assam.webp',
+  'ANDHRA PRADESH': '/public/assets/homepage/shop-by-state/andhra-pradesh-mangalgiri.webp',
+};
 
 const ARCHWAY_SHOWCASE: {
   title: string;
@@ -444,7 +523,9 @@ const [categoryVisibleCount, setCategoryVisibleCount] = useState(5);
 const [productVisibleCount, setProductVisibleCount] = useState(5);
 
 const [isCategoryPaused, setIsCategoryPaused] = useState(false);
-const [isProductPaused, setIsProductPaused] = useState(false);
+const [isProductPaused] = useState(false);
+const activeStateImages =
+  STATE_WISE_IMAGES[activeHotspot.state as keyof typeof STATE_WISE_IMAGES] || [];
 
 useEffect(() => {
   const updateVisibleCount = () => {
@@ -529,81 +610,95 @@ const productCardWidth = 100 / productVisibleCount;
         EDITORIAL IMAGE CAROUSEL
     ========================================= */}
 
-    <div className="relative w-full mb-8 sm:mb-10 overflow-hidden border border-[#DFCCA6] bg-[#2F0710] rounded-lg group">
-      <div className="relative aspect-[16/8] sm:aspect-[16/6] lg:aspect-[16/5.3]">
+    
+{/* EDITORIAL IMAGE CAROUSEL */}
+<div className="relative w-full mb-6 sm:mb-10 overflow-hidden border border-[#DFCCA6] bg-[#2F0710] rounded-lg group">
 
-        {HERO_IMAGE_SLIDES.map((slide, index) => (
-          <img
-            key={slide.src}
-            src={slide.src}
-            alt={slide.alt}
-            loading={index === 0 ? 'eager' : 'lazy'}
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
-              index === heroImageIdx ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-        ))}
+  {/* RESPONSIVE BANNER SIZE */}
+<div className="relative aspect-[4/4.5] sm:aspect-[16/6] lg:aspect-[16/5.3] min-h-0">
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#241214]/65 via-[#241214]/15 to-transparent pointer-events-none" />
+    {/* SLIDES */}
+    {HERO_IMAGE_SLIDES.map((slide, index) => (
+      <img
+        key={slide.src}
+        src={slide.src}
+        alt={slide.alt}
+        loading={index === 0 ? 'eager' : 'lazy'}
+        className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ${
+  index === heroImageIdx ? 'opacity-100' : 'opacity-0'
+}`}
+      />
+    ))}
 
-        <div className="absolute bottom-5 left-5 sm:bottom-8 sm:left-8 text-[#FDF3DC] max-w-sm">
-          <p className="text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-[#E5C37A]">
-            PRIYONTOR · ATELIER · HERITAGE
-          </p>
+    {/* RESPONSIVE IMAGE OVERLAY */}
+    <div className="absolute inset-0 bg-gradient-to-t from-[#241214]/95 via-[#241214]/35 to-transparent sm:bg-gradient-to-r sm:from-[#241214]/75 sm:via-[#241214]/25 sm:to-transparent pointer-events-none" />
 
-          <p className="font-serif text-2xl sm:text-4xl mt-2">
-            Woven stories of India
-          </p>
+    {/* TEXT CONTENT */}
+    <div className="absolute bottom-12 sm:bottom-8 left-4 right-4 sm:left-8 sm:right-auto text-[#FDF3DC] max-w-sm">
 
-          <p className="text-[10px] sm:text-xs tracking-[0.12em] uppercase mt-2 text-[#FDF3DC]/85">
-            Discover the craft. Celebrate the culture.
-          </p>
-        </div>
+      <p className="text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-[#E5C37A] font-semibold">
+        {HERO_IMAGE_SLIDES[heroImageIdx].location}
+      </p>
 
-        <button
-          type="button"
-          aria-label="Previous hero image"
-          onClick={() =>
-            setHeroImageIdx(
-              (i) => (i - 1 + HERO_IMAGE_SLIDES.length) % HERO_IMAGE_SLIDES.length
-            )
-          }
-          className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FDF3DC]/90 text-[#4A0D1B] flex items-center justify-center opacity-80 hover:opacity-100"
-        >
-          <ArrowLeft className="w-4 h-4 cursor-pointer" />
-        </button>
+      <h2 className="font-serif text-[26px] leading-[1.12] sm:text-4xl mt-2">
+        {HERO_IMAGE_SLIDES[heroImageIdx].title}
+      </h2>
 
-        <button
-          type="button"
-          aria-label="Next hero image"
-          onClick={() =>
-            setHeroImageIdx(
-              (i) => (i + 1) % HERO_IMAGE_SLIDES.length
-            )
-          }
-          className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FDF3DC]/90 text-[#4A0D1B] flex items-center justify-center opacity-80 hover:opacity-100"
-        >
-          <ArrowRight className="w-4 h-4 cursor-pointer" />
-        </button>
+      <p className="text-[11px] sm:text-xs tracking-[0.02em] mt-3 text-[#FDF3DC]/90 leading-relaxed line-clamp-4 sm:line-clamp-none">
+        {HERO_IMAGE_SLIDES[heroImageIdx].description}
+      </p>
 
-        <div className="absolute bottom-3 right-4 flex gap-1.5">
-          {HERO_IMAGE_SLIDES.map((slide, index) => (
-            <button
-              key={slide.src}
-              type="button"
-              aria-label={`Show hero image ${index + 1}`}
-              onClick={() => setHeroImageIdx(index)}
-              className={`h-1.5 rounded-full transition-all ${
-                index === heroImageIdx
-                  ? 'w-7 bg-[#E5C37A]'
-                  : 'w-1.5 bg-white/70'
-              }`}
-            />
-          ))}
-        </div>
-
-      </div>
     </div>
+
+    {/* PREVIOUS BUTTON */}
+    <button
+      type="button"
+      aria-label="Previous hero image"
+      onClick={() =>
+        setHeroImageIdx(
+          (i) => (i - 1 + HERO_IMAGE_SLIDES.length) % HERO_IMAGE_SLIDES.length
+        )
+      }
+      className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FDF3DC]/90 text-[#4A0D1B] flex items-center justify-center hover:bg-[#E5C37A] transition-colors z-10"
+    >
+      <ArrowLeft className="w-4 h-4" />
+    </button>
+
+    {/* NEXT BUTTON */}
+    <button
+      type="button"
+      aria-label="Next hero image"
+      onClick={() =>
+        setHeroImageIdx(
+          (i) => (i + 1) % HERO_IMAGE_SLIDES.length
+        )
+      }
+      className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FDF3DC]/90 text-[#4A0D1B] flex items-center justify-center hover:bg-[#E5C37A] transition-colors z-10"
+    >
+      <ArrowRight className="w-4 h-4" />
+    </button>
+
+    {/* SLIDE INDICATORS */}
+    <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-1.5 z-10">
+      {HERO_IMAGE_SLIDES.map((slide, index) => (
+        <button
+          key={slide.src}
+          type="button"
+          aria-label={`Show hero image ${index + 1}`}
+          aria-current={index === heroImageIdx ? 'true' : undefined}
+          onClick={() => setHeroImageIdx(index)}
+          className={`h-1.5 rounded-full transition-all ${
+            index === heroImageIdx
+              ? 'w-7 bg-[#E5C37A]'
+              : 'w-1.5 bg-white/70'
+          }`}
+        />
+      ))}
+    </div>
+
+  </div>
+</div>
+
 
     {/* =========================================
         MAIN EDITORIAL HERO HEADING
@@ -1186,7 +1281,7 @@ const productCardWidth = 100 / productVisibleCount;
 
           {/* FEATURED PRODUCTS */}
 {activeMapProducts.length > 0 && (
-  <div className="pt-3 space-y-3">
+  <div className="pt-1 space-y-3">
 
     <p className="text-[15px] font-semibold tracking-[0.14em] uppercase text-[#7D5718]">
       FEATURED IN {activeHotspot.state.toUpperCase()}
@@ -1230,7 +1325,7 @@ const productCardWidth = 100 / productVisibleCount;
         <button
           type="button"
           onClick={() => onSelectMapCategory(activeHotspot.id)}
-          className="rounded-lg inline-flex items-center justify-center gap-3 w-full bg-[#4A0D1B] hover:bg-[#390914] text-[#FDF3DC] px-5 py-4 text-[14px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[54px] cursor-pointer"
+          className="rounded-lg inline-flex items-center justify-center gap-3 w-full bg-[#4A0D1B] hover:bg-[#390914] text-[#FDF3DC] px-5 py-10 text-[14px] font-semibold tracking-[0.12em] uppercase transition-colors min-h-[54px] cursor-pointer"
         >
           <span>
             SHOP {activeHotspot.sareeName.toUpperCase()}
@@ -1276,14 +1371,14 @@ const productCardWidth = 100 / productVisibleCount;
 
 
       {/* 3. SHOP BY CATEGORY (PDF Categories + Her / His / Little Wardrobe Strip) & FEATURED SELECTION */}
-     
+
 <section className="bg-transparent py-8 sm:py-10 border-b border-[#DFCCA6] shop-category-section">
-  <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+  <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
     {/* SHOP BY CATEGORY */}
     <div>
       <div className="flex items-center gap-4 mb-6">
-        <div className="h-[1px] flex-1 bg-[#B5832C]/50" aria-hidden="true" />
+        <div className="h-[1px] flex-1 bg-[#B5832C]/50" />
 
         <div className="flex items-center gap-2.5">
           <LotusMotif
@@ -1297,7 +1392,7 @@ const productCardWidth = 100 / productVisibleCount;
           </h2>
         </div>
 
-        <div className="h-[1px] flex-1 bg-[#B5832C]/50" aria-hidden="true" />
+        <div className="h-[1px] flex-1 bg-[#B5832C]/50" />
       </div>
 
       <div
@@ -1355,7 +1450,7 @@ const productCardWidth = 100 / productVisibleCount;
                     <p className="inline-flex items-center gap-1.5 text-[17px] font-medium text-[#FDF3DC] pt-1 group-hover:translate-x-0.5 transition-transform">
                       <span>Explore</span>
                       <ArrowRight
-                        className="w-3 h-3 text-[#E5C37A] cursor-pointer"
+                        className="w-3 h-3 text-[#E5C37A]"
                         aria-hidden="true"
                       />
                     </p>
@@ -1378,7 +1473,7 @@ const productCardWidth = 100 / productVisibleCount;
               aria-label="Previous categories"
               className="w-8 h-8 flex items-center justify-center rounded-full border border-[#B5832C]/60 text-[#4A0D1B] hover:bg-[#4A0D1B] hover:text-[#FDF3DC] transition-colors"
             >
-              <ChevronLeft className="w-4 h-4 cursor-pointer" />
+              <ChevronLeft className="w-4 h-4" />
             </button>
 
             <div className="flex items-center gap-2">
@@ -1408,175 +1503,131 @@ const productCardWidth = 100 / productVisibleCount;
               aria-label="Next categories"
               className="w-8 h-8 flex items-center justify-center rounded-full border border-[#B5832C]/60 text-[#4A0D1B] hover:bg-[#4A0D1B] hover:text-[#FDF3DC] transition-colors"
             >
-              <ChevronRight className="w-4 h-4 cursor-pointer" />
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         )}
       </div>
     </div>
 
-    {/* CURATED SIGNATURES */}
+
+    {/* SHOP SAREES BY OCCASION */}
     <div>
       <div className="flex items-center gap-4 mb-6">
         <div className="h-[1px] flex-1 bg-[#B5832C]/50" />
 
-        <h2 className="font-serif text-2xl sm:text-3xl tracking-[0.16em] uppercase text-[#4A0D1B] whitespace-nowrap">
-          CURATED SIGNATURES
+        <h2 className="font-serif text-xl sm:text-3xl tracking-[0.12em] uppercase text-[#4A0D1B] text-center">
+          SHOP SAREES BY OCCASION
         </h2>
 
         <div className="h-[1px] flex-1 bg-[#B5832C]/50" />
       </div>
 
-      <div
-        onMouseEnter={() => setIsProductPaused(true)}
-        onMouseLeave={() => setIsProductPaused(false)}
-        onFocus={() => setIsProductPaused(true)}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node)) {
-            setIsProductPaused(false);
-          }
-        }}
-      >
-        <div className="overflow-hidden">
-          <div
-            className="flex transition-transform duration-700 ease-in-out"
-            style={{
-              transform: `translateX(-${productIndex * productCardWidth}%)`,
-            }}
-          >
-            {featuredProducts.map((product) => {
-              const isSaved = wishlistSet.has(product.id);
+<div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
+  {[
+    "FESTIVE",
+    "WEDDING",
+    "PARTY",
+    "DAILY WEAR",
+    "SPECIAL OCCASIONS",
+  ].map((occasion, index) => (
+    <button
+      key={occasion}
+      type="button"
+      onClick={() => onFilterByCategory(occasion as ProductCategoryId)}
+      className="group relative aspect-[3/4] overflow-hidden border border-[#B5832C]/40 bg-[#F7E8C6] text-left cursor-pointer"
+    >
+      {/* OCCASION BACKGROUND IMAGE */}
+      <img
+        src={OCCASION_IMAGES[occasion as keyof typeof OCCASION_IMAGES]}
+        alt={`${occasion} saree collection`}
+        loading="lazy"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 "
+      />
 
-              return (
-                <div
-                  key={product.id}
-                  className="shrink-0 px-1.5 sm:px-2"
-                  style={{ width: `${productCardWidth}%` }}
-                >
-                  <article className="h-full bg-white/10 p-3 flex flex-col justify-between">
-                    <div>
-                      <div className="relative aspect-[3/4] overflow-hidden bg-[#F7E8C6] rounded-lg">
-                        <button
-                          type="button"
-                          onClick={() => onSelectProduct(product)}
-                          aria-label={`Inspect ${product.title}`}
-                          className="w-full h-full block cursor-pointer"
-                        >
-                          {product.imageUrls?.[0] ? (
-                            <img src={product.imageUrls[0]} alt={product.title} className="w-full h-full object-cover" loading="lazy" />
-                          ) : (
-                            <TextileArtwork artworkId={product.artworkId} alt={product.title} className="w-full h-full" />
-                          )}
-                        </button>
+      {/* DARK CINEMATIC OVERLAY */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#2F0710]/95 via-[#2F0710]/35 to-[#2F0710]/10" />
 
-                        <button
-                          type="button"
-                          onClick={() => onToggleWishlist(product.id)}
-                          aria-label={
-                            isSaved
-                              ? `Remove ${product.title}`
-                              : `Save ${product.title}`
-                          }
-                          aria-pressed={isSaved}
-                          className="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-[#FDF3DC]/95 border border-[#DFCCA6] flex items-center justify-center text-[#4A0D1B]"
-                        >
-                          <Heart
-                            className={`w-4 h-4 ${
-                              isSaved
-                                ? "fill-[#D87277] text-[#D87277]"
-                                : ""
-                            }`}
-                            aria-hidden="true"
-                          />
-                        </button>
+      {/* INNER GOLD BORDER */}
+      <div className="absolute inset-2 border border-[#E5C37A]/50 pointer-events-none" />
 
-                        <span className="absolute bottom-2 right-2 bg-[#4A0D1B]/90 text-[#FDF3DC] px-2 py-0.5 text-[8px] font-semibold tracking-[0.12em] uppercase">
-                          {product.secondaryBadge}
-                        </span>
-                      </div>
 
-                      <div className="pt-3 pb-2 space-y-1">
-                        <p className="text-[9px] font-semibold tracking-[0.12em] uppercase text-[#7D5718]">
-                          {product.categoryLabel}
-                        </p>
+      {/* OCCASION TITLE */}
+      <div className="absolute bottom-5 inset-x-2 text-center space-y-2">
+        <span className="block font-serif text-sm sm:text-lg tracking-[0.12em] text-[#FDF3DC] uppercase">
+          {occasion}
+        </span>
 
-                        <h3 className="font-serif text-base sm:text-lg text-[#241214] leading-snug line-clamp-1">
-                          <button
-                            type="button"
-                            onClick={() => onSelectProduct(product)}
-                            className="text-left"
-                          >
-                            {product.title}
-                          </button>
-                        </h3>
+        <span className="inline-flex items-center gap-1 text-[9px] tracking-[0.18em] uppercase text-[#E5C37A] group-hover:translate-x-1 transition-transform">
+          EXPLORE
+          <ArrowRight className="w-3 h-3" />
+        </span>
+      </div>
+    </button>
+  ))}
+</div>
+</div>
 
-                        <p className="text-sm font-semibold text-[#4A0D1B] tabular-nums">
-                          {formatPrice(product.priceINR, currency)}
-                        </p>
-                      </div>
-                    </div>
+    {/* TRENDING PRODUCTS */}
+    <div>
+      <div className="flex items-center gap-4 mb-6">
+        <div className="h-[1px] flex-1 bg-[#B5832C]/50" />
 
-                    <button
-                      type="button"
-                      onClick={() => onQuickAdd(product)}
-                      className="w-full py-2.5 border border-[#4A0D1B] bg-white/10 cursor-pointer hover:bg-[#4A0D1B] text-[#4A0D1B] hover:text-[#FDF3DC] text-[10px] font-semibold tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2 transition-colors min-h-[40px] rounded-lg"
-                    >
-                      <span>ADD TO BAG</span>
-                      <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
-                  </article>
-                </div>
-              );
-            })}
-          </div>
+        <div className="flex items-center gap-2.5">
+          <LotusMotif
+            className="w-6 h-4"
+            color="#4A0D1B"
+            accentColor="#B5832C"
+          />
+
+          <h2 className="font-serif text-2xl sm:text-3xl tracking-[0.16em] uppercase text-[#4A0D1B] text-center">
+            TRENDING PRODUCTS
+          </h2>
         </div>
 
-        {productMaxIndex > 0 && (
-          <div className="flex items-center justify-center gap-4 mt-5">
-            <button
-              type="button"
-              onClick={() =>
-                setProductIndex((current) =>
-                  current <= 0 ? productMaxIndex : current - 1
-                )
-              }
-              aria-label="Previous products"
-              className="w-8 h-8 flex items-center justify-center rounded-full border border-[#B5832C]/60 text-[#4A0D1B] hover:bg-[#4A0D1B] hover:text-[#FDF3DC] transition-colors"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
+        <div className="h-[1px] flex-1 bg-[#B5832C]/50" />
+      </div>
 
-            <div className="flex items-center gap-2">
-              {Array.from({ length: productMaxIndex + 1 }).map((_, index) => (
-                <button
-                  key={index}
-                  type="button"
-                  onClick={() => setProductIndex(index)}
-                  aria-label={`Go to product slide ${index + 1}`}
-                  aria-current={productIndex === index ? "true" : undefined}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    productIndex === index
-                      ? "w-7 bg-[#4A0D1B]"
-                      : "w-1.5 bg-[#B5832C]/50"
-                  }`}
-                />
-              ))}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
+        {[
+          "MUL COTTON",
+          "SHORT KURTA",
+          "KIDS WEAR",
+          "LINEN CO-ORDS",
+          "BLOUSES",
+        ].map((category) => (
+          <button
+            key={category}
+            type="button"
+            onClick={() => onFilterByCategory(category as ProductCategoryId)}
+            className="group relative aspect-[3/4] overflow-hidden border border-[#B5832C]/40 bg-[#F7E8C6] text-left"
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-[#FDF3DC] via-[#E8D3B0] to-[#B5832C]/40 transition-transform duration-700 group-hover:scale-105" />
+
+            <div className="absolute inset-0 bg-gradient-to-t from-[#2F0710]/95 via-[#2F0710]/15 to-transparent" />
+
+            <div className="absolute inset-2 border border-[#E5C37A]/50 pointer-events-none" />
+
+            <div className="absolute top-5 inset-x-0 flex justify-center">
+              <LotusMotif
+                className="w-10 h-7 opacity-70"
+                color="#4A0D1B"
+                accentColor="#B5832C"
+              />
             </div>
 
-            <button
-              type="button"
-              onClick={() =>
-                setProductIndex((current) =>
-                  current >= productMaxIndex ? 0 : current + 1
-                )
-              }
-              aria-label="Next products"
-              className="w-8 h-8 flex items-center justify-center rounded-full border border-[#B5832C]/60 text-[#4A0D1B] hover:bg-[#4A0D1B] hover:text-[#FDF3DC] transition-colors"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        )}
+            <div className="absolute bottom-5 inset-x-2 text-center space-y-2">
+              <span className="block font-serif text-sm sm:text-lg tracking-[0.12em] text-[#FDF3DC] uppercase">
+                {category}
+              </span>
+
+              <span className="inline-flex items-center gap-1 text-[9px] tracking-[0.18em] uppercase text-[#E5C37A] group-hover:translate-x-1 transition-transform">
+                EXPLORE
+                <ArrowRight className="w-3 h-3" />
+              </span>
+            </div>
+          </button>
+        ))}
       </div>
 
       {/* VIEW ALL COLLECTIONS */}
@@ -1591,131 +1642,187 @@ const productCardWidth = 100 / productVisibleCount;
         </button>
       </div>
     </div>
+
   </div>
 </section>
 
 
-      {/* 4. ROYAL ARCHWAY SHOWCASE BAND (Benaras Ghat & State Weaves) */}
-      <section
-        aria-labelledby="archway-heading"
-        className="bg-[#4A0D1B] text-[#FDF3DC] py-8 sm:py-10 border-b-2 border-[#B5832C] dark-surface"
-      >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-            <div>
-              <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#E5C37A]">
-                STATE-WISE INDIAN TRADITIONS
-              </p>
-              <h2 id="archway-heading" className="font-serif text-3xl sm:text-4xl text-[#FDF3DC] mt-0.5">
-                Signature Sarees Across India
-              </h2>
-            </div>
-            <BenarasGhatMotif className="w-28 h-8 shrink-0" color="#E5C37A" accentColor="#D87277" />
-          </div>
 
-          <div
-            className="relative"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Signature sarees across India"
-            onMouseEnter={() => setArchwayPaused(true)}
-            onMouseLeave={() => setArchwayPaused(false)}
-            onFocus={() => setArchwayPaused(true)}
-            onBlur={() => setArchwayPaused(false)}
-            onTouchStart={(e) => {
-              archwayTouchX.current = e.touches[0].clientX;
-            }}
-            onTouchEnd={(e) => {
-              if (archwayTouchX.current === null) return;
-              const dx = e.changedTouches[0].clientX - archwayTouchX.current;
-              archwayTouchX.current = null;
-              if (Math.abs(dx) > 40) (dx < 0 ? archwayNext : archwayPrev)();
-            }}
-          >
-            <div className="overflow-hidden py-2">
-              <div
-                className="flex transition-transform duration-500 ease-out"
-                aria-live={archwayPaused ? 'polite' : 'off'}
+      {/* 4. ROYAL ARCHWAY SHOWCASE BAND (Benaras Ghat & State Weaves) */}
+    
+<section
+  aria-labelledby="archway-heading"
+  className="bg-[#4A0D1B] text-[#FDF3DC] py-8 sm:py-10 border-b-2 border-[#B5832C] dark-surface"
+>
+  <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+
+    {/* SECTION HEADER */}
+    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+      <div>
+        <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#E5C37A]">
+          STATE-WISE INDIAN TRADITIONS
+        </p>
+
+        <h2
+          id="archway-heading"
+          className="font-serif text-3xl sm:text-4xl text-[#FDF3DC] mt-0.5"
+        >
+          Signature Sarees Across India
+        </h2>
+      </div>
+
+      <BenarasGhatMotif
+        className="w-28 h-8 shrink-0"
+        color="#E5C37A"
+        accentColor="#D87277"
+      />
+    </div>
+
+    {/* STATE-WISE IMAGE CAROUSEL */}
+    <div
+      className="relative"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Signature sarees across India"
+      onMouseEnter={() => setArchwayPaused(true)}
+      onMouseLeave={() => setArchwayPaused(false)}
+      onFocus={() => setArchwayPaused(true)}
+      onBlur={() => setArchwayPaused(false)}
+      onTouchStart={(e) => {
+        archwayTouchX.current = e.touches[0].clientX;
+      }}
+      onTouchEnd={(e) => {
+        if (archwayTouchX.current === null) return;
+
+        const dx = e.changedTouches[0].clientX - archwayTouchX.current;
+        archwayTouchX.current = null;
+
+        if (Math.abs(dx) > 40) {
+          (dx < 0 ? archwayNext : archwayPrev)();
+        }
+      }}
+    >
+      <div className="overflow-hidden py-2">
+        <div
+          className="flex transition-transform duration-500 ease-out"
+          aria-live={archwayPaused ? 'polite' : 'off'}
+          style={{
+            gap: `${ARCHWAY_GAP_PX}px`,
+            transform: `translateX(calc(-1 * ${archwayIdx} * (100% + ${ARCHWAY_GAP_PX}px) / ${archwayPerView}))`,
+          }}
+        >
+          {ARCHWAY_SHOWCASE.map((item, index) => {
+            const targetProduct =
+              PRODUCTS.find((p) => p.id === item.productId) ?? PRODUCTS[0];
+
+            const isVisible =
+              index >= archwayIdx &&
+              index < archwayIdx + archwayPerView;
+
+            const stateImage = STATE_WISE_IMAGES[item.origin];
+
+            return (
+              <button
+                key={item.productId}
+                type="button"
+                onClick={() => onSelectProduct(targetProduct)}
+                aria-hidden={!isVisible}
+                tabIndex={isVisible ? 0 : -1}
+                aria-label={`${item.title}, ${item.origin}`}
+                className="group flex flex-col items-center text-center flex-none"
                 style={{
-                  gap: `${ARCHWAY_GAP_PX}px`,
-                  transform: `translateX(calc(-1 * ${archwayIdx} * (100% + ${ARCHWAY_GAP_PX}px) / ${archwayPerView}))`,
+                  width: `calc((100% - ${(archwayPerView - 1) * ARCHWAY_GAP_PX}px) / ${archwayPerView})`,
                 }}
               >
-                {ARCHWAY_SHOWCASE.map((item, index) => {
-                  const targetProduct =
-                    PRODUCTS.find((p) => p.id === item.productId) ?? PRODUCTS[0];
-                  const isVisible = index >= archwayIdx && index < archwayIdx + archwayPerView;
-                  return (
-                    <button
-                      key={item.productId}
-                      type="button"
-                      onClick={() => onSelectProduct(targetProduct)}
-                      aria-hidden={!isVisible}
-                      tabIndex={isVisible ? 0 : -1}
-                      aria-label={`${item.title}, ${item.origin}`}
-                      className="group flex flex-col items-center text-center flex-none"
-                      style={{
-                        width: `calc((100% - ${(archwayPerView - 1) * ARCHWAY_GAP_PX}px) / ${archwayPerView})`,
-                      }}
-                    >
-                      <div className="w-full aspect-[3/4] p-[3px] bg-[#B5832C] group-hover:bg-[#E5C37A] relative shadow-lg cursor-pointer transition-colors rounded-lg">
-                        <div className="w-full h-full overflow-hidden bg-[#2F0710] relative">
-                          <TextileArtwork
-                            artworkId={item.artworkId}
-                            alt={item.title}
-                            className="w-full h-full group-hover:scale-[1.04] transition-transform duration-200"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#2F0710]/85 via-transparent to-transparent" />
-                          <div className="absolute bottom-3 inset-x-3">
-                            <span className="block text-[9px] font-semibold tracking-[0.16em] uppercase text-[#E5C37A]">
-                              {item.origin}
-                            </span>
-                            <span className="block font-serif text-lg sm:text-xl text-[#FDF3DC] mt-0.5">
-                              {item.title}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+                {/* IMAGE FRAME */}
 
-            <button
-              type="button"
-              onClick={archwayPrev}
-              aria-label="Previous states"
-              className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#2F0710]/80 border border-[#E5C37A] text-[#E5C37A] hover:bg-[#E5C37A] hover:text-[#2F0710] shadow-lg transition-colors cursor-pointer"
-            >
-              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={archwayNext}
-              aria-label="Next states"
-              className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#2F0710]/80 border border-[#E5C37A] text-[#E5C37A] hover:bg-[#E5C37A] hover:text-[#2F0710] shadow-lg transition-colors cursor-pointer"
-            >
-              <ChevronRight className="w-5 h-5" aria-hidden="true" />
-            </button>
-          </div>
+{/* IMAGE FRAME — SAME SIZE FOR EVERY CARD */}
+<div className="relative w-full aspect-[3/4] flex-none overflow-hidden p-[3px] bg-[#B5832C] group-hover:bg-[#E5C37A] shadow-lg transition-colors rounded-lg">
 
-          <div className="flex items-center justify-center gap-2 mt-5">
-            {Array.from({ length: archwayMaxIdx + 1 }).map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                onClick={() => setArchwayIdx(index)}
-                aria-label={`Go to slide ${index + 1}`}
-                aria-current={archwayIdx === index ? 'true' : undefined}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  archwayIdx === index ? 'w-7 bg-[#E5C37A]' : 'w-1.5 bg-[#B5832C]/60'
-                }`}
-              />
-            ))}
-          </div>
+  {/* FIXED INNER IMAGE AREA */}
+  <div className="absolute inset-[3px] overflow-hidden bg-[#2F0710] rounded-md">
+
+    {stateImage ? (
+      <img
+        src={stateImage}
+        alt={`${item.title} traditional saree from ${item.origin}`}
+        loading={index < archwayPerView ? 'eager' : 'lazy'}
+        className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
+      />
+    ) : (
+      <div className="absolute inset-0">
+     
+      </div>
+    )}
+
+    {/* IMAGE OVERLAY */}
+    <div className="absolute inset-0 bg-gradient-to-t from-[#2F0710]/90 via-[#2F0710]/10 to-transparent pointer-events-none" />
+
+    {/* STATE AND SAREE DETAILS */}
+    <div className="absolute bottom-3 inset-x-3 text-left">
+      <span className="block text-[9px] sm:text-[10px] font-semibold tracking-[0.16em] uppercase text-[#E5C37A]">
+        {item.origin}
+      </span>
+
+      <span className="block font-serif text-lg sm:text-xl text-[#FDF3DC] mt-0.5 leading-tight">
+        {item.title}
+      </span>
+
+      <span className="inline-block mt-2 text-[9px] tracking-[0.15em] uppercase text-[#E5C37A] border-b border-[#E5C37A]/70 pb-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+        EXPLORE COLLECTION
+      </span>
+    </div>
+
+  </div>
+</div>
+              </button>
+            );
+          })}
         </div>
-      </section>
+      </div>
+
+      {/* PREVIOUS BUTTON */}
+      <button
+        type="button"
+        onClick={archwayPrev}
+        aria-label="Previous states"
+        className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#2F0710]/85 border border-[#E5C37A] text-[#E5C37A] hover:bg-[#E5C37A] hover:text-[#2F0710] shadow-lg transition-colors cursor-pointer z-10"
+      >
+        <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+      </button>
+
+      {/* NEXT BUTTON */}
+      <button
+        type="button"
+        onClick={archwayNext}
+        aria-label="Next states"
+        className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#2F0710]/85 border border-[#E5C37A] text-[#E5C37A] hover:bg-[#E5C37A] hover:text-[#2F0710] shadow-lg transition-colors cursor-pointer z-10"
+      >
+        <ChevronRight className="w-5 h-5" aria-hidden="true" />
+      </button>
+    </div>
+
+    {/* CAROUSEL PAGINATION */}
+    <div className="flex items-center justify-center gap-2 mt-5">
+      {Array.from({ length: archwayMaxIdx + 1 }).map((_, index) => (
+        <button
+          key={index}
+          type="button"
+          onClick={() => setArchwayIdx(index)}
+          aria-label={`Go to slide ${index + 1}`}
+          aria-current={archwayIdx === index ? 'true' : undefined}
+          className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+            archwayIdx === index
+              ? 'w-7 bg-[#E5C37A]'
+              : 'w-1.5 bg-[#B5832C]/60'
+          }`}
+        />
+      ))}
+    </div>
+
+  </div>
+</section>
+
 
       {/* 5. INTERACTIVE FIBER FILTER & COLLECTION GRID */}
       <section
@@ -1939,7 +2046,7 @@ const productCardWidth = 100 / productVisibleCount;
                   </div>
                   <button
                     type="button"
-                    onClick={() => onFilterByCategory(pillar.category)}
+                    onClick={() => onFilterByCategory(pillar.category === 'mens-kurta' ? 'mens-punjabi' : pillar.category)}
                     className="cursor-pointer inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.14em] uppercase text-[#E5C37A] hover:text-[#FDF3DC]"
                   >
                     <span>{pillar.cta}</span>

@@ -24,18 +24,25 @@ export const BRAND_INFO = {
   socialPlatforms: ['Instagram', 'Facebook', ] as const,
 };
 
+
 export const ABOUT_PRIYONTOR = {
   heading: 'ABOUT PRIYONTOR',
   leadTagline: 'Redefining Indian Heritage & Culture to the World, Through Fashion',
   paragraphs: [
     "India's textile heritage is a tapestry of stories, traditions and craftsmanship passed down through generations. At PRIYONTOR, we celebrate this extraordinary legacy by bringing together the richness of traditional Indian textiles and the elegance of contemporary fashion.",
+
     'Inspired by the diverse weaving traditions, indigenous crafts and artistic expressions of different regions of India, PRIYONTOR is a celebration of the people, cultures and stories behind every creation.',
+
     "Marking the beginning of its journey on an international platform, PRIYONTOR made its debut at London Mahotsav 2026, bringing the richness of Indian textile heritage and traditional craftsmanship to a wider audience. This milestone reflects the brand's vision of taking India's diverse cultural and textile legacy beyond geographical boundaries.",
+
     'From exquisite handloom sarees and timeless ethnic ensembles to thoughtfully curated traditional attire for men and children, our collections honour the beauty of Indian craftsmanship while embracing the sensibilities of modern living.',
+
     'We believe that every weave carries a story, every motif holds a memory, and every tradition deserves to be celebrated.',
+
     'PRIYONTOR is not just about what you wear. It is about the heritage you carry.',
   ],
 };
+
 
 export const FOUNDER_STORY = {
   kicker: 'FOUNDER STORY',

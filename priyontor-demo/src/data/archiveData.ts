@@ -1112,7 +1112,7 @@ export const SAREE_MAP_HOTSPOTS: SareeMapHotspot[] = [
     primaryFiber: 'Silk-Wool & Fine Ari Embroidery',
     loomMechanism: 'Kani Bobbin & Ari Needle',
     description:
-      'Authentic Jammu & Kashmir Kani weave and delicate Ari needle embroidery celebrating timeless alpine artistry.',
+      "Inspired by Kashmir's celebrated textile traditions, Kani and Ari showcase two distinctive forms of craftsmanship. While Kani is renowned for intricate patterns woven using small wooden bobbins, Ari is distinguished by elaborate hook-needle embroidery. Together, they represent the region's enduring legacy of artistic excellence.",
     hotspotBox: { left: '6%', top: '10%', width: '25%', height: '14%' },
     pinPos: { left: '38%', top: '14%' },
   },
@@ -1126,7 +1126,7 @@ export const SAREE_MAP_HOTSPOTS: SareeMapHotspot[] = [
     primaryFiber: 'Pure Silk & Antique Gold Zari',
     loomMechanism: 'Traditional Pit Handloom',
     description:
-      'Classic Banarasi, brocade and traditional silk sarees echoing Varanasi ghat architecture and generational zari craftsmanship.',
+      "Rooted in centuries of royal craftsmanship, Banarasi sarees are celebrated for their luxurious silk, intricate zari work and elaborate brocade patterns. Inspired by Mughal artistry, every weave reflects the grandeur and timeless elegance of India's textile heritage.",
     hotspotBox: { left: '46%', top: '21%', width: '19%', height: '14%' },
     pinPos: { left: '49%', top: '39%' },
   },
@@ -1140,7 +1140,7 @@ export const SAREE_MAP_HOTSPOTS: SareeMapHotspot[] = [
     primaryFiber: 'Breathable Mulmul & Georgette',
     loomMechanism: 'Hand Shadow-Work Needle',
     description:
-      'Exquisite Lucknow Chikankari featuring intricate hand-embroidered floral motifs and delicate breathable drapes.',
+      'A celebrated embroidery tradition of Lucknow, Chikankari showcases delicate hand-stitched floral motifs, intricate shadow work and fine needlework. Traditionally crafted on lightweight fabrics, this timeless art reflects the refined elegance and rich cultural heritage of Uttar Pradesh.',
     hotspotBox: { left: '54%', top: '31%', width: '19%', height: '13%' },
     pinPos: { left: '47%', top: '35%' },
   },
@@ -1154,7 +1154,7 @@ export const SAREE_MAP_HOTSPOTS: SareeMapHotspot[] = [
     primaryFiber: 'Georgette & Lightweight Silk',
     loomMechanism: 'Manual Tie-and-Dye',
     description:
-      'Vibrant Rajasthan Bandhej sarees knotted by hand in luminous celebratory hues with antique gold edging.',
+      "Rooted in Rajasthan's rich textile heritage, Bandhej is a traditional tie-and-dye art celebrated for its intricate patterns and vibrant colours. Created by carefully tying tiny sections of fabric before dyeing, this age-old craft produces distinctive dots, waves and elaborate motifs, reflecting the colourful spirit and cultural legacy of Rajasthan.",
     hotspotBox: { left: '2%', top: '32%', width: '18%', height: '14%' },
     pinPos: { left: '30%', top: '37%' },
   },
@@ -1168,7 +1168,7 @@ export const SAREE_MAP_HOTSPOTS: SareeMapHotspot[] = [
     primaryFiber: 'Modal Silk & Handloom Cotton',
     loomMechanism: 'Hand-Carved Wooden Blocks',
     description:
-      'Gujarat Ajrakh resist block-printed sarees crafted in natural indigo, madder red, and crisp geometric symmetry.',
+      'Rooted in the textile traditions of Kutch, Ajrakh is an intricate art of hand block printing celebrated for its symmetrical patterns and rich hues of indigo, madder red and black. Created through a meticulous process of natural dyeing, resist printing and repeated layering of carved wooden blocks, every textile reflects generations of craftsmanship and cultural heritage.',
     hotspotBox: { left: '1%', top: '46%', width: '18%', height: '13%' },
     pinPos: { left: '24%', top: '48%' },
   },
@@ -1182,7 +1182,7 @@ export const SAREE_MAP_HOTSPOTS: SareeMapHotspot[] = [
     primaryFiber: 'Silk Warp & Combed Cotton Weft',
     loomMechanism: 'Fly-Shuttle Handloom',
     description:
-      'Madhya Pradesh Chanderi and Maheshwari sarees famed for featherweight translucence and reversible Narmada zari borders.',
+      "Known for its sheer texture, delicate motifs and understated lustre, Chanderi weaving represents the refined elegance of Madhya Pradesh. Its exquisite blend of silk and cotton creates an exceptionally lightweight fabric that embodies effortless sophistication. Maheshwari sarees, inspired by Queen Ahilyabai Holkar, are distinguished by elegant borders, fine stripes and reversible designs, preserving a royal legacy of artistry and grace.",
     hotspotBox: { left: '30%', top: '41%', width: '20%', height: '14%' },
     pinPos: { left: '40%', top: '48%' },
   },
@@ -1196,7 +1196,7 @@ export const SAREE_MAP_HOTSPOTS: SareeMapHotspot[] = [
     primaryFiber: 'Organic Ghicha Tussar Silk',
     loomMechanism: 'Pit Handloom',
     description:
-      'Bihar’s treasured Bhagalpuri Ghicha Tussar celebrating earthy raw texture and understated antique gold lustre.',
+      "Celebrated for its distinctive texture and natural golden sheen, Ghicha Tussar reflects the rustic elegance of Bihar's silk-weaving heritage. Its characteristic slubs, organic texture and earthy appeal make every saree a celebration of nature and traditional craftsmanship.",
     hotspotBox: { left: '54%', top: '43%', width: '18%', height: '12%' },
     pinPos: { left: '59%', top: '43%' },
   },
@@ -1210,7 +1210,7 @@ export const SAREE_MAP_HOTSPOTS: SareeMapHotspot[] = [
     primaryFiber: 'Fine Bengal Muslin & Cotton',
     loomMechanism: 'Supplementary Weft & Kantha',
     description:
-      'From Priyontor’s birthplace Kolkata & Bengal guilds: weightless Jamdani weaves and soulful hand-stitched Kantha sarees.',
+      "Celebrating Bengal's rich textile heritage, Jamdani is renowned for its delicate motifs intricately woven into fine fabric, while Kantha showcases the artistry of hand embroidery through layers of fine running stitches. Together, these two distinctive crafts embody Bengal's timeless tradition of storytelling through textiles and handcrafted artistry.",
     hotspotBox: { left: '66%', top: '50%', width: '24%', height: '14%' },
     pinPos: { left: '64%', top: '48%' },
   },
@@ -1224,7 +1224,7 @@ export const SAREE_MAP_HOTSPOTS: SareeMapHotspot[] = [
     primaryFiber: 'Golden Muga & Fine Cotton',
     loomMechanism: 'Assam Pit Handloom',
     description:
-      'Assam Muga cotton sarees radiating the natural golden warmth of the Brahmaputra valley.',
+      "Celebrating Assam's distinctive silk heritage, Muga textiles are treasured for their natural golden sheen, remarkable durability and luxurious texture. Woven with traditional craftsmanship, these textiles reflect the cultural richness and enduring weaving traditions of the Brahmaputra Valley.",
     hotspotBox: { left: '84%', top: '39%', width: '15%', height: '14%' },
     pinPos: { left: '81%', top: '39%' },
   },
@@ -1238,7 +1238,7 @@ export const SAREE_MAP_HOTSPOTS: SareeMapHotspot[] = [
     primaryFiber: 'Fine Silk & Combed Cotton',
     loomMechanism: 'Manipuri Throw-Shuttle Loom',
     description:
-      'Iconic Manipur Moirang Phee woven with traditional triangular temple motifs along luminous borders.',
+      "An expression of Manipur's rich cultural identity, Moirang Phee is renowned for its distinctive geometric motifs and traditional patterns. Its characteristic motifs, rooted in local folklore and heritage, transform the fabric into a remarkable expression of indigenous artistry.",
     hotspotBox: { left: '78%', top: '26%', width: '19%', height: '13%' },
     pinPos: { left: '86%', top: '44%' },
   },
@@ -1252,7 +1252,7 @@ export const SAREE_MAP_HOTSPOTS: SareeMapHotspot[] = [
     primaryFiber: 'Mercerized Silk & Cotton',
     loomMechanism: 'Resist Tie-Dyed Loom',
     description:
-      'Telangana Pochampally Ikat masterpieces featuring mathematical resist-dyed diamond motifs.',
+      'Pochampally Ikat is renowned for its striking geometric patterns created through the intricate tie-and-dye technique of resist-dyeing yarns before weaving. Each design demands exceptional precision, transforming individually dyed threads into beautifully harmonious patterns.',
     hotspotBox: { left: '6%', top: '58%', width: '21%', height: '14%' },
     pinPos: { left: '43%', top: '66%' },
   },
@@ -1266,11 +1266,13 @@ export const SAREE_MAP_HOTSPOTS: SareeMapHotspot[] = [
     primaryFiber: '80-Count Cotton & Nizam Zari',
     loomMechanism: 'Traditional Pit Handloom',
     description:
-      'Andhra Pradesh Mangalgiri sarees known for dense breathable weaves and distinguished Nizam zari borders.',
+      "Renowned for its fine cotton texture, minimalistic elegance and distinctive zari borders, Mangalgiri sarees represent Andhra Pradesh's enduring handloom heritage. Woven on traditional pit looms, their understated patterns and breathable fabric celebrate the beauty of simplicity and skilled craftsmanship.",
     hotspotBox: { left: '51%', top: '76%', width: '21%', height: '14%' },
     pinPos: { left: '48%', top: '74%' },
   },
 ];
+
+
 
 export const CORRIDOR_REGIONS: CorridorRegion[] = [
   {
