@@ -604,7 +604,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
         </div>
 
         <div className="px-4 sm:px-5 pb-4 pt-3 border-t border-[#F7E8C6] flex items-center justify-between gap-2">
-          <div>
+          {/* <div>
             <p className="text-base font-semibold text-[#241214] tabular-nums">
               {formatPrice(product.priceINR, currency)}
             </p>
@@ -613,7 +613,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
                 {formatPrice(product.originalPriceINR, currency)}
               </p>
             )}
-          </div>
+          </div> */}
           <button
             type="button"
             onClick={() => onQuickAdd(product)}

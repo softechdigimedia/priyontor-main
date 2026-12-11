@@ -324,14 +324,14 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pb-4 border-b border-[#F7E8C6]">
-              <span className="font-serif text-3xl sm:text-4xl font-semibold text-[#241214] tabular-nums">
+              {/* <span className="font-serif text-3xl sm:text-4xl font-semibold text-[#241214] tabular-nums">
                 {formatPrice(product.priceINR, currency)}
               </span>
               {product.originalPriceINR && (
                 <span className="text-sm text-[#5E4346] line-through tabular-nums">
                   {formatPrice(product.originalPriceINR, currency)}
                 </span>
-              )}
+              )} */}
               <span className="px-3 py-1 rounded-full bg-[#F7E8C6] border border-[#B5832C]/50 text-[#4A0D1B] text-[10px] font-semibold tracking-[0.12em] uppercase">
                 USE {BRAND_INFO.welcomePromoCode} FOR 5% OFF 1ST ORDER
               </span>
