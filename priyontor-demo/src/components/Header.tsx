@@ -169,7 +169,7 @@ export const Header: React.FC<HeaderProps> = ({
   {/* SOCIAL ICONS — LEFT SIDE */}
   <div className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 flex items-center gap-2 sm:gap-3 z-10">
     <a
-      href="https://www.facebook.com/YOUR_PAGE"
+      href="https://www.facebook.com/priyontor"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Facebook"
@@ -179,7 +179,7 @@ export const Header: React.FC<HeaderProps> = ({
     </a>
 
     <a
-      href="https://www.instagram.com/YOUR_PAGE"
+      href="https://www.instagram.com/priyontor_2026/"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Instagram"

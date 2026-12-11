@@ -159,33 +159,47 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
   <div className="lg:col-start-5 lg:col-span-8 flex justify-center lg:justify-center items-center ">
 
-            <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-7">
+           
+<div className="flex flex-wrap justify-center items-center gap-4 sm:gap-7">
 
-              <span className="text-[12px] font-semibold tracking-[0.2em] uppercase text-[#4A0D1B]">
-                FOLLOW:
-              </span>
+  <span className="text-[12px] font-semibold tracking-[0.2em] uppercase text-[#4A0D1B]">
+    FOLLOW:
+  </span>
 
-              {BRAND_INFO.socialPlatforms.map((platform) => (
-                <button
-                  key={platform}
-                  type="button"
-                  onClick={onOpenContact}
-                  aria-label={`Visit ${platform}`}
-                  className="group flex items-center gap-2.5 px-3 py-2 rounded-md text-[#4A0D1B] border border-transparent hover:border-[#B5832C]/50 hover:bg-[#B5832C]/10 hover:text-[#9B681B] transition-all duration-300 cursor-pointer"
-                >
+  {/* FACEBOOK */}
+  <a
+    href="https://www.facebook.com/priyontor"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Follow us on Facebook"
+    className="group flex items-center gap-2.5 px-3 py-2 rounded-md text-[#4A0D1B] border border-transparent hover:border-[#B5832C]/50 hover:bg-[#B5832C]/10 hover:text-[#9B681B] transition-all duration-300"
+  >
+    <span className="transition-transform duration-300 group-hover:scale-110">
+      <SocialIcon platform="Facebook" />
+    </span>
+    <span className="text-[13px] tracking-[0.14em] uppercase font-medium">
+      Facebook
+    </span>
+  </a>
 
-                  <span className="transition-transform duration-300 group-hover:scale-110">
-                    <SocialIcon platform={platform} />
-                  </span>
+  {/* INSTAGRAM */}
+  <a
+    href="https://www.instagram.com/priyontor_2026/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Follow us on Instagram"
+    className="group flex items-center gap-2.5 px-3 py-2 rounded-md text-[#4A0D1B] border border-transparent hover:border-[#B5832C]/50 hover:bg-[#B5832C]/10 hover:text-[#9B681B] transition-all duration-300"
+  >
+    <span className="transition-transform duration-300 group-hover:scale-110">
+      <SocialIcon platform="Instagram" />
+    </span>
+    <span className="text-[13px] tracking-[0.14em] uppercase font-medium">
+      Instagram
+    </span>
+  </a>
 
-                  <span className="text-[13px] tracking-[0.14em] uppercase font-medium">
-                    {platform}
-                  </span>
+</div>
 
-                </button>
-              ))}
-
-            </div>
             
           </div>
           <BenarasGhatMotif
