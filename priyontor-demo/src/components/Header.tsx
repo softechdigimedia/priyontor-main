@@ -269,7 +269,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* DESKTOP PRIMARY NAVIGATION */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex flex-1 min-w-0 items-center justify-center gap-1 xl:gap-3"
+            className="hidden lg:flex flex-1 min-w-0 items-center justify-center gap-1 xl:gap-3  ml-34"
           >
             {navItems.map((item) => (
               <button
@@ -277,7 +277,7 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={item.action}
                 aria-current={item.active ? 'page' : undefined}
-                className={`rounded-xl cursor-pointer relative px-3 xl:px-4 h-12 inline-flex items-center text-[13px] xl:text-[15px] 2xl:text-[17px] font-semibold tracking-[0.12em] xl:tracking-[0.15em] uppercase whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C37A] ${
+                className={`rounded-xl cursor-pointer relative px-3 xl:px-4 h-12 inline-flex items-center text-[13px] xl:text-[15px] 2xl:text-[17px] font-semibold tracking-[0.12em] xl:tracking-[0.15em] uppercase whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C37A]  ${
                   item.active
                     ? 'text-[#E5C37A] bg-[#5C1223]'
                     : 'text-[#4A0D1B] hover:text-[#E5C37A] hover:bg-[#5C1223]'
@@ -468,7 +468,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* SECONDARY WARDROBE NAVIGATION - DESKTOP */}
-        <div className="hidden lg:block relative bg-[#FDF3DC] border-t border-[#B5832C]/40 border-b border-[#B5832C]/50">
+        <div className="hidden lg:block relative bg-[#4A0D1B] border-t border-[#B5832C]/40 border-b border-[#B5832C]/50">
           <nav
             aria-label="Shop by wardrobe"
             className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8"
@@ -501,7 +501,7 @@ export const Header: React.FC<HeaderProps> = ({
                   aria-haspopup="true"
                   className={wardrobeButtonClass}
                 >
-                  <span className="text-[11px] font-bold tracking-[0.18em]">
+                  <span className="text-[11px] text-white font-bold tracking-[0.18em]">
                     WOMEN'S
                   </span>
 
@@ -553,7 +553,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => navigateToWardrobe('men')}
                 className={wardrobeButtonClass}
               >
-                <span className="text-[11px] font-bold tracking-[0.18em]">
+                <span className="text-[11px] text-white font-bold tracking-[0.18em]">
                   MEN'S
                 </span>
 
@@ -568,8 +568,8 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => navigateToWardrobe('kids')}
                 className={wardrobeButtonClass}
               >
-                <span className="text-[11px] font-bold tracking-[0.18em]">
-                  KIDS'
+                <span className="text-[11px] text-white font-bold tracking-[0.18em]">
+                  KID'S
                 </span>
 
                 <span className="text-[9px] tracking-[0.16em] text-[#8B682D]">
@@ -583,7 +583,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => navigateToWardrobe('blouses')}
                 className={wardrobeButtonClass}
               >
-                <span className="text-[11px] font-bold tracking-[0.18em]">
+                <span className="text-[11px] text-white font-bold tracking-[0.18em]">
                   BLOUSE
                 </span>
 
@@ -697,7 +697,7 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={() => navigateToWardrobe('kids')}
                   className="block w-full text-left px-3 py-3 text-[#FDF3DC] text-xs tracking-[0.14em] hover:bg-[#4A0D1B] transition-colors"
                 >
-                  KIDS' — LITTLE WARDROBE
+                  KID'S — LITTLE WARDROBE
                 </button>
 
                 {/* BLOUSE */}
