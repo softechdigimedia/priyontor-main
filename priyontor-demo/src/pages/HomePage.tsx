@@ -1880,7 +1880,7 @@ const productCardWidth = 100 / productVisibleCount;
                         <img src={product.imageUrls[0]} alt={product.title} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200" loading="lazy" />
                       ) : (
                         <div className="w-full h-full bg-[#F7E8C6] flex items-center justify-center text-[#5E4346] text-sm">
-                          No Image Available
+                       
                         </div>
                       )}
                     </button>
