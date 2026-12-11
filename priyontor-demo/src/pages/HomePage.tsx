@@ -124,7 +124,7 @@ const HERO_SLIDES: {
 
 const HERO_IMAGE_SLIDES = [
   {
-    src: '/assets/homepage/hero-banner-slides/Purple Sari at the Historic Ghat.webp',
+    src: '/assets/homepage/hero-banner-slides/sri03153.webp',
     alt: 'Banarasi silk saree from Varanasi',
     location: 'VARANASI, UTTAR PRADESH',
     title: 'The Timeless Elegance of Banarasi Weaves',
@@ -138,49 +138,49 @@ const HERO_IMAGE_SLIDES = [
     description: "Celebrated for its distinctive texture and natural golden sheen, Ghicha Tussar reflects the rustic elegance of Bihar's silk-weaving heritage. Its characteristic slubs, organic texture and earthy appeal make every saree a celebration of nature and traditional craftsmanship."
   },
   {
-    src: '/assets/homepage/hero-banner-slides/img-9738.webp',
+    src: '/assets/homepage/hero-banner-slides/jk1ss6bthtb589jkfcbu.webp',
     alt: 'Moirang Phee traditional textile from Manipur',
     location: 'MOIRANG, MANIPUR',
     title: 'The Cultural Legacy of Moirang Phee',
     description: "An expression of Manipur's rich cultural identity, Moirang Phee is renowned for its distinctive geometric motifs and traditional patterns. Rooted in local folklore and heritage, its motifs transform the fabric into a remarkable expression of indigenous artistry."
   },
   {
-    src: '/assets/homepage/hero-banner-slides/img-9978.webp',
+    src: '/assets/homepage/hero-banner-slides/img-9738.webp',
     alt: 'Pochampally Ikat saree from Telangana',
     location: 'POCHAMPALLY, TELANGANA',
     title: 'The Art of Intricate Ikat',
     description: 'Pochampally Ikat is renowned for its striking geometric patterns created through the intricate tie-and-dye technique of resist-dyeing yarns before weaving. Each design demands exceptional precision, transforming individually dyed threads into beautifully harmonious patterns.'
   },
   {
-    src: '/assets/homepage/hero-banner-slides/Elegant Saree by the City Lights.webp',
+    src: '/assets/homepage/hero-banner-slides/Elegant Red Saree Studio Portrait.webp',
     alt: 'Chanderi silk cotton saree from Madhya Pradesh',
     location: 'CHANDERI, MADHYA PRADESH',
     title: 'The Grace of Lightweight Luxury',
     description: 'Known for its sheer texture, delicate motifs and understated lustre, Chanderi weaving represents the refined elegance of Madhya Pradesh. Its exquisite blend of silk and cotton creates an exceptionally lightweight fabric that embodies effortless sophistication.'
   },
+   {
+    src: '/assets/homepage/hero-banner-slides/Elegant Saree by the City Lights.webp',
+    alt: 'Chanderi silk cotton saree from Madhya Pradesh',
+  location: 'MAHESHWARI, MADHYA PRADESH',
+    title: 'A Legacy Woven Along the Narmada',
+    description: 'Inspired by the vision of Queen Ahilyabai Holkar, Maheshwari sarees are distinguished by their elegant borders, fine stripes and reversible designs. Woven with a beautiful interplay of silk and cotton, they preserve a royal legacy of artistry and grace.'
+  },
   {
-    src: '/assets/homepage/hero-banner-slides/Radiant Woman in Golden Sari.webp',
+    src: '/assets/homepage/hero-banner-slides/kzvpsmu5mowu1co2godi.webp',
     alt: 'Jamdani and Kantha textile traditions of Bengal',
     location: 'KANTHA & JAMDA​NI, WEST BENGAL',
     title: 'The Heritage of Jamdani & Kantha',
     description: "Celebrating Bengal's rich textile heritage, Jamdani is renowned for its delicate motifs intricately woven into fine fabric, while Kantha showcases the artistry of hand embroidery through layers of fine running stitches. Together, these crafts embody Bengal's timeless tradition of storytelling through textiles."
   },
   {
-    src: '/assets/homepage/hero-banner-slides/Radiant Woman in Golden Sari.webp',
-    alt: 'Maheshwari silk cotton saree from Madhya Pradesh',
-    location: 'MAHESHWARI, MADHYA PRADESH',
-    title: 'A Legacy Woven Along the Narmada',
-    description: 'Inspired by the vision of Queen Ahilyabai Holkar, Maheshwari sarees are distinguished by their elegant borders, fine stripes and reversible designs. Woven with a beautiful interplay of silk and cotton, they preserve a royal legacy of artistry and grace.'
-  },
-  {
-    src: '/assets/homepage/hero-banner-slides/Elegant Saree by the City Lights.webp',
+    src: '/assets/homepage/hero-banner-slides/img-1505.webp',
     alt: 'Kani weaving and Aari embroidery from Kashmir',
     location: 'KANI & AARI WEAVING, KASHMIR',
     title: 'The Exquisite Craftsmanship of Kani & Ari',
     description: "Inspired by Kashmir's celebrated textile traditions, Kani and Ari showcase two distinctive forms of craftsmanship. While Kani is renowned for intricate patterns woven using small wooden bobbins, Ari is distinguished by elaborate hook-needle embroidery."
   },
   {
-    src: '/assets/homepage/hero-banner-slides/Elegant Festive Saree Portrait.webp',
+    src: '/assets/homepage/hero-banner-slides/img-9978.webp',
     alt: 'Ajrakh hand block printing from Gujarat',
     location: 'AJRAKH, GUJARAT',
     title: 'The Timeless Art of Ajrakh Block Printing',
@@ -197,7 +197,7 @@ const HERO_IMAGE_SLIDES = [
 
 const OCCASION_IMAGES = {
   FESTIVE: '/public/assets/homepage/SHOP BY OCCASSION/IMG_6996.webp',
-  // WEDDING: '/public/assets/homepage/SHOP BY OCCASSION/IMG_9781.webp',
+  WEDDING: '/public/assets/homepage/SHOP BY OCCASSION/SRI03150.webp',
   PARTY: '/public/assets/homepage/SHOP BY OCCASSION/IMG_9781.webp',
   'DAILY WEAR': '/public/assets/homepage/SHOP BY OCCASSION/IMG_2535.webp',
   'SPECIAL OCCASIONS': '/public/assets/homepage/SHOP BY OCCASSION/IMG_2489.webp',
@@ -968,11 +968,11 @@ const productCardWidth = 100 / productVisibleCount;
 
       {/* LEFT PANEL - WOVEN STORIES */}
       <div className="flex">
-        <div className="jharokha-panel w-full min-h-[420px] border border-[#B5832C]/65 bg-white px-7 sm:px-9 pt-12 pb-9 flex flex-col items-center justify-center text-center space-y-4">
+        <div className="jharokha-panel w-full min-h-[420px] border border-[#B5832C]/65 bg-[#F7E8C6] px-7 sm:px-9 pt-12 pb-9 flex flex-col items-center justify-center text-center space-y-4">
 
           <LotusMotif
             className="w-9 h-6"
-            color="#E5C37A"
+            color="#4A0D1B"
             accentColor="#D87277"
           />
 
@@ -1015,11 +1015,11 @@ const productCardWidth = 100 / productVisibleCount;
 
       {/* MIDDLE PANEL - HERITAGE IN EVERY THREAD */}
       <div className="flex">
-        <div className="jharokha-panel w-full min-h-[420px] border border-[#B5832C]/65 bg-white px-7 sm:px-9 pt-12 pb-9 flex flex-col items-center justify-center text-center space-y-4">
+        <div className="jharokha-panel w-full min-h-[420px] border border-[#B5832C]/65 bg-[#F7E8C6] px-7 sm:px-9 pt-12 pb-9 flex flex-col items-center justify-center text-center space-y-4">
 
           <LotusMotif
             className="w-9 h-6"
-            color="#E5C37A"
+            color="#4A0D1B"
             accentColor="#D87277"
           />
 
@@ -1062,11 +1062,11 @@ const productCardWidth = 100 / productVisibleCount;
 
       {/* RIGHT PANEL - CLASSIC ROOTS MODERN LOOK */}
       <div className="flex">
-        <div className="jharokha-panel w-full min-h-[420px] border border-[#B5832C]/65 bg-white px-7 sm:px-9 pt-12 pb-9 flex flex-col items-center justify-center text-center space-y-4">
+        <div className="jharokha-panel w-full min-h-[420px] border border-[#B5832C]/65 bg-[#F7E8C6] px-7 sm:px-9 pt-12 pb-9 flex flex-col items-center justify-center text-center space-y-4">
 
           <LotusMotif
             className="w-9 h-6"
-            color="#E5C37A"
+            color="#4A0D1B"
             accentColor="#D87277"
           />
 
