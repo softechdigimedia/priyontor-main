@@ -7,26 +7,41 @@ export type Json =
   | Json[]
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.1"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
-          app_config: {
+      admin_audit_logs: {
         Row: {
-          created_at: string | null
-          key: string
-          value: string
+          action: string
+          actor_user_id: string | null
+          created_at: string
+          details: NonNullable<Json>
+          entity_id: string | null
+          entity_type: string
+          id: string
         }
+        ComputedFields: never
         Insert: {
-          created_at?: string | null
-          key: string
-          value: string
+          action: string
+          actor_user_id?: string | null
+          created_at?: string
+          details?: NonNullable<Json>
+          entity_id?: string | null
+          entity_type: string
+          id?: string
         }
         Update: {
-          created_at?: string | null
-          key?: string
-          value?: string
+          action?: string
+          actor_user_id?: string | null
+          created_at?: string
+          details?: NonNullable<Json>
+          entity_id?: string | null
+          entity_type?: string
+          id?: string
         }
         Relationships: []
       }
@@ -46,6 +61,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           button_text?: string | null
           created_at?: string
@@ -78,45 +94,6 @@ export type Database = {
         }
         Relationships: []
       }
-      campaigns: {
-        Row: {
-          id: string
-          title: string
-          offer_title: string
-          offer_subtitle: string
-          offer_description: string
-          cta_text: string
-          image_urls: string[]
-          is_active: boolean
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          id?: string
-          title: string
-          offer_title?: string
-          offer_subtitle?: string
-          offer_description?: string
-          cta_text?: string
-          image_urls?: string[]
-          is_active?: boolean
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          id?: string
-          title?: string
-          offer_title?: string
-          offer_subtitle?: string
-          offer_description?: string
-          cta_text?: string
-          image_urls?: string[]
-          is_active?: boolean
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
       cart_items: {
         Row: {
           created_at: string
@@ -127,6 +104,7 @@ export type Database = {
           user_id: string
           variant_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -175,6 +153,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -209,6 +188,40 @@ export type Database = {
           },
         ]
       }
+      category_collections: {
+        Row: {
+          category_id: string
+          collection_id: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category_id: string
+          collection_id: string
+          created_at?: string
+        }
+        Update: {
+          category_id?: string
+          collection_id?: string
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "category_collections_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "category_collections_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "collections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       collections: {
         Row: {
           created_at: string
@@ -222,6 +235,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -248,39 +262,46 @@ export type Database = {
         }
         Relationships: []
       }
-      contacts: {
+      contact_inquiries: {
         Row: {
           created_at: string
           email: string
+          full_name: string
           id: string
           message: string
-          name: string
-          phone: string | null
+          phone: string
           status: string
-          subject: string | null
+          topic: string
           updated_at: string
+          user_id: string | null
+          visit_date: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
+          full_name: string
           id?: string
           message: string
-          name: string
-          phone?: string | null
+          phone: string
           status?: string
-          subject?: string | null
+          topic: string
           updated_at?: string
+          user_id?: string | null
+          visit_date?: string | null
         }
         Update: {
           created_at?: string
           email?: string
+          full_name?: string
           id?: string
           message?: string
-          name?: string
-          phone?: string | null
+          phone?: string
           status?: string
-          subject?: string | null
+          topic?: string
           updated_at?: string
+          user_id?: string | null
+          visit_date?: string | null
         }
         Relationships: []
       }
@@ -301,6 +322,7 @@ export type Database = {
           usage_limit: number | null
           used_count: number | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -351,6 +373,7 @@ export type Database = {
           tracking_number: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           actual_delivery?: string | null
           awb_number?: string | null
@@ -391,188 +414,10 @@ export type Database = {
           },
         ]
       }
-       invoices: {
-        Row: {
-          billing_address: Json | null
-          created_at: string
-          discount_amount: number
-          id: string
-          invoice_date: string
-          invoice_number: string
-          items: Json
-          order_id: string
-          pdf_url: string | null
-          shipping_address: Json | null
-          shipping_amount: number
-          status: string
-          subtotal: number
-          tax_amount: number
-          total_amount: number
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          billing_address?: Json | null
-          created_at?: string
-          discount_amount?: number
-          id?: string
-          invoice_date?: string
-          invoice_number: string
-          items?: Json
-          order_id: string
-          pdf_url?: string | null
-          shipping_address?: Json | null
-          shipping_amount?: number
-          status?: string
-          subtotal: number
-          tax_amount?: number
-          total_amount: number
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          billing_address?: Json | null
-          created_at?: string
-          discount_amount?: number
-          id?: string
-          invoice_date?: string
-          invoice_number?: string
-          items?: Json
-          order_id?: string
-          pdf_url?: string | null
-          shipping_address?: Json | null
-          shipping_amount?: number
-          status?: string
-          subtotal?: number
-          tax_amount?: number
-          total_amount?: number
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "invoices_order_id_fkey"
-            columns: ["order_id"]
-            isOneToOne: false
-            referencedRelation: "orders"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      notifications: {
-        Row: {
-          created_at: string
-          id: string
-          is_read: boolean
-          message: string
-          order_id: string | null
-          title: string
-          type: string
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          is_read?: boolean
-          message: string
-          order_id?: string | null
-          title: string
-          type?: string
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          is_read?: boolean
-          message?: string
-          order_id?: string | null
-          title?: string
-          type?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "notifications_order_id_fkey"
-            columns: ["order_id"]
-            isOneToOne: false
-            referencedRelation: "orders"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      metal_rate_history: {
-        Row: {
-          effective_date: string
-          id: string
-          metal_type: string
-          rate_per_gram: number
-          recorded_at: string
-          recorded_by: string | null
-        }
-        Insert: {
-          effective_date: string
-          id?: string
-          metal_type: string
-          rate_per_gram: number
-          recorded_at?: string
-          recorded_by?: string | null
-        }
-        Update: {
-          effective_date?: string
-          id?: string
-          metal_type?: string
-          rate_per_gram?: number
-          recorded_at?: string
-          recorded_by?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "metal_rate_history_recorded_by_fkey"
-            columns: ["recorded_by"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      metal_rates: {
-        Row: {
-          created_at: string
-          created_by: string | null
-          effective_date: string
-          id: string
-          metal_type: string
-          rate_per_gram: number
-        }
-        Insert: {
-          created_at?: string
-          created_by?: string | null
-          effective_date?: string
-          id?: string
-          metal_type: string
-          rate_per_gram: number
-        }
-        Update: {
-          created_at?: string
-          created_by?: string | null
-          effective_date?: string
-          id?: string
-          metal_type?: string
-          rate_per_gram?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "metal_rates_created_by_fkey"
-            columns: ["created_by"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       order_items: {
         Row: {
           created_at: string
+          customization: NonNullable<Json>
           id: string
           order_id: string
           product_id: string | null
@@ -584,8 +429,10 @@ export type Database = {
           variant_id: string | null
           variant_name: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
+          customization?: NonNullable<Json>
           id?: string
           order_id: string
           product_id?: string | null
@@ -599,6 +446,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          customization?: NonNullable<Json>
           id?: string
           order_id?: string
           product_id?: string | null
@@ -637,7 +485,6 @@ export type Database = {
       orders: {
         Row: {
           billing_address: Json | null
-          confirmation_email_sent: boolean | null
           coupon_id: string | null
           created_at: string
           delivered_at: string | null
@@ -649,8 +496,9 @@ export type Database = {
           payment_method: string | null
           payment_status: string | null
           shipped_at: string | null
-          shipping_address: Json
+          shipping_address: NonNullable<Json>
           shipping_amount: number | null
+          shipping_method: string | null
           status: Database["public"]["Enums"]["order_status"]
           subtotal: number
           tax_amount: number | null
@@ -658,9 +506,9 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           billing_address?: Json | null
-          confirmation_email_sent?: boolean | null
           coupon_id?: string | null
           created_at?: string
           delivered_at?: string | null
@@ -672,8 +520,9 @@ export type Database = {
           payment_method?: string | null
           payment_status?: string | null
           shipped_at?: string | null
-          shipping_address: Json
+          shipping_address: NonNullable<Json>
           shipping_amount?: number | null
+          shipping_method?: string | null
           status?: Database["public"]["Enums"]["order_status"]
           subtotal: number
           tax_amount?: number | null
@@ -683,7 +532,6 @@ export type Database = {
         }
         Update: {
           billing_address?: Json | null
-          confirmation_email_sent?: boolean | null
           coupon_id?: string | null
           created_at?: string
           delivered_at?: string | null
@@ -695,8 +543,9 @@ export type Database = {
           payment_method?: string | null
           payment_status?: string | null
           shipped_at?: string | null
-          shipping_address?: Json
+          shipping_address?: NonNullable<Json>
           shipping_amount?: number | null
+          shipping_method?: string | null
           status?: Database["public"]["Enums"]["order_status"]
           subtotal?: number
           tax_amount?: number | null
@@ -724,6 +573,7 @@ export type Database = {
           is_primary: boolean | null
           product_id: string
         }
+        ComputedFields: never
         Insert: {
           alt_text?: string | null
           created_at?: string
@@ -766,6 +616,7 @@ export type Database = {
           stock_quantity: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -819,6 +670,7 @@ export type Database = {
           material: string | null
           meta_description: string | null
           meta_title: string | null
+          metadata: NonNullable<Json>
           name: string
           purity: string | null
           sale_price: number | null
@@ -833,19 +685,8 @@ export type Database = {
           updated_at: string
           weight: number | null
           weight_unit: string | null
-          pricing_mode: 'dynamic' | 'manual' | null
-          material_type: string | null
-          net_weight_grams: number | null
-          wastage_percent: number | null
-          making_charge_type: 'fixed' | 'per_gram' | 'percentage' | null
-          making_charge_value: number | null
-          stone_value: number | null
-          price_rounding: number | null
-          bn: string | null
-          hallmark_charge: number | null
-          discount: number | null
-          
         }
+        ComputedFields: never
         Insert: {
           base_price: number
           category_id?: string | null
@@ -862,6 +703,7 @@ export type Database = {
           material?: string | null
           meta_description?: string | null
           meta_title?: string | null
+          metadata?: NonNullable<Json>
           name: string
           purity?: string | null
           sale_price?: number | null
@@ -876,17 +718,6 @@ export type Database = {
           updated_at?: string
           weight?: number | null
           weight_unit?: string | null
-          pricing_mode?: 'dynamic' | 'manual' | null
-          material_type?: string | null
-          net_weight_grams?: number | null
-          wastage_percent?: number | null
-          making_charge_type?: 'fixed' | 'per_gram' | 'percentage' | null
-          making_charge_value?: number | null
-          stone_value?: number | null
-          price_rounding?: number | null
-          bn?: string | null
-          hallmark_charge?: number | null
-          discount?: number | null
         }
         Update: {
           base_price?: number
@@ -904,6 +735,7 @@ export type Database = {
           material?: string | null
           meta_description?: string | null
           meta_title?: string | null
+          metadata?: NonNullable<Json>
           name?: string
           purity?: string | null
           sale_price?: number | null
@@ -918,17 +750,6 @@ export type Database = {
           updated_at?: string
           weight?: number | null
           weight_unit?: string | null
-          pricing_mode?: 'dynamic' | 'manual' | null
-          material_type?: string | null
-          net_weight_grams?: number | null
-          wastage_percent?: number | null
-          making_charge_type?: 'fixed' | 'per_gram' | 'percentage' | null
-          making_charge_value?: number | null
-          stone_value?: number | null
-          price_rounding?: number | null
-          bn?: string | null
-          hallmark_charge?: number | null
-          discount?: number | null
         }
         Relationships: [
           {
@@ -951,6 +772,7 @@ export type Database = {
         Row: {
           address: Json | null
           avatar_url: string | null
+          city: string | null
           created_at: string
           email: string
           full_name: string | null
@@ -958,10 +780,13 @@ export type Database = {
           phone: string | null
           updated_at: string
           user_id: string
+          wishlist_slugs: string[]
         }
+        ComputedFields: never
         Insert: {
           address?: Json | null
           avatar_url?: string | null
+          city?: string | null
           created_at?: string
           email: string
           full_name?: string | null
@@ -969,10 +794,12 @@ export type Database = {
           phone?: string | null
           updated_at?: string
           user_id: string
+          wishlist_slugs?: string[]
         }
         Update: {
           address?: Json | null
           avatar_url?: string | null
+          city?: string | null
           created_at?: string
           email?: string
           full_name?: string | null
@@ -980,6 +807,7 @@ export type Database = {
           phone?: string | null
           updated_at?: string
           user_id?: string
+          wishlist_slugs?: string[]
         }
         Relationships: []
       }
@@ -996,6 +824,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string
@@ -1030,21 +859,6 @@ export type Database = {
           },
         ]
       }
-      settings: {
-        Row: {
-          key: string
-          value: string
-        }
-        Insert: {
-          key: string
-          value: string
-        }
-        Update: {
-          key?: string
-          value?: string
-        }
-        Relationships: []
-      }
       shipping_settings: {
         Row: {
           created_at: string
@@ -1056,6 +870,7 @@ export type Database = {
           name: string
           price: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -1086,6 +901,7 @@ export type Database = {
           name: string
           rate: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1119,6 +935,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -1168,6 +985,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1189,6 +1007,7 @@ export type Database = {
           product_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1216,14 +1035,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      calculate_product_price: {
-        Args: {
-          product_id: string
-          for_date?: string
-        }
-        Returns: number
-      }
-      format_inr: { Args: { _amount: number }; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1232,10 +1043,6 @@ export type Database = {
         Returns: boolean
       }
       is_admin_or_manager: { Args: { _user_id: string }; Returns: boolean }
-        send_resend_email: {
-        Args: { _html: string; _subject: string; _to: string }
-        Returns: undefined
-      }
     }
     Enums: {
       app_role: "admin" | "manager" | "customer"
@@ -1247,9 +1054,6 @@ export type Database = {
         | "delivered"
         | "cancelled"
         | "refunded"
-        | "out_for_delivery"
-        | "delivery_failed"
-        
       product_status: "active" | "inactive" | "out_of_stock"
     }
     CompositeTypes: {
@@ -1266,12 +1070,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1295,11 +1099,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1320,11 +1124,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1345,11 +1149,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1362,11 +1166,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1392,14 +1196,3 @@ export const Constants = {
     },
   },
 } as const
-
-// ─── Convenience type aliases ────────────────────────────────────────────────
-
-export type Campaign        = Tables<'campaigns'>
-export type MetalRate       = Tables<'metal_rates'>
-export type MetalRateHistory = Tables<'metal_rate_history'>
-export type Setting         = Tables<'settings'>
-
-export type MakingChargeType = 'fixed' | 'per_gram' | 'percentage'
-export type PricingMode      = 'dynamic' | 'manual'
-export type MetalRatesMap    = Record<string, number>

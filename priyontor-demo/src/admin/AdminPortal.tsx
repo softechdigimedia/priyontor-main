@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Activity, ArrowUpRight, BadgePercent, Boxes, Check, ChevronDown, ChevronLeft, ChevronRight,
-  ClipboardList, CreditCard, FolderTree, Gem, LayoutDashboard, LogOut, Mail, Menu, Package, Pencil,
-  Plus, Search, Settings, ShieldCheck, ShoppingBag, Star, Tags, Users, X, Image, RefreshCw,
+  Activity,  BadgePercent, Boxes, Check,  ChevronLeft, ChevronRight,
+   CreditCard, FolderTree, Gem, LayoutDashboard, LogOut, Mail, Menu, Package, Pencil,
+  Plus, Search, Settings, ShieldCheck, ShoppingBag, Star, Users, X, Image, RefreshCw,
 } from 'lucide-react';
 import { supabase } from '../integrations/supabase/client';
 
@@ -49,36 +49,9 @@ export default function AdminPortal() {
   const [saving, setSaving] = useState(false);
   const [productImages, setProductImages] = useState<File[]>([]);
   const [imagePreviews, setImagePreviews] = useState<string[]>([]);
-  const [existingProductImages, setExistingProductImages] = useState<any[]>([]);
-  const [loadingProductImages, setLoadingProductImages] = useState(false);
-
-  useEffect(() => () => {
-    imagePreviews.forEach((preview) => URL.revokeObjectURL(preview));
-  }, [imagePreviews]);
-
-  const handleProductImageSelection = (fileList: FileList | null) => {
-    const selected = Array.from(fileList || []);
-    const allowedTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
-    const maxFiles = 8;
-    const maxBytes = 10 * 1024 * 1024;
-    const invalidType = selected.find((file) => !allowedTypes.has(file.type));
-    if (invalidType) {
-      setError(`Unsupported image format for "${invalidType.name}". Please use JPG, PNG or WEBP.`);
-      return;
-    }
-    const oversized = selected.find((file) => file.size > maxBytes);
-    if (oversized) {
-      setError(`"${oversized.name}" exceeds the 10 MB per-image limit.`);
-      return;
-    }
-    if (selected.length > maxFiles) {
-      setError(`You can upload up to ${maxFiles} images per product at a time.`);
-      return;
-    }
-    setError('');
-    setProductImages(selected);
-    setImagePreviews(selected.map((file) => URL.createObjectURL(file)));
-  };
+  const [productCategories, setProductCategories] = useState<any[]>([]);
+  const [productCollections, setProductCollections] = useState<any[]>([]);
+  const [categoryCollectionMap, setCategoryCollectionMap] = useState<Record<string, string[]>>({});
 
   const verify = useCallback(async (current: any) => {
     if (!current?.user) { setAllowed(false); setUserRole(null); setAuthChecked(true); return; }
@@ -91,6 +64,30 @@ export default function AdminPortal() {
     setAllowed(permitted); setAuthChecked(true);
     if (!permitted) setAuthError('This account does not have an admin or manager role. Ask an existing administrator to grant access.');
   }, []);
+
+  useEffect(() => {
+    if (!['products','categories'].includes(section)) return;
+    let cancelled = false;
+    const loadProductTaxonomy = async () => {
+      const [categoriesResult, collectionsResult, linksResult] = await Promise.all([
+        supabase.from('categories').select('id,name').order('name'),
+        supabase.from('collections').select('id,name').order('name'),
+        supabase.from('category_collections').select('category_id,collection_id'),
+      ]);
+      if (cancelled) return;
+      if (!categoriesResult.error) setProductCategories(categoriesResult.data || []);
+      if (!collectionsResult.error) setProductCollections(collectionsResult.data || []);
+      if (!linksResult.error) {
+        const map: Record<string, string[]> = {};
+        (linksResult.data || []).forEach((link: any) => { (map[link.category_id] ||= []).push(link.collection_id); });
+        setCategoryCollectionMap(map);
+      } else if (linksResult.error.code !== '42P01') {
+        setError(`Could not load category-collection links: ${linksResult.error.message}`);
+      }
+    };
+    void loadProductTaxonomy();
+    return () => { cancelled = true; };
+  }, [section]);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => { setSession(data.session); verify(data.session); });
@@ -170,119 +167,104 @@ export default function AdminPortal() {
     coupons: ['code','description','discount_type','discount_value','min_order_amount','usage_limit','expires_at'],
     campaigns: ['title','subtitle','image_url','link_url','button_text','position','display_order'],
   };
-  const createRow = async (ev: React.FormEvent) => {
-    ev.preventDefault();
-    if (saving) return;
-    setSaving(true);
-    setError('');
+  const saveCategoryCollections = async (categoryId: string, collectionIds: string[]) => {
+    const { error: deleteError } = await supabase.from('category_collections').delete().eq('category_id', categoryId);
+    if (deleteError) return deleteError;
+    if (!collectionIds.length) return null;
+    const { error: insertError } = await supabase.from('category_collections').insert(
+      [...new Set(collectionIds)].map(collection_id => ({ category_id: categoryId, collection_id }))
+    );
+    return insertError;
+  };
 
+  const openEditCategory = async (row: any) => {
+    setEditingRow(row);
+    setForm({ ...row, collection_ids: categoryCollectionMap[row.id] || [] });
+    setShowForm(true);
+    const { data, error: linkError } = await supabase.from('category_collections').select('collection_id').eq('category_id', row.id);
+    if (linkError) {
+      setError(`Could not load category collections: ${linkError.message}`);
+      return;
+    }
+    const ids = (data || []).map((item: any) => item.collection_id);
+    setForm((current: any) => ({ ...current, collection_ids: ids }));
+  };
+
+  const createRow = async (ev: React.FormEvent) => {
+    ev.preventDefault(); setSaving(true);
     const table = tableFor[section as keyof typeof tableFor];
     const payload = { ...form };
-    if (section === 'products') ['id','created_at','updated_at','categories','collections'].forEach(key => delete payload[key]);
+    const selectedCategoryCollectionIds: string[] = Array.isArray(payload.collection_ids) ? payload.collection_ids : [];
+    if (section === 'categories') { delete payload.collection_ids; ['id','created_at','updated_at'].forEach(key => delete payload[key]); }
+    if (section === 'products') { ['id','created_at','updated_at','categories','collections','purity','weight','weight_unit'].forEach(key => delete payload[key]); ['category_id','collection_id'].forEach(key => { if (payload[key] === '') payload[key] = null; }); ['is_featured','is_bestseller','is_new_arrival'].forEach(key => { payload[key] = payload[key] === true || payload[key] === 'true'; }); if (!payload.status) payload.status = 'active'; }
     ['base_price','sale_price','stock_quantity','display_order','discount_value','min_order_amount','usage_limit'].forEach(k => {
       if (payload[k] === '' || payload[k] === undefined) delete payload[k];
       else if (payload[k] !== undefined) payload[k] = Number(payload[k]);
     });
     if (section === 'campaigns' || section === 'categories' || section === 'collections') payload.is_active = true;
     if (section === 'coupons') payload.is_active = true;
-
-    try {
-      if (section === 'products') {
-        let productId = editingRow?.id;
-        if (editingRow) {
-          const { error: updateError } = await supabase.from('products').update(payload).eq('id', editingRow.id);
-          if (updateError) throw new Error(`Product details could not be saved: ${updateError.message}`);
-        } else {
-          const { data: createdProduct, error: insertError } = await supabase.from('products').insert(payload).select('id').single();
-          if (insertError || !createdProduct) throw new Error(`Product could not be created: ${insertError?.message || 'No product ID was returned.'}`);
-          productId = createdProduct.id;
-        }
-
-        if (productImages.length) {
-          if (!productId) throw new Error('The product was saved, but its ID was not available for image upload.');
-          const bucket = supabase.storage.from('product-images');
-          const uploadedPaths: string[] = [];
-          const imageRows: any[] = [];
-          const { data: currentImages, error: currentImagesError } = await supabase
-            .from('product_images')
-            .select('id, is_primary, display_order')
-            .eq('product_id', productId)
-            .order('display_order', { ascending: true });
-          if (currentImagesError) throw new Error(`Could not check existing product images: ${currentImagesError.message}`);
-          const alreadyHasPrimary = (currentImages || []).some((image: any) => image.is_primary);
-          const nextDisplayOrder = (currentImages || []).reduce(
-            (max: number, image: any) => Math.max(max, Number(image.display_order || 0) + 1),
-            0,
-          );
-          const extensionByType: Record<string, string> = {
-            'image/jpeg': 'jpg',
-            'image/png': 'png',
-            'image/webp': 'webp',
-          };
-
-          try {
-            for (let index = 0; index < productImages.length; index++) {
-              const file = productImages[index];
-              const extension = extensionByType[file.type];
-              if (!extension) throw new Error(`Unsupported image format: ${file.name}`);
-              const path = `products/${productId}/${crypto.randomUUID()}.${extension}`;
-              const { error: uploadError } = await bucket.upload(path, file, {
-                cacheControl: '3600',
-                upsert: false,
-                contentType: file.type,
-              });
-              if (uploadError) throw new Error(uploadError.message);
-              uploadedPaths.push(path);
-
-              const { data: publicData } = bucket.getPublicUrl(path);
-              if (!publicData?.publicUrl) throw new Error(`Could not create a public URL for ${file.name}.`);
-              imageRows.push({
-                product_id: productId,
-                image_url: publicData.publicUrl,
-                alt_text: `${payload.name || 'Product'} image ${index + 1}`,
-                is_primary: !alreadyHasPrimary && index === 0,
-                display_order: nextDisplayOrder + index,
-              });
-            }
-
-            const { error: imageError } = await supabase.from('product_images').insert(imageRows);
-            if (imageError) throw new Error(`Image files uploaded, but image records could not be saved: ${imageError.message}`);
-          } catch (imageUploadError: any) {
-            // Avoid leaving unreferenced objects in Storage when an upload or DB insert fails.
-            if (uploadedPaths.length) {
-              const { error: cleanupError } = await bucket.remove(uploadedPaths);
-              if (cleanupError) {
-                throw new Error(`${imageUploadError.message}. Storage cleanup also failed: ${cleanupError.message}. Remove these orphaned files from the product-images bucket if needed.`);
-              }
-            }
-            throw new Error(`Product details were saved, but image upload failed: ${imageUploadError?.message || 'Unknown storage error'}. Check that the product-images bucket and authenticated staff Storage policies are deployed.`);
-          }
-        }
-      } else if (editingRow) {
-        const { error: updateError } = await supabase.from(table).update(payload).eq('id', editingRow.id);
-        if (updateError) throw updateError;
+    if (section === 'categories') {
+      if (!selectedCategoryCollectionIds.length) { setSaving(false); setError('Select at least one collection for this category.'); return; }
+      let categoryId = editingRow?.id;
+      if (editingRow) {
+        const { error: updateError } = await supabase.from('categories').update(payload).eq('id', editingRow.id);
+        if (updateError) { setSaving(false); setError(updateError.message); return; }
       } else {
-        const { error: insertError } = await supabase.from(table).insert(payload);
-        if (insertError) throw insertError;
+        const { data: createdCategory, error: insertError } = await supabase.from('categories').insert(payload).select('id').single();
+        if (insertError || !createdCategory) { setSaving(false); setError(insertError?.message || 'Could not create category'); return; }
+        categoryId = createdCategory.id;
       }
+    const linkError = await saveCategoryCollections(
+  categoryId,
+  selectedCategoryCollectionIds
+);
 
-      const wasEditing = !!editingRow;
-      await audit(wasEditing ? 'update' : 'create', section, editingRow?.id, payload);
-      setShowForm(false);
-      setForm({});
-      setEditingRow(null);
-      setProductImages([]);
-      setImagePreviews([]);
-      setExistingProductImages([]);
-      notify(`${titleCase(section)} ${wasEditing ? 'updated' : 'created'}`);
-      await loadSection();
-    } catch (saveError: any) {
-      setError(saveError?.message || 'The changes could not be saved. Please try again.');
-    } finally {
-      setSaving(false);
+if (linkError) {
+  setSaving(false);
+  setError(`Category saved, but collection assignments failed: ${linkError.message}`);
+  return;
+}
+
+// Immediately update the category-collection mapping.
+setCategoryCollectionMap(current => ({
+  ...current,
+  [categoryId]: [...new Set(selectedCategoryCollectionIds)],
+}));
+    } else if (section === 'products') {
+      let productId = editingRow?.id;
+      if (editingRow) {
+        const { error: updateError } = await supabase.from('products').update(payload).eq('id', editingRow.id);
+        if (updateError) { setSaving(false); setError(updateError.message); return; }
+      } else {
+        const { data: createdProduct, error: insertError } = await supabase.from('products').insert(payload).select('id').single();
+        if (insertError || !createdProduct) { setSaving(false); setError(insertError?.message || 'Could not create product'); return; }
+        productId = createdProduct.id;
+      }
+      if (productImages.length) {
+        const imageRows: any[] = [];
+        for (let index = 0; index < productImages.length; index++) {
+          const file = productImages[index];
+          const extension = file.name.split('.').pop()?.toLowerCase() || 'jpg';
+          const path = `products/${productId}/${crypto.randomUUID()}.${extension}`;
+          const { error: uploadError } = await supabase.storage.from('product-images').upload(path, file, { cacheControl: '3600', upsert: false, contentType: file.type });
+          if (uploadError) { setSaving(false); setError(`Product created, but image upload failed: ${uploadError.message}. Check that the public 'product-images' bucket exists.`); return; }
+          const { data: publicData } = supabase.storage.from('product-images').getPublicUrl(path);
+          imageRows.push({ product_id: productId, image_url: publicData.publicUrl, alt_text: `${payload.name} image ${index + 1}`, is_primary: index === 0, display_order: index });
+        }
+        const { error: imageError } = await supabase.from('product_images').insert(imageRows);
+        if (imageError) { setSaving(false); setError(`Product created and images uploaded, but image records could not be saved: ${imageError.message}`); return; }
+      }
+      setProductImages([]); setImagePreviews([]);
+    } else if (editingRow) {
+      const { error: updateError } = await supabase.from(table).update(payload).eq('id', editingRow.id);
+      if (updateError) { setSaving(false); setError(updateError.message); return; }
+    } else {
+      const { error: insertError } = await supabase.from(table).insert(payload);
+      if (insertError) { setSaving(false); setError(insertError.message); return; }
     }
+    setSaving(false);
+    setShowForm(false); setForm({}); const wasEditing = !!editingRow; await audit(wasEditing ? 'update' : 'create', section, editingRow?.id, payload); setEditingRow(null); setProductImages([]); setImagePreviews([]); notify(`${titleCase(section)} ${wasEditing ? 'updated' : 'created'}`); loadSection();
   };
-
   const updateRow = async (table: string, id: string, patch: any) => {
     if (isManager && table === 'orders') {
       const { error: updateError } = await supabase.rpc('manager_update_order_status', { _order_id: id, _status: patch.status });
@@ -298,26 +280,7 @@ export default function AdminPortal() {
     if (deleteError) setError(deleteError.message); else { await audit('delete', table, id); notify('Item deleted'); loadSection(); }
     setDeleteTarget(null);
   };
-  const openEditProduct = async (row: any) => {
-    setEditingRow(row);
-    setForm({ ...row });
-    setProductImages([]);
-    setImagePreviews([]);
-    setExistingProductImages([]);
-    setShowForm(true);
-    setLoadingProductImages(true);
-    const { data, error: imagesError } = await supabase
-      .from('product_images')
-      .select('id, image_url, alt_text, is_primary, display_order')
-      .eq('product_id', row.id)
-      .order('display_order', { ascending: true });
-    if (imagesError) {
-      setError(`Product details loaded, but its saved images could not be loaded: ${imagesError.message}`);
-    } else {
-      setExistingProductImages(data || []);
-    }
-    setLoadingProductImages(false);
-  };
+  const openEditProduct = (row: any) => { setEditingRow(row); setForm({ ...row }); setProductImages([]); setImagePreviews([]); setShowForm(true); };
 
   if (!authChecked) return <div className="min-h-screen grid place-items-center bg-[#FDF3DC] text-[#4A0D1B]">Preparing secure admin access…</div>;
   if (!session) return <div className="min-h-screen bg-[#FDF3DC] flex items-center justify-center p-5"><form onSubmit={signIn} className="w-full max-w-md bg-[#FFFAEF] border border-[#DFCCA6] p-8 shadow-xl">
@@ -338,7 +301,7 @@ export default function AdminPortal() {
     ['Orders to fulfil', stats.pending, Activity], ['Customer enquiries', stats.enquiries, Mail],
   ] as const;
   const columns: Record<string, string[]> = {
-    products: isManager ? ['name','sku','stock_quantity','status'] : ['name','sku','base_price','stock_quantity','status'], categories: ['name','slug','is_active'],
+    products: isManager ? ['name','sku','stock_quantity','status'] : ['name','sku','base_price','stock_quantity','status'], categories: ['name','slug','collections','is_active'],
     collections: ['name','slug','is_featured','is_active'], orders: ['order_number','status','total_amount','payment_status','created_at'],
     customers: ['full_name','email','phone','created_at'], contacts: ['full_name','email','topic','phone','status','created_at'],
     campaigns: ['title','position','is_active','display_order'], reviews: ['products','rating','title','is_approved','created_at'],
@@ -347,6 +310,7 @@ export default function AdminPortal() {
   const labelFor = (key: string, row: any) => {
     if (key === 'products') return row.products?.name || 'Product';
     if (key === 'categories') return row.categories?.name || '—';
+    if (key === 'collections' && section === 'categories') return (categoryCollectionMap[row.id] || []).map(id => productCollections.find(item => item.id === id)?.name).filter(Boolean).join(', ') || '—';
     if (key === 'collections') return row.collections?.name || '—';
     const value = row[key];
     if (key === 'base_price' || key === 'total_amount') return money(value);
@@ -356,7 +320,7 @@ export default function AdminPortal() {
     return value ?? '—';
   };
   const canCreate = ['products','categories','collections','coupons','campaigns'].includes(section) && !(isManager && ['products','coupons'].includes(section));
-  const visibleCreateFields = isManager && section === 'products' ? (createLabels.products || []).filter(key => !['base_price','sale_price'].includes(key)) : (createLabels[section] || []);
+  const visibleCreateFields = section === 'products' ? (createLabels.products || []).filter(key => !['purity','weight','weight_unit', ...(isManager ? ['base_price','sale_price'] : [])].includes(key)) : (createLabels[section] || []);
   return <div className="min-h-screen bg-[#F8F0DF] text-[#241214]">
     {mobileNav && <button aria-label="Close menu" onClick={()=>setMobileNav(false)} className="fixed inset-0 bg-black/40 z-40 lg:hidden"/>}
     <aside className={`fixed z-50 inset-y-0 left-0 flex flex-col bg-[#2F0710] text-[#FDF3DC] border-r border-[#6C3C35] transition-all ${mobileNav?'translate-x-0':'-translate-x-full'} lg:translate-x-0 ${collapsed?'lg:w-[76px]':'lg:w-[260px]'} w-[260px]`}>
@@ -377,10 +341,10 @@ export default function AdminPortal() {
           <div className="bg-[#FFFAEF] border border-[#DFCCA6]"><div className="p-5 border-b border-[#DFCCA6] flex justify-between"><div><h3 className="font-editorial text-xl text-[#4A0D1B]">Recent orders</h3><p className="text-xs text-[#806B61] mt-1">Latest customer purchases</p></div><button onClick={()=>setSection('orders')} className="text-[10px] uppercase tracking-widest text-[#8B5D20]">View all →</button></div>
           <div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead className="bg-[#F7E8C6]/60 text-[#806B61] uppercase tracking-wider"><tr>{['Order','Status','Total',''].map(x=><th key={x} className="p-4 font-medium">{x}</th>)}</tr></thead><tbody>{rows.map(r=><tr key={r.id} className="border-t border-[#EFE2C9]"><td className="p-4 font-medium text-[#4A0D1B]">{r.order_number}</td><td className="p-4">{titleCase(r.status||'')}</td><td className="p-4">{money(r.total_amount)}</td><td className="p-4 text-right">{date(r.created_at)}</td></tr>)}{!rows.length&&<tr><td colSpan={4} className="p-8 text-center text-[#806B61]">No orders have been placed yet.</td></tr>}</tbody></table></div></div>
         </div>:section==='settings' && !isManager?<SettingsPanel notify={notify}/>:<div className="space-y-5">
-          <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-[10px] uppercase tracking-[.22em] text-[#9B783D] mb-2">STORE MANAGEMENT</p><h2 className="font-editorial text-3xl text-[#4A0D1B]">{heading}</h2><p className="text-sm text-[#806B61] mt-1">Manage your {heading.toLowerCase()} in one place.</p></div><div className="flex gap-2">{canCreate&&<button onClick={()=>{setForm({});setProductImages([]);setImagePreviews([]);setExistingProductImages([]);setShowForm(true)}} className="bg-[#4A0D1B] text-[#FDF3DC] px-4 py-3 text-[10px] uppercase tracking-widest flex items-center gap-2"><Plus size={15}/> Add {section==='campaigns'?'campaign':section.slice(0,-1)}</button>}</div></div>
+          <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-[10px] uppercase tracking-[.22em] text-[#9B783D] mb-2">STORE MANAGEMENT</p><h2 className="font-editorial text-3xl text-[#4A0D1B]">{heading}</h2><p className="text-sm text-[#806B61] mt-1">Manage your {heading.toLowerCase()} in one place.</p></div><div className="flex gap-2">{canCreate&&<button onClick={()=>{setForm(section==='products'?{status:'active',is_featured:false,is_bestseller:false,is_new_arrival:false}:section==='categories'?{collection_ids:[]}: {});setProductImages([]);setImagePreviews([]);setShowForm(true)}} className="bg-[#4A0D1B] text-[#FDF3DC] px-4 py-3 text-[10px] uppercase tracking-widest flex items-center gap-2"><Plus size={15}/> Add {section==='campaigns'?'campaign':section.slice(0,-1)}</button>}</div></div>
           <div className="bg-[#FFFAEF] border border-[#DFCCA6] flex items-center px-4 gap-3"><Search size={16} className="text-[#9B783D]"/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder={`Search ${heading.toLowerCase()}…`} className="w-full py-3 bg-transparent outline-none text-sm placeholder:text-[#A99883]"/></div>
-          {showForm&&<div className="fixed inset-0 z-[80] bg-black/55 flex items-center justify-center p-3 sm:p-6"><div className="w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-[#FFFAEF] border border-[#B5832C] p-5 sm:p-7 shadow-2xl"><div className="flex justify-between mb-4"><h3 className="font-editorial text-xl text-[#4A0D1B]">{editingRow ? 'Edit' : 'Create'} {section==='campaigns'?'campaign':section.slice(0,-1)}</h3><button type="button" onClick={()=>{setShowForm(false);setEditingRow(null);setExistingProductImages([]);}}><X size={18}/></button></div><form onSubmit={createRow} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{visibleCreateFields.map(key=><label key={key} className="text-[10px] uppercase tracking-wider text-[#806B61]">{titleCase(key)}<input required={['name','slug','base_price','code','title','image_url','discount_type','discount_value'].includes(key)} type={['base_price','sale_price','stock_quantity','display_order','discount_value','min_order_amount','usage_limit'].includes(key)?'number':key==='expires_at'?'datetime-local':'text'} step="any" value={form[key]??''} onChange={e=>setForm((p:any)=>({...p,[key]:e.target.value}))} className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"/></label>)}{section==='products'&&<div className="sm:col-span-2 lg:col-span-3 border border-dashed border-[#B5832C] bg-[#FDF3DC]/50 p-4"><label className="flex cursor-pointer flex-col items-center justify-center gap-2 text-center py-4"><Image size={28} className="text-[#8B5D20]"/><span className="text-xs font-semibold uppercase tracking-widest text-[#4A0D1B]">Upload product images</span><span className="text-xs normal-case tracking-normal text-[#806B61]">Select multiple JPG, PNG or WEBP images. First image becomes the primary image.</span><input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple className="mt-2 block max-w-full text-xs" onChange={e=>{handleProductImageSelection(e.target.files);e.currentTarget.value='';}}/></label>{loadingProductImages&&<p className="mt-3 text-xs text-[#806B61]">Loading saved product images…</p>}{(existingProductImages.length>0||imagePreviews.length>0)&&<div className="mt-4 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">{existingProductImages.map((image:any)=><div key={`saved-${image.id}`} className="border border-[#DFCCA6] bg-white p-1"><img src={image.image_url} alt={image.alt_text||'Saved product image'} className="w-full aspect-square object-cover" loading="lazy"/><span className="block px-1 py-2 text-[9px] uppercase tracking-wider text-[#806B61]">{image.is_primary?'Saved primary image':'Saved gallery image'}</span></div>)}{imagePreviews.map((src,i)=><div key={src} className="relative border border-[#DFCCA6] bg-white p-1"><img src={src} alt={`New product preview ${i+1}`} className="w-full aspect-square object-cover"/><span className="block px-1 py-2 text-[9px] uppercase tracking-wider text-[#806B61]">{i===0&&existingProductImages.length===0?'New primary image':`New gallery image ${i+1}`}</span><button type="button" onClick={()=>{URL.revokeObjectURL(src);setProductImages(old=>old.filter((_,j)=>j!==i));setImagePreviews(old=>old.filter((_,j)=>j!==i));}} className="absolute right-2 top-2 bg-white/90 p-1 text-red-700" aria-label="Remove image"><X size={14}/></button></div>)}</div>}</div>}<div className="sm:col-span-2 lg:col-span-3 flex justify-end"><button disabled={saving} className="bg-[#4A0D1B] text-[#FDF3DC] px-6 py-3 text-[10px] uppercase tracking-widest">{saving?'Saving…':editingRow?'Save changes':'Save'}</button></div></form></div></div>}
-          <div className="bg-[#FFFAEF] border border-[#DFCCA6] overflow-hidden"><div className="overflow-x-auto"><table className="w-full text-left text-xs min-w-[680px]"><thead className="bg-[#F7E8C6]/70 text-[#806B61] uppercase tracking-wider"><tr>{(columns[section]||[]).map(k=><th key={k} className="p-4 font-medium">{titleCase(k==='products'?'Product':k)}</th>)}<th className="p-4 text-right font-medium">Actions</th></tr></thead><tbody>{loading?<tr><td colSpan={8} className="p-10 text-center text-[#806B61]">Loading records…</td></tr>:filtered.map(row=><tr key={row.id} className="border-t border-[#EFE2C9] hover:bg-[#FDF3DC]/60">{(columns[section]||[]).map(k=><td key={k} className="p-4 max-w-[240px] truncate">{k==='status'&&section==='orders'?<select value={row.status} onChange={e=>updateRow('orders',row.id,{status:e.target.value})} className="border border-[#DFCCA6] bg-white px-2 py-1">{(isManager ? [...new Set([row.status, 'confirmed','processing','shipped','delivered'])] : ['pending','confirmed','processing','shipped','delivered','cancelled','refunded']).map(s=><option key={s}>{s}</option>)}</select>:k==='is_approved'?<button onClick={()=>updateRow('reviews',row.id,{is_approved:!row.is_approved})} className={`px-2 py-1 ${row.is_approved?'bg-green-100 text-green-800':'bg-amber-100 text-amber-800'}`}>{row.is_approved?'Approved':'Pending'}</button>:k==='is_active'?<button onClick={()=>updateRow(tableFor[section as keyof typeof tableFor],row.id,{is_active:!row.is_active})} className={`px-2 py-1 ${row.is_active?'bg-green-100 text-green-800':'bg-stone-100 text-stone-600'}`}>{row.is_active?'Active':'Inactive'}</button>:labelFor(k,row)}</td>)}<td className="p-4 text-right"><div className="inline-flex gap-2">{section==='campaigns'&&<button onClick={()=>updateRow('banners',row.id,{is_active:!row.is_active})} className="p-2 border border-[#DFCCA6]"><Activity size={14}/></button>}{section==='contacts'&&<button onClick={()=>updateRow('contact_inquiries',row.id,{status:row.status==='resolved'?'new':'resolved'})} title="Toggle enquiry status" className="p-2 border border-[#DFCCA6] text-[#8B5D20]"><Check size={14}/></button>}{['products','categories','collections','coupons','campaigns'].includes(section)&&<button title="Edit" onClick={()=>section==='products'?openEditProduct(row):(setEditingRow(row),setForm({...row}),setProductImages([]),setImagePreviews([]),setExistingProductImages([]),setShowForm(true))} className="p-2 border border-[#DFCCA6] text-[#8B5D20]"><Pencil size={14}/></button>}{['products','categories','collections','coupons','campaigns','reviews','contacts'].includes(section)&&<button onClick={()=>setDeleteTarget({table:tableFor[section as keyof typeof tableFor],id:row.id,label:row.name||row.title||row.code||'this item'})} title="Delete" className="p-2 border border-[#E7C9C5] text-red-700"><X size={14}/></button>}</div></td></tr>)}{!loading&&!filtered.length&&<tr><td colSpan={8} className="p-10 text-center text-[#806B61]">No matching records found.</td></tr>}</tbody></table></div></div>
+          {showForm&&<div className="fixed inset-0 z-[80] bg-black/55 flex items-center justify-center p-3 sm:p-6"><div className="w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-[#FFFAEF] border border-[#B5832C] p-5 sm:p-7 shadow-2xl"><div className="flex justify-between mb-4"><h3 className="font-editorial text-xl text-[#4A0D1B]">{editingRow ? 'Edit' : 'Create'} {section==='campaigns'?'campaign':section.slice(0,-1)}</h3><button type="button" onClick={()=>{setShowForm(false);setEditingRow(null);}}><X size={18}/></button></div><form onSubmit={createRow} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{visibleCreateFields.map(key=><label key={key} className="text-[10px] uppercase tracking-wider text-[#806B61]">{key==='category_id'?'Category':key==='collection_id'?'Collection':key==='is_featured'?'Is Featured':key==='is_bestseller'?'Is Bestseller':key==='is_new_arrival'?'Is New Arrival':titleCase(key)}{key==='category_id'||key==='collection_id'?<select value={form[key]??''} onChange={e=>setForm((p:any)=>({...p,[key]:e.target.value||null}))} className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"><option value="">Select {key==='category_id'?'category':'collection'}</option>{(key==='category_id'?(form.collection_id?productCategories.filter(item=>(categoryCollectionMap[item.id]||[]).includes(form.collection_id)):productCategories):productCollections).map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select>:['is_featured','is_bestseller','is_new_arrival'].includes(key)?<select value={String(form[key] ?? false)} onChange={e=>setForm((p:any)=>({...p,[key]:e.target.value==='true'}))} className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"><option value="true">True</option><option value="false">False</option></select>:key==='status'&&section==='products'?<select value={form.status||'active'} onChange={e=>setForm((p:any)=>({...p,status:e.target.value}))} className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"><option value="active">Active</option><option value="inactive">Deactivated</option><option value="out_of_stock">Out of stock</option></select>:<input required={['name','slug','base_price','code','title','image_url','discount_type','discount_value'].includes(key)} type={['base_price','sale_price','stock_quantity','display_order','discount_value','min_order_amount','usage_limit'].includes(key)?'number':key==='expires_at'?'datetime-local':'text'} step="any" value={form[key]??''} onChange={e=>setForm((p:any)=>({...p,[key]:e.target.value}))} className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"/>}</label>)}{section==='categories'&&<div className="sm:col-span-2 lg:col-span-3 border border-[#DFCCA6] bg-white/70 p-4"><div className="text-[10px] uppercase tracking-wider text-[#806B61] mb-3">Collections for this category</div><p className="text-xs text-[#806B61] mb-3">Select one or more collections. Categories can belong to multiple collections.</p>{productCollections.length?<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">{productCollections.map(collection=><label key={collection.id} className="flex items-center gap-2 border border-[#E7D9BE] px-3 py-2 text-xs text-[#4A0D1B]"><input type="checkbox" checked={(form.collection_ids||[]).includes(collection.id)} onChange={e=>setForm((current:any)=>({...current,collection_ids:e.target.checked?[...(current.collection_ids||[]),collection.id]:(current.collection_ids||[]).filter((id:string)=>id!==collection.id)}))}/>{collection.name}</label>)}</div>:<p className="text-xs text-amber-700">No collections found. Create a collection first.</p>}</div>}{section==='products'&&<div className="sm:col-span-2 lg:col-span-3 border border-dashed border-[#B5832C] bg-[#FDF3DC]/50 p-4"><label className="flex cursor-pointer flex-col items-center justify-center gap-2 text-center py-4"><Image size={28} className="text-[#8B5D20]"/><span className="text-xs font-semibold uppercase tracking-widest text-[#4A0D1B]">Upload product images</span><span className="text-xs normal-case tracking-normal text-[#806B61]">Select multiple JPG, PNG or WEBP images. First image becomes the primary image.</span><input type="file" accept="image/jpeg,image/png,image/webp" multiple className="mt-2 block max-w-full text-xs" onChange={e=>{const files=Array.from(e.target.files||[]).filter(f=>f.type.startsWith('image/'));setProductImages(files);setImagePreviews(files.map(f=>URL.createObjectURL(f)));}}/></label>{imagePreviews.length>0&&<div className="mt-4 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">{imagePreviews.map((src,i)=><div key={src} className="relative border border-[#DFCCA6] bg-white p-1"><img src={src} alt={`Product preview ${i+1}`} className="w-full aspect-square object-cover"/><span className="block px-1 py-2 text-[9px] uppercase tracking-wider text-[#806B61]">{i===0?'Primary image':`Gallery image ${i}`}</span><button type="button" onClick={()=>{setProductImages(old=>old.filter((_,j)=>j!==i));setImagePreviews(old=>old.filter((_,j)=>j!==i));}} className="absolute right-2 top-2 bg-white/90 p-1 text-red-700" aria-label="Remove image"><X size={14}/></button></div>)}</div>}</div>}<div className="sm:col-span-2 lg:col-span-3 flex justify-end"><button disabled={saving} className="bg-[#4A0D1B] text-[#FDF3DC] px-6 py-3 text-[10px] uppercase tracking-widest">{saving?'Saving…':editingRow?'Save changes':'Save'}</button></div></form></div></div>}
+          <div className="bg-[#FFFAEF] border border-[#DFCCA6] overflow-hidden"><div className="overflow-x-auto"><table className="w-full text-left text-xs min-w-[680px]"><thead className="bg-[#F7E8C6]/70 text-[#806B61] uppercase tracking-wider"><tr>{(columns[section]||[]).map(k=><th key={k} className="p-4 font-medium">{titleCase(k==='products'?'Product':k)}</th>)}<th className="p-4 text-right font-medium">Actions</th></tr></thead><tbody>{loading?<tr><td colSpan={8} className="p-10 text-center text-[#806B61]">Loading records…</td></tr>:filtered.map(row=><tr key={row.id} className="border-t border-[#EFE2C9] hover:bg-[#FDF3DC]/60">{(columns[section]||[]).map(k=><td key={k} className="p-4 max-w-[240px] truncate">{k==='status'&&section==='orders'?<select value={row.status} onChange={e=>updateRow('orders',row.id,{status:e.target.value})} className="border border-[#DFCCA6] bg-white px-2 py-1">{(isManager ? [...new Set([row.status, 'confirmed','processing','shipped','delivered'])] : ['pending','confirmed','processing','shipped','delivered','cancelled','refunded']).map(s=><option key={s}>{s}</option>)}</select>:k==='status'&&section==='products'?<button onClick={()=>updateRow('products',row.id,{status:row.status==='active'?'inactive':'active'})} className={`px-3 py-1.5 text-[10px] uppercase tracking-wider border ${row.status==='active'?'bg-green-50 text-green-800 border-green-200':'bg-stone-100 text-stone-700 border-stone-300'}`}>{row.status==='active'?'Active':'Deactivated'}</button>:k==='is_approved'?<button onClick={()=>updateRow('reviews',row.id,{is_approved:!row.is_approved})} className={`px-2 py-1 ${row.is_approved?'bg-green-100 text-green-800':'bg-amber-100 text-amber-800'}`}>{row.is_approved?'Approved':'Pending'}</button>:k==='is_active'?<button onClick={()=>updateRow(tableFor[section as keyof typeof tableFor],row.id,{is_active:!row.is_active})} className={`px-2 py-1 ${row.is_active?'bg-green-100 text-green-800':'bg-stone-100 text-stone-600'}`}>{row.is_active?'Active':'Inactive'}</button>:labelFor(k,row)}</td>)}<td className="p-4 text-right"><div className="inline-flex gap-2">{section==='campaigns'&&<button onClick={()=>updateRow('banners',row.id,{is_active:!row.is_active})} className="p-2 border border-[#DFCCA6]"><Activity size={14}/></button>}{section==='contacts'&&<button onClick={()=>updateRow('contact_inquiries',row.id,{status:row.status==='resolved'?'new':'resolved'})} title="Toggle enquiry status" className="p-2 border border-[#DFCCA6] text-[#8B5D20]"><Check size={14}/></button>}{['products','categories','collections','coupons','campaigns'].includes(section)&&<button title="Edit" onClick={()=>{if(section==='categories'){void openEditCategory(row);return;}setEditingRow(row);setForm(section==='products'?{...row,is_featured:!!row.is_featured,is_bestseller:!!row.is_bestseller,is_new_arrival:!!row.is_new_arrival}: {...row});setProductImages([]);setImagePreviews([]);setShowForm(true);}} className="p-2 border border-[#DFCCA6] text-[#8B5D20]"><Pencil size={14}/></button>}{['products','categories','collections','coupons','campaigns','reviews','contacts'].includes(section)&&<button onClick={()=>setDeleteTarget({table:tableFor[section as keyof typeof tableFor],id:row.id,label:row.name||row.title||row.code||'this item'})} title="Delete" className="p-2 border border-[#E7C9C5] text-red-700"><X size={14}/></button>}</div></td></tr>)}{!loading&&!filtered.length&&<tr><td colSpan={8} className="p-10 text-center text-[#806B61]">No matching records found.</td></tr>}</tbody></table></div></div>
         </div>}
       </main>
     </div>

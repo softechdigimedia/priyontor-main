@@ -190,7 +190,7 @@ export const Header: React.FC<HeaderProps> = ({
   </div>
 
   {/* PROMOTIONAL TEXT */}
-  <div className="mx-auto w-full max-w-4xl text-center pl-[65px] sm:pl-0 sm:px-20 space-y-1">
+  <div className="mx-auto w-full max-w-4xl text-center pl-[65px] sm:pl-13 sm:px-20 space-y-1">
 
     <p className="text-[8px] sm:text-[11px] font-semibold tracking-[0.08em] sm:tracking-[0.18em] uppercase leading-relaxed whitespace-normal">
       REDEFINING INDIAN HERITAGE &amp; CULTURE TO THE WORLD
@@ -269,7 +269,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* DESKTOP PRIMARY NAVIGATION */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex flex-1 min-w-0 items-center justify-center gap-1 xl:gap-3  ml-34"
+            className="hidden lg:flex flex-1 min-w-0 items-center justify-center gap-1 xl:gap-3  ml-38"
           >
             {navItems.map((item) => (
               <button
