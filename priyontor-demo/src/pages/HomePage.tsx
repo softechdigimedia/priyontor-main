@@ -47,9 +47,8 @@ import {
   HeroStarSparkle,
 } from '../components/HeroEditorialVisuals';
 import { TextileArtwork } from '../components/TextileArtwork';
-import { supabase } from '../integrations/supabase/client';
-
-type StorefrontProduct = Product & { imageUrls?: string[] };
+import { loadStorefrontProducts } from '../data/storefrontProducts';
+import type { StorefrontProduct } from '../data/storefrontProducts';
 
 interface HomePageProps {
   currency: CurrencyCode;
@@ -261,14 +260,6 @@ const FRAMED_SHOP_CATEGORIES: {
   },
 ];
 
-const FIVE_FEATURED_IDS = [
-  'up-banarasi-silk',
-  'wb-jamdani-kantha',
-  'designer-lotus-silk-saree',
-  'mens-silk-punjabi',
-  'womens-breathable-coord-set',
-];
-
 const STATE_WISE_IMAGES: Record<string, string> = {
   'UTTAR PRADESH': '/public/assets/homepage/shop-by-state/benaras-up.webp',
   'WEST BENGAL': '/public/assets/homepage/shop-by-state/west-bengal-jamdani.webp',
@@ -331,79 +322,22 @@ export const HomePage: React.FC<HomePageProps> = ({
   onOpenContact,
   onInquirySubmitted,
 }) => {
-  const [storefrontProducts, setStorefrontProducts] = useState<StorefrontProduct[]>(PRODUCTS);
+  const [storefrontProducts, setStorefrontProducts] = useState<StorefrontProduct[]>([]);
   const [heroIdx, setHeroIdx] = useState(0);
   const [heroImageIdx, setHeroImageIdx] = useState(0);
 
-  // Load saved product image URLs without replacing the original homepage catalogue.
-  // Keeping PRODUCTS as the source of the homepage cards preserves every section,
-  // product order, filter and carousel even if a database row has a different slug.
+  // Load the active catalogue and product galleries from Supabase.
   useEffect(() => {
     let cancelled = false;
-
-    const loadProductImages = async () => {
-      const { data: rows, error: productsError } = await supabase
-        .from('products')
-        .select('id,slug,name')
-        .eq('status', 'active');
-
-      if (productsError) {
-        console.error('Homepage product lookup failed:', productsError.message);
-        return;
-      }
-      if (!rows?.length) return;
-
-      const productIds = rows.map((row: any) => row.id).filter(Boolean);
-      if (!productIds.length) return;
-
-      const { data: imageRows, error: imagesError } = await supabase
-        .from('product_images')
-        .select('product_id,image_url,is_primary,display_order')
-        .in('product_id', productIds)
-        .order('is_primary', { ascending: false })
-        .order('display_order', { ascending: true });
-
-      if (imagesError) {
-        console.error('Homepage product image lookup failed:', imagesError.message);
-        return;
-      }
-
-      const templateBySlug = new Map(PRODUCTS.map((product) => [product.slug, product]));
-      const templateByName = new Map(
-        PRODUCTS.map((product) => [product.title.trim().toLowerCase(), product])
-      );
-      const templateSlugByDatabaseId = new Map<string, string>();
-      rows.forEach((row: any) => {
-        if (!row.id) return;
-        const bySlug = row.slug ? templateBySlug.get(String(row.slug)) : undefined;
-        const byName = row.name
-          ? templateByName.get(String(row.name).trim().toLowerCase())
-          : undefined;
-        const template = bySlug || byName;
-        if (template) templateSlugByDatabaseId.set(String(row.id), template.slug);
+    loadStorefrontProducts()
+      .then((products) => { if (!cancelled) setStorefrontProducts(products); })
+      .catch((error) => {
+        console.error('Homepage products failed to load:', error);
+        if (!cancelled) setStorefrontProducts([]);
       });
-
-      const imageUrlsBySlug = new Map<string, string[]>();
-      (imageRows || []).forEach((image: any) => {
-        const slug = templateSlugByDatabaseId.get(String(image.product_id));
-        if (!slug || !image.image_url) return;
-        const current = imageUrlsBySlug.get(slug) || [];
-        current.push(String(image.image_url));
-        imageUrlsBySlug.set(slug, current);
-      });
-
-      if (cancelled) return;
-      setStorefrontProducts(
-        PRODUCTS.map((product) => ({
-          ...product,
-          imageUrls: imageUrlsBySlug.get(product.slug) || [],
-        }))
-      );
-    };
-
-    void loadProductImages();
     return () => { cancelled = true; };
   }, []);
+
 
   useEffect(() => {
     const timer = window.setInterval(() => setHeroImageIdx((index) => (index + 1) % HERO_IMAGE_SLIDES.length), 5000);
@@ -459,14 +393,14 @@ export const HomePage: React.FC<HomePageProps> = ({
   const mapProductCounts = React.useMemo(() => {
     const counts = {} as Record<SareeMapCategoryId, number>;
     for (const spot of SAREE_MAP_HOTSPOTS) {
-      counts[spot.id] = PRODUCTS.filter((p) => p.mapCategory === spot.id).length;
+      counts[spot.id] = storefrontProducts.filter((p) => p.mapCategory === spot.id).length;
     }
     return counts;
-  }, []);
+  }, [storefrontProducts]);
 
   const activeMapProducts = React.useMemo(
-    () => PRODUCTS.filter((p) => p.mapCategory === activeHotspot.id),
-    [activeHotspot.id]
+    () => storefrontProducts.filter((p) => p.mapCategory === activeHotspot.id),
+    [activeHotspot.id, storefrontProducts]
   );
 
   const handleSelectCorridorTab = (
@@ -486,8 +420,10 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const curatedCatalogSelection =
     fiberFilter === 'ALL'
-      ? storefrontProducts.filter((p) => p.featuredOnHome)
-      : storefrontProducts.filter((p) => p.fiberTag === fiberFilter).slice(0, 8);
+      ? [...storefrontProducts].sort(
+          (a, b) => Number(b.isFeatured) - Number(a.isFeatured)
+        )
+      : storefrontProducts.filter((p) => p.fiberTag === fiberFilter);
 
   const handleCopyCode = () => {
     if (navigator.clipboard) {
@@ -497,24 +433,17 @@ export const HomePage: React.FC<HomePageProps> = ({
     setCopiedCode(true);
     window.setTimeout(() => setCopiedCode(false), 2500);
   };
-  const productsById = useMemo(
-  () => new Map(storefrontProducts.map((product) => [product.id, product])),
-  [storefrontProducts]
-);
-
 const wishlistSet = useMemo(
   () => new Set(wishlistIds),
   [wishlistIds]
 );
 
 const featuredProducts = useMemo(
-  () =>
-    FIVE_FEATURED_IDS
-      .map((id) => productsById.get(id))
-      .filter((product): product is (typeof PRODUCTS)[number] =>
-        Boolean(product)
-      ),
-  [productsById]
+  () => {
+    const featured = storefrontProducts.filter((product) => product.isFeatured);
+    return featured.length ? featured : storefrontProducts.slice(0, 5);
+  },
+  [storefrontProducts]
 );
 const [categoryIndex, setCategoryIndex] = useState(0);
 const [productIndex, setProductIndex] = useState(0);
@@ -1637,7 +1566,7 @@ const productCardWidth = 100 / productVisibleCount;
           onClick={() => onNavigate("collections")}
           className="inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.18em] uppercase text-[#4A0D1B] hover:text-[#7D5718] border-b border-[#B5832C] pb-1 transition-colors cursor-pointer"
         >
-          <span>VIEW ALL COLLECTIONS ({PRODUCTS.length} ITEMS)</span>
+          <span>VIEW ALL COLLECTIONS ({storefrontProducts.length} ITEMS)</span>
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </button>
       </div>
@@ -1861,7 +1790,7 @@ const productCardWidth = 100 / productVisibleCount;
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 ">
-          {curatedCatalogSelection.slice(0, 8).map((product) => {
+          {curatedCatalogSelection.map((product) => {
             const isSaved = wishlistIds.includes(product.id);
             return (
               <article

@@ -12,7 +12,7 @@ import {
   SquareStack,
   X,
 } from 'lucide-react';
-import { PRODUCTS, SAREE_MAP_HOTSPOTS, formatPrice } from '../data/archiveData';
+import { SAREE_MAP_HOTSPOTS, formatPrice } from '../data/archiveData';
 import { BRAND_INFO, PolicyEntry } from '../data/priyontorInfo';
 import {
   CurrencyCode,
@@ -23,7 +23,8 @@ import {
   WardrobeSegment,
 } from '../types/archive';
 import { BenarasGhatMotif, LotusMotif } from '../components/HeritageMotifs';
-import { supabase } from '../integrations/supabase/client';
+import { loadStorefrontProducts } from '../data/storefrontProducts';
+import type { StorefrontProduct } from '../data/storefrontProducts';
 
 interface CollectionsPageProps {
   currency: CurrencyCode;
@@ -51,53 +52,15 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
   onOpenContact,
 }) => {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-  const [databaseImagesByProductId, setDatabaseImagesByProductId] = useState<Record<string, string[]>>({});
-
-  // Load the real product photos for the collection grid from Supabase.
+  const [storefrontProducts, setStorefrontProducts] = useState<StorefrontProduct[]>([]);
   useEffect(() => {
     let cancelled = false;
-
-    const loadCollectionImages = async () => {
-      try {
-        const { data: productRows, error: productsError } = await supabase
-          .from('products')
-          .select('id, slug, name')
-          .eq('status', 'active');
-        if (productsError) throw productsError;
-
-        const { data: imageRows, error: imagesError } = await supabase
-          .from('product_images')
-          .select('product_id, image_url, is_primary, display_order')
-          .in('product_id', (productRows || []).map((row: any) => row.id).filter(Boolean))
-          .order('is_primary', { ascending: false })
-          .order('display_order', { ascending: true });
-        if (imagesError) throw imagesError;
-
-        const localIdByDatabaseId = new Map<string, string>();
-        (productRows || []).forEach((row: any) => {
-          const slug = String(row.slug || '').trim().toLowerCase();
-          const name = String(row.name || '').trim().toLowerCase();
-          const localProduct =
-            PRODUCTS.find((item) => slug && String(item.slug || '').trim().toLowerCase() === slug) ||
-            PRODUCTS.find((item) => name && String(item.title || '').trim().toLowerCase() === name);
-          if (localProduct && row.id) localIdByDatabaseId.set(String(row.id), localProduct.id);
-        });
-
-        const next: Record<string, string[]> = {};
-        (imageRows || []).forEach((row: any) => {
-          const localId = localIdByDatabaseId.get(String(row.product_id));
-          const url = String(row.image_url || '').trim();
-          if (!localId || !/^https?:\/\//i.test(url)) return;
-          (next[localId] ||= []).push(url);
-        });
-        if (!cancelled) setDatabaseImagesByProductId(next);
-      } catch (error) {
-        console.error('Collection product images failed to load:', error);
-        if (!cancelled) setDatabaseImagesByProductId({});
-      }
-    };
-
-    void loadCollectionImages();
+    loadStorefrontProducts()
+      .then((products) => { if (!cancelled) setStorefrontProducts(products); })
+      .catch((error) => {
+        console.error('Collection products failed to load:', error);
+        if (!cancelled) setStorefrontProducts([]);
+      });
     return () => { cancelled = true; };
   }, []);
   const [gridCols, setGridCols] = useState<3 | 2>(3);
@@ -109,23 +72,23 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
 
   const regionOptions = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const p of PRODUCTS) {
+    for (const p of storefrontProducts) {
       counts.set(p.regionLabel, (counts.get(p.regionLabel) ?? 0) + 1);
     }
     return Array.from(counts.entries()).map(([label, count]) => ({ label, count }));
-  }, []);
+  }, [storefrontProducts]);
 
   const weaveOptions = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const p of PRODUCTS) {
+    for (const p of storefrontProducts) {
       counts.set(p.weaveType, (counts.get(p.weaveType) ?? 0) + 1);
     }
     return Array.from(counts.entries()).map(([label, count]) => ({ label, count }));
-  }, []);
+  }, [storefrontProducts]);
 
   const fiberOptions = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const p of PRODUCTS) {
+    for (const p of storefrontProducts) {
       counts.set(p.fiberTag, (counts.get(p.fiberTag) ?? 0) + 1);
     }
     const labels: Record<string, string> = {
@@ -141,7 +104,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
       label: labels[tag] ?? tag,
       count,
     }));
-  }, []);
+  }, [storefrontProducts]);
 
   const toggleAccordion = (key: string) => {
     setOpenAccordions((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -178,7 +141,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
   };
 
   const filteredProducts = useMemo(() => {
-    let list = PRODUCTS.filter((p) => {
+    let list = storefrontProducts.filter((p) => {
       if (filters.category !== 'all' && p.category !== filters.category) return false;
       if (filters.wardrobe !== 'all' && p.wardrobe !== filters.wardrobe) return false;
       if (filters.mapCategory && p.mapCategory !== filters.mapCategory) return false;
@@ -204,7 +167,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
     }
 
     return list;
-  }, [filters]);
+  }, [filters, storefrontProducts]);
 
   const activeMapSpot = useMemo(
     () =>
@@ -258,36 +221,36 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
     label: string;
     count: number;
   }[] = [
-    { id: 'all', label: 'ALL COLLECTIONS', count: PRODUCTS.length },
+    { id: 'all', label: 'ALL COLLECTIONS', count: storefrontProducts.length },
     {
       id: 'sarees',
       label: 'INDIAN HERITAGE SAREES',
-      count: PRODUCTS.filter((p) => p.category === 'sarees').length,
+      count: storefrontProducts.filter((p) => p.category === 'sarees').length,
     },
     {
       id: 'designer-sarees',
       label: 'DESIGNER SAREES',
-      count: PRODUCTS.filter((p) => p.category === 'designer-sarees').length,
+      count: storefrontProducts.filter((p) => p.category === 'designer-sarees').length,
     },
     {
       id: 'womens-sets',
       label: "CO-ORD & KURTA SETS",
-      count: PRODUCTS.filter((p) => p.category === 'womens-sets').length,
+      count: storefrontProducts.filter((p) => p.category === 'womens-sets').length,
     },
     {
       id: 'blouses',
       label: 'BLOUSES',
-      count: PRODUCTS.filter((p) => p.category === 'blouses').length,
+      count: storefrontProducts.filter((p) => p.category === 'blouses').length,
     },
     {
       id: 'mens-punjabi',
       label: "MENS' PUNJABI",
-      count: PRODUCTS.filter((p) => p.category === 'mens-punjabi').length,
+      count: storefrontProducts.filter((p) => p.category === 'mens-punjabi').length,
     },
     {
       id: 'kids-wear',
       label: "KIDS' WEAR",
-      count: PRODUCTS.filter((p) => p.category === 'kids-wear').length,
+      count: storefrontProducts.filter((p) => p.category === 'kids-wear').length,
     },
   ];
 
@@ -545,9 +508,9 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
               className="w-full h-full block text-left cursor-pointer"
               aria-label={`Inspect ${product.title}`}
             >
-              {databaseImagesByProductId[product.id]?.[0] ? (
+              {product.imageUrls?.[0] ? (
                 <img
-                  src={databaseImagesByProductId[product.id][0]}
+                  src={product.imageUrls[0]}
                   alt={product.title}
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200"
                   loading="lazy"
@@ -758,7 +721,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
                 </button>
                 <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#241214]">
                   SHOWING <span className="tabular-nums">{filteredProducts.length}</span> OF{' '}
-                  <span className="tabular-nums">{PRODUCTS.length}</span> PRODUCTS
+                  <span className="tabular-nums">{storefrontProducts.length}</span> PRODUCTS
                 </p>
               </div>
 
