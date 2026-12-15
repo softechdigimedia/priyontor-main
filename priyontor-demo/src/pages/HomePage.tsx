@@ -22,7 +22,7 @@ import {
   PRODUCTS,
   SAREE_MAP_HOTSPOTS,
   formatPrice,
-  STATE_WISE_IMAGES,
+
 } from '../data/archiveData';
 import {
   BRAND_INFO,
@@ -49,6 +49,8 @@ import {
 import { TextileArtwork } from '../components/TextileArtwork';
 import { loadStorefrontProducts } from '../data/storefrontProducts';
 import type { StorefrontProduct } from '../data/storefrontProducts';
+
+
 
 interface HomePageProps {
   currency: CurrencyCode;
@@ -521,7 +523,7 @@ useEffect(() => {
 }, [isProductPaused, productMaxIndex, productIndex]);
 
 const categoryCardWidth = 100 / categoryVisibleCount;
-const productCardWidth = 100 / productVisibleCount;
+
 
 
   return (
@@ -1790,7 +1792,7 @@ const productCardWidth = 100 / productVisibleCount;
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 ">
-          {curatedCatalogSelection.map((product) => {
+       {curatedCatalogSelection.slice(0, 12).map((product) => {
             const isSaved = wishlistIds.includes(product.id);
             return (
               <article
@@ -1863,6 +1865,22 @@ const productCardWidth = 100 / productVisibleCount;
             );
           })}
         </div>
+        {/* View More CTA */}
+
+<div className="flex justify-center mt-10">
+  <button
+    type="button"
+    onClick={() => onNavigate('collections')}
+    className="inline-flex items-center justify-center gap-3 px-10 py-3.5 bg-[#4A0D1B] text-[#FDF3DC] hover:bg-[#390914] transition-all duration-300 rounded-lg text-xs font-semibold tracking-[0.16em] uppercase cursor-pointer group"
+  >
+    View More Products
+
+    <ArrowRight
+      className="w-4 h-4 text-[#E5C37A] group-hover:translate-x-1 transition-transform"
+      aria-hidden="true"
+    />
+  </button>
+</div>
       </section>
 
       {/* 6. PROMOTIONAL OFFERS & DISCOUNT PRIVILEGES (EXACT PDF DISCOUNTS) */}
