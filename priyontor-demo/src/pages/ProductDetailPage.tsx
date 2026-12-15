@@ -23,6 +23,8 @@ import { BRAND_INFO, PolicyEntry } from '../data/priyontorInfo';
 import { CurrencyCode, PageRoute, Product } from '../types/archive';
 import { BenarasGhatMotif, LotusMotif } from '../components/HeritageMotifs';
 import { supabase } from '../integrations/supabase/client';
+import { loadStorefrontProducts } from '../data/storefrontProducts';
+import type { StorefrontProduct } from '../data/storefrontProducts';
 
 interface ProductDetailPageProps {
   product: Product;
@@ -57,8 +59,32 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   onOpenMacroZoom,
 }) => {
   const [databaseImageUrls, setDatabaseImageUrls] = useState<string[]>([]);
-  const [productImageMap, setProductImageMap] = useState<Record<string, string[]>>({});
+  const [productImageMap] = useState<Record<string, string[]>>({});
+  const [relatedTreasures, setRelatedTreasures] = useState<StorefrontProduct[]>([]);
+  const [relatedProductsLoading, setRelatedProductsLoading] = useState(false);
   const [databaseImagesLoading, setDatabaseImagesLoading] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    setRelatedProductsLoading(true);
+    loadStorefrontProducts()
+      .then((products) => {
+        if (cancelled) return;
+        const related = products
+          .filter((item) => item.slug !== product.slug && item.id !== product.id)
+          .sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured))
+          .slice(0, 4);
+        setRelatedTreasures(related);
+      })
+      .catch((error) => {
+        console.error('Related storefront products failed to load:', error);
+        if (!cancelled) setRelatedTreasures([]);
+      })
+      .finally(() => {
+        if (!cancelled) setRelatedProductsLoading(false);
+      });
+    return () => { cancelled = true; };
+  }, [product.id, product.slug]);
 
   useEffect(() => {
     let cancelled = false;
@@ -172,7 +198,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     (p) => (isSaree ? p.category === 'blouses' : p.category === 'sarees') && p.id !== product.id
   ).slice(0, 2);
 
-  const relatedTreasures = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
+
 
   const handleAcquire = () => {
     onAddToBag({
@@ -751,7 +777,11 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {relatedTreasures.map((item) => (
+          {relatedProductsLoading ? (
+            <div className="col-span-full py-10 text-center text-sm text-[#806B61]">Loading more products…</div>
+          ) : relatedTreasures.length === 0 ? (
+            <div className="col-span-full py-10 text-center text-sm text-[#806B61]">More products will appear here as they become available.</div>
+          ) : relatedTreasures.map((item) => (
             <article
               key={item.id}
               className="bg-[#FFFFFF] border border-[#DFCCA6] flex flex-col justify-between group"
@@ -764,7 +794,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     className="w-full h-full block"
                     aria-label={`Inspect ${item.title}`}
                   >
-                    {productImageMap[item.id]?.[0] ? <img src={productImageMap[item.id][0]} alt={item.title} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200" loading="lazy" /> : null}
+                    {item.imageUrls?.[0] ? <img src={item.imageUrls[0]} alt={item.title} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200" loading="lazy" /> : <div className="w-full h-full" />}
                   </button>
                   <span className="absolute top-3 left-3 bg-[#FDF3DC]/95 border border-[#DFCCA6] px-2 py-0.5 text-[9px] font-semibold tracking-[0.12em] uppercase text-[#4A0D1B]">
                     {item.originBadge}
