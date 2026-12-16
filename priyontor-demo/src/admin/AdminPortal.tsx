@@ -49,6 +49,8 @@ export default function AdminPortal() {
   const [saving, setSaving] = useState(false);
   const [productImages, setProductImages] = useState<File[]>([]);
   const [imagePreviews, setImagePreviews] = useState<string[]>([]);
+  const [primaryNewImageIndex, setPrimaryNewImageIndex] = useState<number | null>(null);
+  const [imageActionBusy, setImageActionBusy] = useState<string | null>(null);
   const [existingProductImages, setExistingProductImages] = useState<Array<{ id?: string; image_url: string; alt_text?: string | null; is_primary?: boolean | null }>>([]);
   const [productCategories, setProductCategories] = useState<any[]>([]);
   const [productCollections, setProductCollections] = useState<any[]>([]);
@@ -124,18 +126,13 @@ export default function AdminPortal() {
     customers: 'profiles', contacts: 'contact_inquiries', campaigns: 'banners', reviews: 'reviews', coupons: 'coupons',
   };
   const loadSection = useCallback(async () => {
-    if (userRole === 'manager' && ['overview', 'coupons', 'settings'].includes(section)) { setSection('products'); return; }
+    if (userRole === 'manager' && section === 'overview') { setSection('products'); return; }
     if (section === 'overview') { await loadOverview(); return; }
     if (section === 'settings') { setRows([]); return; }
     setLoading(true); setError('');
     let query: any = supabase.from(tableFor[section as keyof typeof tableFor]).select('*').order('created_at', { ascending: false }).limit(150);
-    if (section === 'products') query = query.select(isManager ? 'id,name,slug,description,short_description,sku,category_id,collection_id,material,weight,weight_unit,purity,stone_type,stone_weight,dimensions,stock_quantity,low_stock_threshold,status,is_featured,is_bestseller,is_new_arrival,meta_title,meta_description,tags,metadata,created_at,updated_at,categories(name),collections(name)' : 'id,name,slug,description,short_description,sku,base_price,sale_price,category_id,collection_id,material,weight,weight_unit,purity,stone_type,stone_weight,dimensions,stock_quantity,low_stock_threshold,status,is_featured,is_bestseller,is_new_arrival,meta_title,meta_description,tags,metadata,created_at,updated_at,categories(name),collections(name)').order('created_at', { ascending: false }).limit(150);
+    if (section === 'products') query = query.select('id,name,slug,description,short_description,sku,base_price,sale_price,category_id,collection_id,material,weight,weight_unit,purity,stone_type,stone_weight,dimensions,stock_quantity,low_stock_threshold,status,is_featured,is_bestseller,is_new_arrival,meta_title,meta_description,tags,metadata,created_at,updated_at,categories(name),collections(name)').order('created_at', { ascending: false }).limit(150);
     if (section === 'orders') {
-      if (userRole === 'manager') {
-        const { data, error: queryError } = await supabase.rpc('manager_list_orders');
-        if (queryError) setError(queryError.message);
-        setRows(data || []); setLoading(false); return;
-      }
       query = query.select('*').order('created_at', { ascending: false }).limit(150);
     }
     if (section === 'reviews') query = query.select('*, products(name)').order('created_at', { ascending: false }).limit(150);
@@ -144,7 +141,7 @@ export default function AdminPortal() {
     setRows(data || []); setLoading(false);
   }, [section, loadOverview, userRole]);
   useEffect(() => { if (allowed) loadSection(); }, [allowed, loadSection]);
-  useEffect(() => { if (isManager && ['overview','coupons','settings'].includes(section)) setSection('products'); }, [isManager, section]);
+  useEffect(() => { if (isManager && section === 'overview') setSection('products'); }, [isManager, section]);
 
   const filtered = useMemo(() => rows.filter(r => JSON.stringify(r).toLowerCase().includes(search.toLowerCase())), [rows, search]);
   const signIn = async (ev: React.FormEvent) => {
@@ -207,7 +204,7 @@ export default function AdminPortal() {
         'Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu',
         'Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry',
       ];
-      if (!validStatesAndTerritories.includes(selectedStateTag)) {
+      if (selectedStateTag && !validStatesAndTerritories.includes(selectedStateTag)) {
         setSaving(false); setError('Please select a valid state tag for this product.'); return;
       }
       const availableSizes = String(payload.availableSizesInput || '')
@@ -226,13 +223,19 @@ export default function AdminPortal() {
       if (!colorways.length || colorways.some((color: {name:string;hex:string}) => !color.name || !/^#[0-9A-Fa-f]{6}$/.test(color.hex))) {
         setSaving(false); setError('Add at least one color using the format Name:#HEX, for example Maroon:#800000.'); return;
       }
-      payload.metadata = {
+      const productMetadata: Record<string, any> = {
         ...(payload.metadata && typeof payload.metadata === 'object' ? payload.metadata : {}),
-        state: selectedStateTag,
-        stateLabel: selectedStateTag,
         availableSizes,
         colorways,
       };
+      if (selectedStateTag) {
+        productMetadata.state = selectedStateTag;
+        productMetadata.stateLabel = selectedStateTag;
+      } else {
+        delete productMetadata.state;
+        delete productMetadata.stateLabel;
+      }
+      payload.metadata = productMetadata;
       delete payload.stateTag;
       delete payload.availableSizesInput;
       delete payload.colorwaysInput;
@@ -293,10 +296,25 @@ setCategoryCollectionMap(current => ({
           const { error: uploadError } = await supabase.storage.from('product-images').upload(path, file, { cacheControl: '3600', upsert: false, contentType: file.type });
           if (uploadError) { setSaving(false); setError(`Product created, but image upload failed: ${uploadError.message}. Check that the public 'product-images' bucket exists.`); return; }
           const { data: publicData } = supabase.storage.from('product-images').getPublicUrl(path);
-          imageRows.push({ product_id: productId, image_url: publicData.publicUrl, alt_text: `${payload.name} image ${index + 1}`, is_primary: index === 0, display_order: index });
+          imageRows.push({ product_id: productId, image_url: publicData.publicUrl, alt_text: `${payload.name} image ${index + 1}`, is_primary: primaryNewImageIndex === null ? (existingProductImages.length === 0 && index === 0) : index === primaryNewImageIndex, display_order: existingProductImages.length + index });
         }
-        const { error: imageError } = await supabase.from('product_images').insert(imageRows);
-        if (imageError) { setSaving(false); setError(`Product created and images uploaded, but image records could not be saved: ${imageError.message}`); return; }
+        const { data: insertedImages, error: imageError } = await supabase.from('product_images').insert(imageRows).select('id,alt_text');
+        if (imageError) { setSaving(false); setError(`Product created, but image records could not be saved: ${imageError.message}`); return; }
+        const selectedPrimaryIndex = primaryNewImageIndex === null
+          ? (existingProductImages.length === 0 ? 0 : null)
+          : primaryNewImageIndex;
+        const selectedPrimaryAlt = selectedPrimaryIndex === null ? null : `${payload.name} image ${selectedPrimaryIndex + 1}`;
+        const selectedPrimaryRow = selectedPrimaryAlt
+          ? insertedImages?.find((image: any) => image.alt_text === selectedPrimaryAlt)
+          : null;
+        if (selectedPrimaryRow?.id) {
+          const { error: clearPrimaryError } = await supabase
+            .from('product_images')
+            .update({ is_primary: false })
+            .eq('product_id', productId)
+            .neq('id', selectedPrimaryRow.id);
+          if (clearPrimaryError) { setSaving(false); setError(`Images uploaded, but other primary flags could not be cleared: ${clearPrimaryError.message}`); return; }
+        }
       }
       setProductImages([]); setImagePreviews([]);
     } else if (editingRow) {
@@ -307,23 +325,79 @@ setCategoryCollectionMap(current => ({
       if (insertError) { setSaving(false); setError(insertError.message); return; }
     }
     setSaving(false);
-    setShowForm(false); setForm({}); const wasEditing = !!editingRow; await audit(wasEditing ? 'update' : 'create', section, editingRow?.id, payload); setEditingRow(null); setProductImages([]); setImagePreviews([]); setExistingProductImages([]); notify(`${titleCase(section)} ${wasEditing ? 'updated' : 'created'}`); loadSection();
+    setShowForm(false); setForm({}); const wasEditing = !!editingRow; await audit(wasEditing ? 'update' : 'create', section, editingRow?.id, payload); setEditingRow(null); setProductImages([]); setImagePreviews([]); setPrimaryNewImageIndex(null); setExistingProductImages([]); notify(`${titleCase(section)} ${wasEditing ? 'updated' : 'created'}`); loadSection();
   };
   const updateRow = async (table: string, id: string, patch: any) => {
-    if (isManager && table === 'orders') {
-      const { error: updateError } = await supabase.rpc('manager_update_order_status', { _order_id: id, _status: patch.status });
-      if (updateError) setError(updateError.message); else { await audit('update_status', table, id, { status: patch.status }); notify('Order status updated'); loadSection(); }
-      return;
-    }
     const { error: updateError } = await supabase.from(table).update(patch).eq('id', id);
     if (updateError) setError(updateError.message); else { await audit('update', table, id, patch); notify('Changes saved'); loadSection(); }
   };
   const removeRow = async (table: string, id: string) => {
-    if (isManager && ['orders','coupons','tax_settings','shipping_settings','transactions','order_items'].includes(table)) { setError('Your manager role cannot perform this financial or restricted action.'); setDeleteTarget(null); return; }
     const { error: deleteError } = await supabase.from(table).delete().eq('id', id);
     if (deleteError) setError(deleteError.message); else { await audit('delete', table, id); notify('Item deleted'); loadSection(); }
     setDeleteTarget(null);
   };
+  const getProductImageStoragePath = (imageUrl: string) => {
+    try {
+      const pathname = new URL(imageUrl).pathname;
+      const marker = '/product-images/';
+      const markerIndex = pathname.indexOf(marker);
+      return markerIndex >= 0 ? decodeURIComponent(pathname.slice(markerIndex + marker.length)) : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const setProductPrimaryImage = async (image: { id?: string; image_url: string; is_primary?: boolean | null }) => {
+    if (!image.id || !editingRow?.id) return;
+    setImageActionBusy(image.id); setError('');
+    const { error: clearError } = await supabase.from('product_images').update({ is_primary: false }).eq('product_id', editingRow.id);
+    if (clearError) { setError(`Could not update the primary image: ${clearError.message}`); setImageActionBusy(null); return; }
+    const { error: primaryError } = await supabase.from('product_images').update({ is_primary: true }).eq('id', image.id).eq('product_id', editingRow.id);
+    if (primaryError) {
+      const previousPrimary = existingProductImages.find(item => item.is_primary && item.id);
+      if (previousPrimary?.id) {
+        await supabase.from('product_images').update({ is_primary: true }).eq('id', previousPrimary.id);
+      }
+      setError(`Could not set the selected primary image: ${primaryError.message}`);
+      setImageActionBusy(null);
+      return;
+    }
+    setExistingProductImages(current => current.map(item => ({ ...item, is_primary: item.id === image.id })));
+    setPrimaryNewImageIndex(null);
+    setImageActionBusy(null);
+    notify('Primary product image updated');
+  };
+
+  const deleteProductImage = async (image: { id?: string; image_url: string; is_primary?: boolean | null }) => {
+    if (!image.id || !editingRow?.id) return;
+    const confirmed = window.confirm('Delete this product image permanently?');
+    if (!confirmed) return;
+    setImageActionBusy(image.id); setError('');
+    const storagePath = getProductImageStoragePath(image.image_url);
+    if (storagePath) {
+      const { error: storageError } = await supabase.storage.from('product-images').remove([storagePath]);
+      if (storageError) {
+        setError(`Could not delete the image file: ${storageError.message}`);
+        setImageActionBusy(null);
+        return;
+      }
+    }
+    const { error: recordError } = await supabase.from('product_images').delete().eq('id', image.id).eq('product_id', editingRow.id);
+    if (recordError) {
+      setError(`The storage file was removed, but its product image record could not be deleted: ${recordError.message}`);
+      setImageActionBusy(null);
+      return;
+    }
+    const remaining = existingProductImages.filter(item => item.id !== image.id);
+    setExistingProductImages(remaining);
+    if (image.is_primary && remaining.length) {
+      await setProductPrimaryImage(remaining[0]);
+    } else {
+      setImageActionBusy(null);
+      notify('Product image deleted');
+    }
+  };
+
   const openEditProduct = async (row: any) => {
     setEditingRow(row);
     setForm({
@@ -339,12 +413,13 @@ setCategoryCollectionMap(current => ({
     });
     setProductImages([]);
     setImagePreviews([]);
+    setPrimaryNewImageIndex(null);
     setExistingProductImages([]);
     setShowForm(true);
 
     const { data, error: imageError } = await supabase
       .from('product_images')
-      .select('image_url,alt_text,is_primary,display_order')
+      .select('id,image_url,alt_text,is_primary,display_order')
       .eq('product_id', row.id)
       .order('is_primary', { ascending: false })
       .order('display_order', { ascending: true });
@@ -367,7 +442,7 @@ setCategoryCollectionMap(current => ({
   </form></div>;
   if (!allowed) return <div className="min-h-screen bg-[#FDF3DC] grid place-items-center p-6"><div className="max-w-md bg-[#FFFAEF] border border-[#DFCCA6] p-8 text-center"><ShieldCheck className="mx-auto text-[#B5832C] mb-4" size={38}/><h1 className="font-editorial text-2xl text-[#4A0D1B]">Admin access required</h1><p className="text-sm text-[#806B61] my-4">{authError || 'Your account is not assigned an administrator role.'}</p><button onClick={signOut} className="bg-[#4A0D1B] text-[#FDF3DC] px-5 py-3 text-xs uppercase tracking-widest">Sign out</button></div></div>;
 
-  const visibleNav = isManager ? nav.filter(item => !['overview','coupons','settings'].includes(item.id)) : nav;
+  const visibleNav = isManager ? nav.filter(item => item.id !== 'overview') : nav;
   const heading = visibleNav.find(n => n.id === section)?.label || 'Products';
   const statCards = [
     ['Gross sales', money(stats.revenue), CreditCard], ['Orders', stats.orders, ShoppingBag],
@@ -375,7 +450,7 @@ setCategoryCollectionMap(current => ({
     ['Orders to fulfil', stats.pending, Activity], ['Customer enquiries', stats.enquiries, Mail],
   ] as const;
   const columns: Record<string, string[]> = {
-    products: isManager ? ['name','sku','stock_quantity','status'] : ['name','sku','base_price','stock_quantity','status'], categories: ['name','slug','collections','is_active'],
+    products: ['name','sku','base_price','stock_quantity','status'], categories: ['name','slug','collections','is_active'],
     collections: ['name','slug','is_featured','is_active'], orders: ['order_number','status','total_amount','payment_status','created_at'],
     customers: ['full_name','email','phone','created_at'], contacts: ['full_name','email','topic','phone','status','created_at'],
     campaigns: ['title','position','is_active','display_order'], reviews: ['products','rating','title','is_approved','created_at'],
@@ -393,8 +468,8 @@ setCategoryCollectionMap(current => ({
     if (value && typeof value === 'object') return JSON.stringify(value).slice(0, 80);
     return value ?? '—';
   };
-  const canCreate = ['products','categories','collections','coupons','campaigns'].includes(section) && !(isManager && ['products','coupons'].includes(section));
-  const visibleCreateFields = section === 'products' ? (createLabels.products || []).filter(key => !['purity','weight','weight_unit', ...(isManager ? ['base_price','sale_price'] : [])].includes(key)) : (createLabels[section] || []);
+  const canCreate = ['products','categories','collections','coupons','campaigns'].includes(section);
+  const visibleCreateFields = section === 'products' ? (createLabels.products || []).filter(key => !['purity','weight','weight_unit'].includes(key)) : (createLabels[section] || []);
   return <div className="min-h-screen bg-[#F8F0DF] text-[#241214]">
     {mobileNav && <button aria-label="Close menu" onClick={()=>setMobileNav(false)} className="fixed inset-0 bg-black/40 z-40 lg:hidden"/>}
     <aside className={`fixed z-50 inset-y-0 left-0 flex flex-col bg-[#2F0710] text-[#FDF3DC] border-r border-[#6C3C35] transition-all ${mobileNav?'translate-x-0':'-translate-x-full'} lg:translate-x-0 ${collapsed?'lg:w-[76px]':'lg:w-[260px]'} w-[260px]`}>
@@ -414,10 +489,10 @@ setCategoryCollectionMap(current => ({
           <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">{statCards.map(([label,value,Icon])=><div key={label} className="bg-[#FFFAEF] border border-[#DFCCA6] p-5"><div className="flex justify-between items-center"><span className="text-[10px] uppercase tracking-[.16em] text-[#806B61]">{label}</span><span className="p-2 bg-[#F7E8C6] text-[#8B5D20]"><Icon size={17}/></span></div><div className="font-editorial text-3xl text-[#4A0D1B] mt-4">{value}</div><div className="h-px bg-gradient-to-r from-[#B5832C] to-transparent mt-5"/></div>)}</div>
           <div className="bg-[#FFFAEF] border border-[#DFCCA6]"><div className="p-5 border-b border-[#DFCCA6] flex justify-between"><div><h3 className="font-editorial text-xl text-[#4A0D1B]">Recent orders</h3><p className="text-xs text-[#806B61] mt-1">Latest customer purchases</p></div><button onClick={()=>setSection('orders')} className="text-[10px] uppercase tracking-widest text-[#8B5D20]">View all →</button></div>
           <div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead className="bg-[#F7E8C6]/60 text-[#806B61] uppercase tracking-wider"><tr>{['Order','Status','Total',''].map(x=><th key={x} className="p-4 font-medium">{x}</th>)}</tr></thead><tbody>{rows.map(r=><tr key={r.id} className="border-t border-[#EFE2C9]"><td className="p-4 font-medium text-[#4A0D1B]">{r.order_number}</td><td className="p-4">{titleCase(r.status||'')}</td><td className="p-4">{money(r.total_amount)}</td><td className="p-4 text-right">{date(r.created_at)}</td></tr>)}{!rows.length&&<tr><td colSpan={4} className="p-8 text-center text-[#806B61]">No orders have been placed yet.</td></tr>}</tbody></table></div></div>
-        </div>:section==='settings' && !isManager?<SettingsPanel notify={notify}/>:<div className="space-y-5">
-          <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-[10px] uppercase tracking-[.22em] text-[#9B783D] mb-2">STORE MANAGEMENT</p><h2 className="font-editorial text-3xl text-[#4A0D1B]">{heading}</h2><p className="text-sm text-[#806B61] mt-1">Manage your {heading.toLowerCase()} in one place.</p></div><div className="flex gap-2">{canCreate&&<button onClick={()=>{setForm(section==='products'?{status:'active',is_featured:false,is_bestseller:false,is_new_arrival:false,stateTag:'',availableSizesInput:'',colorwaysInput:''}:section==='categories'?{collection_ids:[]}: {});setProductImages([]);setImagePreviews([]);setExistingProductImages([]);setShowForm(true)}} className="bg-[#4A0D1B] text-[#FDF3DC] px-4 py-3 text-[10px] uppercase tracking-widest flex items-center gap-2"><Plus size={15}/> Add {section==='campaigns'?'campaign':section.slice(0,-1)}</button>}</div></div>
+        </div>:section==='settings'?<SettingsPanel notify={notify}/>:<div className="space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-[10px] uppercase tracking-[.22em] text-[#9B783D] mb-2">STORE MANAGEMENT</p><h2 className="font-editorial text-3xl text-[#4A0D1B]">{heading}</h2><p className="text-sm text-[#806B61] mt-1">Manage your {heading.toLowerCase()} in one place.</p></div><div className="flex gap-2">{canCreate&&<button onClick={()=>{setForm(section==='products'?{status:'active',is_featured:false,is_bestseller:false,is_new_arrival:false,stateTag:'',availableSizesInput:'',colorwaysInput:''}:section==='categories'?{collection_ids:[]}: {});setProductImages([]);setImagePreviews([]);setPrimaryNewImageIndex(null);setExistingProductImages([]);setShowForm(true)}} className="bg-[#4A0D1B] text-[#FDF3DC] px-4 py-3 text-[10px] uppercase tracking-widest flex items-center gap-2"><Plus size={15}/> Add {section==='campaigns'?'campaign':section.slice(0,-1)}</button>}</div></div>
           <div className="bg-[#FFFAEF] border border-[#DFCCA6] flex items-center px-4 gap-3"><Search size={16} className="text-[#9B783D]"/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder={`Search ${heading.toLowerCase()}…`} className="w-full py-3 bg-transparent outline-none text-sm placeholder:text-[#A99883]"/></div>
-          {showForm&&<div className="fixed inset-0 z-[80] bg-black/55 flex items-center justify-center p-3 sm:p-6"><div className="w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-[#FFFAEF] border border-[#B5832C] p-5 sm:p-7 shadow-2xl"><div className="flex justify-between mb-4"><h3 className="font-editorial text-xl text-[#4A0D1B]">{editingRow ? 'Edit' : 'Create'} {section==='campaigns'?'campaign':section.slice(0,-1)}</h3><button type="button" onClick={()=>{setShowForm(false);setEditingRow(null);}}><X size={18}/></button></div><form onSubmit={createRow} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{section==='products'&&<label className="text-[10px] uppercase tracking-wider text-[#806B61]">State Tag <span className="text-red-700">*</span><select required value={form.stateTag??''} onChange={e=>setForm((p:any)=>({...p,stateTag:e.target.value}))} className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"><option value="">Select state / union territory</option>{['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'].map(state=><option key={state} value={state}>{state}</option>)}</select></label>}{section==='products'&&<><label className="text-[10px] uppercase tracking-wider text-[#806B61]">Available Sizes <span className="text-red-700">*</span><textarea required rows={2} value={form.availableSizesInput??''} onChange={e=>setForm((p:any)=>({...p,availableSizesInput:e.target.value}))} placeholder="Example: Free Size, S, M, L, XL" className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"/></label><label className="text-[10px] uppercase tracking-wider text-[#806B61]">Available Colors <span className="text-red-700">*</span><textarea required rows={3} value={form.colorwaysInput??''} onChange={e=>setForm((p:any)=>({...p,colorwaysInput:e.target.value}))} placeholder={"One per line: Color Name:#HEX\nExample: Maroon:#800000"} className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"/><span className="block mt-1 text-[10px] normal-case tracking-normal text-[#9B783D]">Enter each color as Name:#HEX. Example: Red:#B91C1C</span></label></>}{visibleCreateFields.map(key=><label key={key} className="text-[10px] uppercase tracking-wider text-[#806B61]">{key==='category_id'?'Category':key==='collection_id'?'Collection':key==='is_featured'?'Is Featured':key==='is_bestseller'?'Is Bestseller':key==='is_new_arrival'?'Is New Arrival':titleCase(key)}{key==='category_id'||key==='collection_id'?<select value={form[key]??''} onChange={e=>setForm((p:any)=>({...p,[key]:e.target.value||null}))} className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"><option value="">Select {key==='category_id'?'category':'collection'}</option>{(key==='category_id'?(form.collection_id?productCategories.filter(item=>(categoryCollectionMap[item.id]||[]).includes(form.collection_id)):productCategories):productCollections).map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select>:['is_featured','is_bestseller','is_new_arrival'].includes(key)?<select value={String(form[key] ?? false)} onChange={e=>setForm((p:any)=>({...p,[key]:e.target.value==='true'}))} className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"><option value="true">True</option><option value="false">False</option></select>:key==='status'&&section==='products'?<select value={form.status||'active'} onChange={e=>setForm((p:any)=>({...p,status:e.target.value}))} className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"><option value="active">Active</option><option value="inactive">Deactivated</option><option value="out_of_stock">Out of stock</option></select>:<input required={['name','slug','base_price','code','title','image_url','discount_type','discount_value'].includes(key)} type={['base_price','sale_price','stock_quantity','display_order','discount_value','min_order_amount','usage_limit'].includes(key)?'number':key==='expires_at'?'datetime-local':'text'} step="any" value={form[key]??''} onChange={e=>setForm((p:any)=>({...p,[key]:e.target.value}))} className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"/>}</label>)}{section==='categories'&&<div className="sm:col-span-2 lg:col-span-3 border border-[#DFCCA6] bg-white/70 p-4"><div className="text-[10px] uppercase tracking-wider text-[#806B61] mb-3">Collections for this category</div><p className="text-xs text-[#806B61] mb-3">Select one or more collections. Categories can belong to multiple collections.</p>{productCollections.length?<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">{productCollections.map(collection=><label key={collection.id} className="flex items-center gap-2 border border-[#E7D9BE] px-3 py-2 text-xs text-[#4A0D1B]"><input type="checkbox" checked={(form.collection_ids||[]).includes(collection.id)} onChange={e=>setForm((current:any)=>({...current,collection_ids:e.target.checked?[...(current.collection_ids||[]),collection.id]:(current.collection_ids||[]).filter((id:string)=>id!==collection.id)}))}/>{collection.name}</label>)}</div>:<p className="text-xs text-amber-700">No collections found. Create a collection first.</p>}</div>}{section==='products'&&<div className="sm:col-span-2 lg:col-span-3 border border-dashed border-[#B5832C] bg-[#FDF3DC]/50 p-4"><label className="flex cursor-pointer flex-col items-center justify-center gap-2 text-center py-4"><Image size={28} className="text-[#8B5D20]"/><span className="text-xs font-semibold uppercase tracking-widest text-[#4A0D1B]">Upload product images</span><span className="text-xs normal-case tracking-normal text-[#806B61]">Select multiple JPG, PNG or WEBP images. First image becomes the primary image.</span><input type="file" accept="image/jpeg,image/png,image/webp" multiple className="mt-2 block max-w-full text-xs" onChange={e=>{const files=Array.from(e.target.files||[]).filter(f=>f.type.startsWith('image/'));setProductImages(files);setImagePreviews(files.map(f=>URL.createObjectURL(f)));}}/></label>{existingProductImages.length>0&&<div className="mt-4"><p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-[#806B61]">Previously uploaded images</p><div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">{existingProductImages.map((image,i)=><div key={image.id||image.image_url} className="border border-[#DFCCA6] bg-white p-1"><img src={image.image_url} alt={image.alt_text||`Existing product image ${i+1}`} className="w-full aspect-square object-cover"/><span className="block px-1 py-2 text-[9px] uppercase tracking-wider text-[#806B61]">{image.is_primary?'Primary image':`Gallery image ${i+1}`}</span></div>)}</div></div>}{imagePreviews.length>0&&<div className="mt-4 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">{imagePreviews.map((src,i)=><div key={src} className="relative border border-[#DFCCA6] bg-white p-1"><img src={src} alt={`Product preview ${i+1}`} className="w-full aspect-square object-cover"/><span className="block px-1 py-2 text-[9px] uppercase tracking-wider text-[#806B61]">{i===0?'Primary image':`Gallery image ${i}`}</span><button type="button" onClick={()=>{setProductImages(old=>old.filter((_,j)=>j!==i));setImagePreviews(old=>old.filter((_,j)=>j!==i));}} className="absolute right-2 top-2 bg-white/90 p-1 text-red-700" aria-label="Remove image"><X size={14}/></button></div>)}</div>}</div>}<div className="sm:col-span-2 lg:col-span-3 flex justify-end"><button disabled={saving} className="bg-[#4A0D1B] text-[#FDF3DC] px-6 py-3 text-[10px] uppercase tracking-widest">{saving?'Saving…':editingRow?'Save changes':'Save'}</button></div></form></div></div>}
+          {showForm&&<div className="fixed inset-0 z-[80] bg-black/55 flex items-center justify-center p-3 sm:p-6"><div className="w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-[#FFFAEF] border border-[#B5832C] p-5 sm:p-7 shadow-2xl"><div className="flex justify-between mb-4"><h3 className="font-editorial text-xl text-[#4A0D1B]">{editingRow ? 'Edit' : 'Create'} {section==='campaigns'?'campaign':section.slice(0,-1)}</h3><button type="button" onClick={()=>{setShowForm(false);setEditingRow(null);}}><X size={18}/></button></div><form onSubmit={createRow} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{section==='products'&&<label className="text-[10px] uppercase tracking-wider text-[#806B61]">State Tag <span className="normal-case tracking-normal text-[#9B783D]">(Optional)</span><select value={form.stateTag??''} onChange={e=>setForm((p:any)=>({...p,stateTag:e.target.value}))} className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"><option value="">Select state / union territory</option>{['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'].map(state=><option key={state} value={state}>{state}</option>)}</select></label>}{section==='products'&&<><label className="text-[10px] uppercase tracking-wider text-[#806B61]">Available Sizes <span className="text-red-700">*</span><textarea required rows={2} value={form.availableSizesInput??''} onChange={e=>setForm((p:any)=>({...p,availableSizesInput:e.target.value}))} placeholder="Example: Free Size, S, M, L, XL" className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"/></label><label className="text-[10px] uppercase tracking-wider text-[#806B61]">Available Colors <span className="text-red-700">*</span><textarea required rows={3} value={form.colorwaysInput??''} onChange={e=>setForm((p:any)=>({...p,colorwaysInput:e.target.value}))} placeholder={"One per line: Color Name:#HEX\nExample: Maroon:#800000"} className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"/><span className="block mt-1 text-[10px] normal-case tracking-normal text-[#9B783D]">Enter each color as Name:#HEX. Example: Red:#B91C1C</span></label></>}{visibleCreateFields.map(key=><label key={key} className="text-[10px] uppercase tracking-wider text-[#806B61]">{key==='category_id'?'Category':key==='collection_id'?'Collection':key==='is_featured'?'Is Featured':key==='is_bestseller'?'Is Bestseller':key==='is_new_arrival'?'Is New Arrival':titleCase(key)}{key==='category_id'||key==='collection_id'?<select value={form[key]??''} onChange={e=>setForm((p:any)=>({...p,[key]:e.target.value||null}))} className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"><option value="">Select {key==='category_id'?'category':'collection'}</option>{(key==='category_id'?(form.collection_id?productCategories.filter(item=>(categoryCollectionMap[item.id]||[]).includes(form.collection_id)):productCategories):productCollections).map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select>:['is_featured','is_bestseller','is_new_arrival'].includes(key)?<select value={String(form[key] ?? false)} onChange={e=>setForm((p:any)=>({...p,[key]:e.target.value==='true'}))} className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"><option value="true">True</option><option value="false">False</option></select>:key==='status'&&section==='products'?<select value={form.status||'active'} onChange={e=>setForm((p:any)=>({...p,status:e.target.value}))} className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"><option value="active">Active</option><option value="inactive">Deactivated</option><option value="out_of_stock">Out of stock</option></select>:<input required={['name','slug','base_price','code','title','image_url','discount_type','discount_value'].includes(key)} type={['base_price','sale_price','stock_quantity','display_order','discount_value','min_order_amount','usage_limit'].includes(key)?'number':key==='expires_at'?'datetime-local':'text'} step="any" value={form[key]??''} onChange={e=>setForm((p:any)=>({...p,[key]:e.target.value}))} className="block w-full mt-2 border border-[#DFCCA6] bg-white px-3 py-2.5 text-sm normal-case tracking-normal"/>}</label>)}{section==='categories'&&<div className="sm:col-span-2 lg:col-span-3 border border-[#DFCCA6] bg-white/70 p-4"><div className="text-[10px] uppercase tracking-wider text-[#806B61] mb-3">Collections for this category</div><p className="text-xs text-[#806B61] mb-3">Select one or more collections. Categories can belong to multiple collections.</p>{productCollections.length?<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">{productCollections.map(collection=><label key={collection.id} className="flex items-center gap-2 border border-[#E7D9BE] px-3 py-2 text-xs text-[#4A0D1B]"><input type="checkbox" checked={(form.collection_ids||[]).includes(collection.id)} onChange={e=>setForm((current:any)=>({...current,collection_ids:e.target.checked?[...(current.collection_ids||[]),collection.id]:(current.collection_ids||[]).filter((id:string)=>id!==collection.id)}))}/>{collection.name}</label>)}</div>:<p className="text-xs text-amber-700">No collections found. Create a collection first.</p>}</div>}{section==='products'&&<div className="sm:col-span-2 lg:col-span-3 border border-dashed border-[#B5832C] bg-[#FDF3DC]/50 p-4"><label className="flex cursor-pointer flex-col items-center justify-center gap-2 text-center py-4"><Image size={28} className="text-[#8B5D20]"/><span className="text-xs font-semibold uppercase tracking-widest text-[#4A0D1B]">Upload product images</span><span className="text-xs normal-case tracking-normal text-[#806B61]">Select multiple JPG, PNG or WEBP images. Choose which uploaded image should be primary.</span><input type="file" accept="image/jpeg,image/png,image/webp" multiple className="mt-2 block max-w-full text-xs" onChange={e=>{const files=Array.from(e.target.files||[]).filter(f=>f.type.startsWith('image/'));setProductImages(files);setImagePreviews(files.map(f=>URL.createObjectURL(f)));setPrimaryNewImageIndex(files.length ? (existingProductImages.length ? null : 0) : null);}}/></label>{existingProductImages.length>0&&<div className="mt-4"><p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-[#806B61]">Previously uploaded images</p><div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">{existingProductImages.map((image,i)=><div key={image.id||image.image_url} className="border border-[#DFCCA6] bg-white p-1"><img src={image.image_url} alt={image.alt_text||`Existing product image ${i+1}`} className="w-full aspect-square object-cover"/><span className="block px-1 py-2 text-[9px] uppercase tracking-wider text-[#806B61]">{image.is_primary?'Primary image':`Gallery image ${i+1}`}</span><button type="button" disabled={!image.id||imageActionBusy===image.id||!!image.is_primary} onClick={()=>void setProductPrimaryImage(image)} className="mb-1 w-full px-2 py-1 text-[9px] uppercase tracking-wider border border-[#DFCCA6] text-[#4A0D1B] disabled:opacity-50">{image.is_primary?'Primary selected':'Set as primary'}</button><button type="button" disabled={!image.id||imageActionBusy===image.id} onClick={()=>void deleteProductImage(image)} className="w-full px-2 py-1 text-[9px] uppercase tracking-wider border border-red-200 text-red-700 disabled:opacity-50">{imageActionBusy===image.id?'Please wait…':'Delete image'}</button></div>)}</div></div>}{imagePreviews.length>0&&<div className="mt-4 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">{imagePreviews.map((src,i)=><div key={src} className="relative border border-[#DFCCA6] bg-white p-1"><img src={src} alt={`Product preview ${i+1}`} className="w-full aspect-square object-cover"/><span className="block px-1 py-2 text-[9px] uppercase tracking-wider text-[#806B61]">{primaryNewImageIndex===i?'Primary image':`Gallery image ${i+1}`}</span><button type="button" onClick={()=>setPrimaryNewImageIndex(i)} className={`mb-2 w-full px-2 py-1 text-[9px] uppercase tracking-wider ${primaryNewImageIndex===i?'bg-[#4A0D1B] text-white':'border border-[#DFCCA6] text-[#4A0D1B]'}`}>{primaryNewImageIndex===i?'Primary selected':'Set as primary'}</button><button type="button" onClick={()=>{setProductImages(old=>old.filter((_,j)=>j!==i));setImagePreviews(old=>old.filter((_,j)=>j!==i));setPrimaryNewImageIndex(current=>current===i?null:current!==null&&current>i?current-1:current);}} className="absolute right-2 top-2 bg-white/90 p-1 text-red-700" aria-label="Remove image"><X size={14}/></button></div>)}</div>}</div>}<div className="sm:col-span-2 lg:col-span-3 flex justify-end"><button disabled={saving} className="bg-[#4A0D1B] text-[#FDF3DC] px-6 py-3 text-[10px] uppercase tracking-widest">{saving?'Saving…':editingRow?'Save changes':'Save'}</button></div></form></div></div>}
           <div className="bg-[#FFFAEF] border border-[#DFCCA6] overflow-hidden"><div className="overflow-x-auto"><table className="w-full text-left text-xs min-w-[680px]"><thead className="bg-[#F7E8C6]/70 text-[#806B61] uppercase tracking-wider"><tr>{(columns[section]||[]).map(k=><th key={k} className="p-4 font-medium">{titleCase(k==='products'?'Product':k)}</th>)}<th className="p-4 text-right font-medium">Actions</th></tr></thead><tbody>{loading?<tr><td colSpan={8} className="p-10 text-center text-[#806B61]">Loading records…</td></tr>:filtered.map(row=><tr key={row.id} className="border-t border-[#EFE2C9] hover:bg-[#FDF3DC]/60">{(columns[section]||[]).map(k=><td key={k} className="p-4 max-w-[240px] truncate">{k==='status'&&section==='orders'?<select value={row.status} onChange={e=>updateRow('orders',row.id,{status:e.target.value})} className="border border-[#DFCCA6] bg-white px-2 py-1">{(isManager ? [...new Set([row.status, 'confirmed','processing','shipped','delivered'])] : ['pending','confirmed','processing','shipped','delivered','cancelled','refunded']).map(s=><option key={s}>{s}</option>)}</select>:k==='status'&&section==='products'?<button onClick={()=>updateRow('products',row.id,{status:row.status==='active'?'inactive':'active'})} className={`px-3 py-1.5 text-[10px] uppercase tracking-wider border ${row.status==='active'?'bg-green-50 text-green-800 border-green-200':'bg-stone-100 text-stone-700 border-stone-300'}`}>{row.status==='active'?'Active':'Deactivated'}</button>:k==='is_approved'?<button onClick={()=>updateRow('reviews',row.id,{is_approved:!row.is_approved})} className={`px-2 py-1 ${row.is_approved?'bg-green-100 text-green-800':'bg-amber-100 text-amber-800'}`}>{row.is_approved?'Approved':'Pending'}</button>:k==='is_active'?<button onClick={()=>updateRow(tableFor[section as keyof typeof tableFor],row.id,{is_active:!row.is_active})} className={`px-2 py-1 ${row.is_active?'bg-green-100 text-green-800':'bg-stone-100 text-stone-600'}`}>{row.is_active?'Active':'Inactive'}</button>:labelFor(k,row)}</td>)}<td className="p-4 text-right"><div className="inline-flex gap-2">{section==='campaigns'&&<button onClick={()=>updateRow('banners',row.id,{is_active:!row.is_active})} className="p-2 border border-[#DFCCA6]"><Activity size={14}/></button>}{section==='contacts'&&<button onClick={()=>updateRow('contact_inquiries',row.id,{status:row.status==='resolved'?'new':'resolved'})} title="Toggle enquiry status" className="p-2 border border-[#DFCCA6] text-[#8B5D20]"><Check size={14}/></button>}{['products','categories','collections','coupons','campaigns'].includes(section)&&<button title="Edit" onClick={()=>{if(section==='categories'){void openEditCategory(row);return;}if(section==='products'){void openEditProduct(row);return;}setEditingRow(row);setForm({...row});setShowForm(true);}} className="p-2 border border-[#DFCCA6] text-[#8B5D20]"><Pencil size={14}/></button>}{['products','categories','collections','coupons','campaigns','reviews','contacts'].includes(section)&&<button onClick={()=>setDeleteTarget({table:tableFor[section as keyof typeof tableFor],id:row.id,label:row.name||row.title||row.code||'this item'})} title="Delete" className="p-2 border border-[#E7C9C5] text-red-700"><X size={14}/></button>}</div></td></tr>)}{!loading&&!filtered.length&&<tr><td colSpan={8} className="p-10 text-center text-[#806B61]">No matching records found.</td></tr>}</tbody></table></div></div>
         </div>}
       </main>
