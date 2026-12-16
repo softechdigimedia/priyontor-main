@@ -262,20 +262,22 @@ const FRAMED_SHOP_CATEGORIES: {
   },
 ];
 
+
 const STATE_WISE_IMAGES: Record<string, string> = {
-  'UTTAR PRADESH': '/public/assets/homepage/shop-by-state/benaras-up.webp',
-  'WEST BENGAL': '/public/assets/homepage/shop-by-state/west-bengal-jamdani.webp',
-  'JAMMU & KASHMIR': '/public/assets/homepage/shop-by-state/kashmir-aari.webp',
-  'BIHAR': '/public/assets/homepage/shop-by-state/bhagalpur-ghicha-tussar.webp',
-  'MANIPUR': '/public/assets/homepage/shop-by-state/moirang-phee-manipur.webp',
-  'TELANGANA': '/public/assets/homepage/shop-by-state/pochampally-ikat-telengana.webp',
-  'MADHYA PRADESH': '/public/assets/homepage/shop-by-state/madhya-pradesh-maheshwari.webp',
-  'GUJARAT': '/public/assets/homepage/shop-by-state/gujarat-ajrakh.webp',
-  'RAJASTHAN': '/public/assets/homepage/shop-by-state/rajasthan-bandhej.webp',
-  'LUCKNOW': '/public/assets/homepage/shop-by-state/lucknow-chkiankari.webp',
-  'ASSAM': '/public/assets/homepage/shop-by-state/muga-cotton-assam.webp',
-  'ANDHRA PRADESH': '/public/assets/homepage/shop-by-state/andhra-pradesh-mangalgiri.webp',
+  'UTTAR PRADESH': '/assets/homepage/shop-by-state/benaras-up.webp',
+  'WEST BENGAL': '/assets/homepage/shop-by-state/west-bengal-jamdani.webp',
+  'JAMMU & KASHMIR': '/assets/homepage/shop-by-state/kashmir-aari.webp',
+  'BIHAR': '/assets/homepage/shop-by-state/bhagalpur-ghicha-tussar.webp',
+  'MANIPUR': '/assets/homepage/shop-by-state/moirang-phee-manipur.webp',
+  'TELANGANA': '/assets/homepage/shop-by-state/pochampally-ikat-telengana.webp',
+  'MADHYA PRADESH': '/assets/homepage/shop-by-state/madhya-pradesh-maheshwari.webp',
+  'GUJARAT': '/assets/homepage/shop-by-state/gujarat-ajrakh.webp',
+  'RAJASTHAN': '/assets/homepage/shop-by-state/rajasthan-bandhej.webp',
+  'LUCKNOW': '/assets/homepage/shop-by-state/lucknow-chkiankari.webp',
+  'ASSAM': '/assets/homepage/shop-by-state/muga-cotton-assam.webp',
+  'ANDHRA PRADESH': '/assets/homepage/shop-by-state/andhra-pradesh-mangalgiri.webp',
 };
+
 
 const ARCHWAY_SHOWCASE: {
   title: string;

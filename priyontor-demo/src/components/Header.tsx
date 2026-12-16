@@ -40,6 +40,7 @@ const WOMEN_CATEGORIES = [
   { label: 'SAREES', value: 'sarees' },
   { label: 'CO-ORD SETS', value: 'co-ord-sets' },
   { label: 'KURTA SETS', value: 'kurta-sets' },
+  { label: 'Blouse Studio', value: 'blouse-studio' },
 ];
 
 export const Header: React.FC<HeaderProps> = ({
@@ -167,7 +168,7 @@ export const Header: React.FC<HeaderProps> = ({
 <div className="relative bg-[#4A0D1B] text-[#FDF3DC] px-3 sm:px-4 py-2.5 border-b border-[#B5832C]/60">
 
   {/* SOCIAL ICONS — LEFT SIDE */}
-  <div className="absolute left-3 sm:left-20 top-1/2 -translate-y-1/2 flex items-center gap-2 sm:gap-3 z-10">
+  <div className="absolute left-3 sm:left-19 top-1/2 -translate-y-1/2 flex items-center gap-2 sm:gap-3 z-10">
     <a
       href="https://www.facebook.com/priyontor"
       target="_blank"
@@ -175,7 +176,7 @@ export const Header: React.FC<HeaderProps> = ({
       aria-label="Facebook"
       className="text-[#FDF3DC] hover:text-[#B5832C] transition-colors"
     >
-      <Facebook size={15} strokeWidth={1.8} />
+      <Facebook size={26} strokeWidth={1.8} />
     </a>
 
     <a
@@ -185,7 +186,7 @@ export const Header: React.FC<HeaderProps> = ({
       aria-label="Instagram"
       className="text-[#FDF3DC] hover:text-[#B5832C] transition-colors"
     >
-      <Instagram size={15} strokeWidth={1.8} />
+      <Instagram size={26} strokeWidth={1.8} />
     </a>
   </div>
 
@@ -269,7 +270,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* DESKTOP PRIMARY NAVIGATION */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex flex-1 min-w-0 items-center justify-center gap-1 xl:gap-3  ml-38"
+            className="hidden lg:flex flex-1 min-w-0 items-center justify-center gap-1 xl:gap-3 ml-42"
           >
             {navItems.map((item) => (
               <button
@@ -577,20 +578,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </span>
               </button>
 
-              {/* BLOUSE - BLOUSE STUDIO */}
-              <button
-                type="button"
-                onClick={() => navigateToWardrobe('blouses')}
-                className={wardrobeButtonClass}
-              >
-                <span className="text-[11px] text-white font-bold tracking-[0.18em]">
-                  BLOUSE
-                </span>
 
-                <span className="text-[9px] tracking-[0.16em] text-[#8B682D]">
-                  BLOUSE STUDIO
-                </span>
-              </button>
 
             </div>
           </nav>
