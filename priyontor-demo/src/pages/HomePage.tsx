@@ -196,13 +196,15 @@ const HERO_IMAGE_SLIDES = [
   }
 ];
 
+
 const OCCASION_IMAGES = {
-  FESTIVE: '/public/assets/homepage/SHOP BY OCCASSION/IMG_6996.webp',
-  WEDDING: '/public/assets/homepage/SHOP BY OCCASSION/SRI03150.webp',
-  PARTY: '/public/assets/homepage/SHOP BY OCCASSION/IMG_9781.webp',
-  'DAILY WEAR': '/public/assets/homepage/SHOP BY OCCASSION/IMG_2535.webp',
-  'SPECIAL OCCASIONS': '/public/assets/homepage/SHOP BY OCCASSION/IMG_2489.webp',
+  FESTIVE: '/assets/homepage/SHOP BY OCCASSION/IMG_6996.webp',
+  WEDDING: '/assets/homepage/SHOP BY OCCASSION/SRI03150.webp',
+  PARTY: '/assets/homepage/SHOP BY OCCASSION/IMG_9781.webp',
+  'DAILY WEAR': '/assets/homepage/SHOP BY OCCASSION/IMG_2535.webp',
+  'SPECIAL OCCASIONS': '/assets/homepage/SHOP BY OCCASSION/IMG_2489.webp',
 };
+
 
 const FRAMED_SHOP_CATEGORIES: {
   id: string;
