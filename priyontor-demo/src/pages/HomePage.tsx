@@ -132,7 +132,7 @@ const HERO_IMAGE_SLIDES = [
     description: "Rooted in centuries of royal craftsmanship, Banarasi sarees are celebrated for their luxurious silk, intricate zari work and elaborate brocade patterns. Inspired by Mughal artistry, every weave reflects the grandeur and timeless elegance of India's textile heritage."
   },
   {
-    src: '/assets/homepage/hero-banner-slides/Elegant Saree by the City Lights.webp',
+    src: '/assets/homepage/hero-banner-slides/Elegant Saree Portrait in a Modern Room.webp',
     alt: 'Ghicha Tussar silk saree from Bhagalpur',
     location: 'BHAGALPUR, BIHAR',
     title: 'The Natural Beauty of Ghicha Tussar',
@@ -155,30 +155,30 @@ const HERO_IMAGE_SLIDES = [
   {
     src: '/assets/homepage/hero-banner-slides/Elegant Red Saree Studio Portrait.webp',
     alt: 'Chanderi silk cotton saree from Madhya Pradesh',
-    location: 'CHANDERI, MADHYA PRADESH',
+    location: 'CHANDERI SAREE, MADHYA PRADESH',
     title: 'The Grace of Lightweight Luxury',
     description: 'Known for its sheer texture, delicate motifs and understated lustre, Chanderi weaving represents the refined elegance of Madhya Pradesh. Its exquisite blend of silk and cotton creates an exceptionally lightweight fabric that embodies effortless sophistication.'
   },
    {
     src: '/assets/homepage/hero-banner-slides/Elegant Saree by the City Lights.webp',
     alt: 'Chanderi silk cotton saree from Madhya Pradesh',
-  location: 'MAHESHWARI, MADHYA PRADESH',
+    location: 'MAHESHWARI, MADHYA PRADESH',
     title: 'A Legacy Woven Along the Narmada',
     description: 'Inspired by the vision of Queen Ahilyabai Holkar, Maheshwari sarees are distinguished by their elegant borders, fine stripes and reversible designs. Woven with a beautiful interplay of silk and cotton, they preserve a royal legacy of artistry and grace.'
   },
   {
     src: '/assets/homepage/hero-banner-slides/kzvpsmu5mowu1co2godi.webp',
     alt: 'Jamdani and Kantha textile traditions of Bengal',
-    location: 'KANTHA & JAMDA​NI, WEST BENGAL',
-    title: 'The Heritage of Jamdani & Kantha',
-    description: "Celebrating Bengal's rich textile heritage, Jamdani is renowned for its delicate motifs intricately woven into fine fabric, while Kantha showcases the artistry of hand embroidery through layers of fine running stitches. Together, these crafts embody Bengal's timeless tradition of storytelling through textiles."
+    location: 'KANTHA STITCH, WEST BENGAL',
+    title: 'The Heritage of Kantha Stitch',
+    description: "Celebrating Bengal's rich textile heritage, Kantha is renowned for its delicate motifs intricately woven into fine fabric, while Kantha showcases the artistry of hand embroidery through layers of fine running stitches. Together, these crafts embody Bengal's timeless tradition of storytelling through textiles."
   },
   {
     src: '/assets/homepage/hero-banner-slides/img-1505.webp',
     alt: 'Kani weaving and Aari embroidery from Kashmir',
-    location: 'KANI & AARI WEAVING, KASHMIR',
-    title: 'The Exquisite Craftsmanship of Kani & Ari',
-    description: "Inspired by Kashmir's celebrated textile traditions, Kani and Ari showcase two distinctive forms of craftsmanship. While Kani is renowned for intricate patterns woven using small wooden bobbins, Ari is distinguished by elaborate hook-needle embroidery."
+    location: 'KANI WORK, KASHMIR',
+    title: 'The Exquisite Craftsmanship of Kani Work',
+    description: "Inspired by Kashmir's celebrated textile traditions, Kani Work showcase two distinctive forms of craftsmanship. While Kani is renowned for intricate patterns woven using small wooden bobbins."
   },
   {
     src: '/assets/homepage/hero-banner-slides/img-9978.webp',
@@ -259,7 +259,7 @@ const FRAMED_SHOP_CATEGORIES: {
     label: "WINTER ETHNIC WEAR",
     sub: '',
     artworkId: '',
-    image: '/assets/homepage/shop-by-category/',
+    image: '/assets/homepage/shop-by-category/IMG_4459.webp',
     category: 'winter-wear',
   },
 ];
