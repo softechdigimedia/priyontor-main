@@ -26,6 +26,60 @@ import { BenarasGhatMotif, LotusMotif } from '../components/HeritageMotifs';
 import { loadStorefrontProducts } from '../data/storefrontProducts';
 import type { StorefrontProduct } from '../data/storefrontProducts';
 
+const FABRIC_MATERIAL_GROUPS: { region: string; items: string[] }[] = [
+  {
+    region: 'UP, BANARAS',
+    items: [
+      'Pure Katan Silk',
+      'Mashru Silk — Varanasi Ghat ',
+      'Pure Raw Mango Silk — Deer ',
+      'Pure Raw Mango Silk — Nandi',
+      'Kora Organza',
+      'Khadi Tissue Georgette',
+      'Khadi Georgette',
+      'Semi Raw Mango',
+      'Mashru Silk Zardozi ',
+    ],
+  },
+  {
+    region: 'WEST BENGAL',
+    items: [
+      'Muslin Dhakai', 'Tussar Silk', 'Cotton Silk', 'Mul Cotton', 'Linen Cotton',
+      'Pure Cotton Handloom', 'Tissue Silk',
+      'Kantha Stitch ',
+      'Kantha Stitch — Bangalore Silk',
+      'Viscose Linen', 'Dhaniakhali',
+    ],
+  },
+  { region: 'BIHAR', items: ['Bhagalpuri Ghicha Tussar'] },
+  { region: 'MANIPUR', items: ['Cottton Moiranphee Saree'] },
+  { region: 'TELANGANA', items: ['Pochampally Ikat'] },
+  { region: 'MADHYA PRADESH', items: ['Chanderi', 'Maheshwari Silk'] },
+  {
+    region: 'JAMMU & KASHMIR',
+    items: [
+      'Kashmiri Kani Silk Saree',
+      'Kashmiri Aari Embroidered Georgette Saree',
+    ],
+  },
+  { region: 'GUJARAT', items: ['Ajrakh Modal Silk Saree'] },
+  { region: 'RAJASTHAN', items: ['Bandhej Gajji Silk Saree'] },
+  { region: 'LUCKNOW', items: ['Chikankari Georgette Saree'] },
+  {
+    region: 'ASSAM',
+    items: [
+      'Muga Cotton Saree',
+    ],
+  },
+  { region: 'ANDHRA PRADESH', items: ['Semi-Tussar Mangalgiri'] },
+];
+
+const searchableProductText = (product: StorefrontProduct): string =>
+  Object.values(product as unknown as Record<string, unknown>)
+    .flatMap((value) => typeof value === 'string' ? [value] : Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : [])
+    .join(' ')
+    .toLocaleLowerCase();
+
 interface CollectionsPageProps {
   currency: CurrencyCode;
   filters: FilterState;
@@ -65,17 +119,35 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
   }, []);
   const [gridCols, setGridCols] = useState<3 | 2>(3);
   const [openAccordions, setOpenAccordions] = useState<Record<string, boolean>>({
+    category: true,
     region: true,
     weave: true,
     fiber: true,
   });
 
+  // Keep the requested 12 State & Region entries visible, including Lucknow
+  // as its own craft region label as supplied for this catalogue.
   const regionOptions = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const p of storefrontProducts) {
-      counts.set(p.regionLabel, (counts.get(p.regionLabel) ?? 0) + 1);
-    }
-    return Array.from(counts.entries()).map(([label, count]) => ({ label, count }));
+    const requestedRegions = [
+      'UP, BANARAS',
+      'WEST BENGAL',
+      'BIHAR',
+      'MANIPUR',
+      'TELANGANA',
+      'MADHYA PRADESH',
+      'JAMMU & KASHMIR',
+      'GUJARAT',
+      'RAJASTHAN',
+      'LUCKNOW',
+      'ASSAM',
+      'ANDHRA PRADESH',
+    ];
+    return requestedRegions.map((label) => ({
+      label,
+      count: storefrontProducts.filter((product) =>
+        (product.regionLabel ?? '').toLocaleLowerCase() === label.toLocaleLowerCase()
+      ).length,
+    }));
   }, [storefrontProducts]);
 
   const weaveOptions = useMemo(() => {
@@ -86,25 +158,17 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
     return Array.from(counts.entries()).map(([label, count]) => ({ label, count }));
   }, [storefrontProducts]);
 
-  const fiberOptions = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const p of storefrontProducts) {
-      counts.set(p.fiberTag, (counts.get(p.fiberTag) ?? 0) + 1);
-    }
-    const labels: Record<string, string> = {
-      SILK: 'Pure Silk & Zari',
-      COTTON: 'Handloom Breathable Cotton',
-      TUSSAR: 'Bhagalpuri Ghicha Tussar',
-      MUGA: 'Golden Assam Muga Cotton',
-      KANI: 'Kashmiri Kani & Ari Blend',
-      GEORGETTE: 'Georgette & Bandhej',
-    };
-    return Array.from(counts.entries()).map(([tag, count]) => ({
-      tag,
-      label: labels[tag] ?? tag,
-      count,
-    }));
-  }, [storefrontProducts]);
+  const fiberOptions = useMemo(() => FABRIC_MATERIAL_GROUPS.map((group) => ({
+    ...group,
+    options: group.items.map((label) => {
+      const searchableLabel = label.split(' — ')[0].toLocaleLowerCase();
+      return {
+        tag: label,
+        label,
+        count: storefrontProducts.filter((product) => searchableProductText(product).includes(searchableLabel)).length,
+      };
+    }),
+  })), [storefrontProducts]);
 
   const toggleAccordion = (key: string) => {
     setOpenAccordions((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -147,7 +211,13 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
       if (filters.mapCategory && p.mapCategory !== filters.mapCategory) return false;
       if (filters.regions.length > 0 && !filters.regions.includes(p.regionLabel)) return false;
       if (filters.weaves.length > 0 && !filters.weaves.includes(p.weaveType)) return false;
-      if (filters.fibers.length > 0 && !filters.fibers.includes(p.fiberTag)) return false;
+      if (
+        filters.fibers.length > 0 &&
+        !filters.fibers.some((selected) =>
+          selected === p.fiberTag ||
+          searchableProductText(p).includes(selected.split(' — ')[0].toLocaleLowerCase())
+        )
+      ) return false;
       if (p.priceINR > filters.maxPriceINR) return false;
       if (filters.searchQuery.trim()) {
         const q = filters.searchQuery.toLowerCase();
@@ -305,6 +375,56 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
         </div>
       </div>
 
+      {/* Product Category Filter
+      <div className="border-b border-[#DFCCA6] pb-4">
+        <button
+          type="button"
+          aria-expanded={openAccordions.category}
+          onClick={() => toggleAccordion('category')}
+          className="w-full flex items-center justify-between py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#241214]"
+        >
+          <span>PRODUCT CATEGORY</span>
+          <ChevronDown
+            className={`w-3.5 h-3.5 transition-transform ${
+              openAccordions.category ? 'rotate-180' : ''
+            }`}
+            aria-hidden="true"
+          />
+        </button>
+
+        {openAccordions.category && (
+          <div className="mt-3 space-y-2">
+            {categoryTabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={filters.category === tab.id}
+                onClick={() =>
+                  onFiltersChange((prev) => ({
+                    ...prev,
+                    category: tab.id,
+                  }))
+                }
+                className="w-full flex items-center justify-between gap-2 text-xs py-1 text-left"
+              >
+                <span
+                  className={
+                    filters.category === tab.id
+                      ? 'text-[#4A0D1B] font-semibold'
+                      : 'text-[#5E4346] hover:text-[#241214]'
+                  }
+                >
+                  {tab.label}
+                </span>
+                <span className="text-[10px] text-[#7A6D65] tabular-nums">
+                  {tab.count}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div> */}
+
       {activeChips.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {activeChips.map((chip) => (
@@ -421,28 +541,28 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
         </button>
         {openAccordions.fiber && (
           <div className="mt-3 space-y-2">
-            {fiberOptions.map((opt) => {
-              const checked = filters.fibers.includes(opt.tag);
-              return (
-                <label
-                  key={opt.tag}
-                  className="flex items-center justify-between gap-2 text-xs text-[#5E4346] cursor-pointer hover:text-[#241214] py-0.5"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => toggleArrayFilter('fibers', opt.tag)}
-                      className="accent-[#4A0D1B] w-3.5 h-3.5"
-                    />
-                    <span className={checked ? 'text-[#241214] font-medium' : ''}>
-                      {opt.label}
-                    </span>
-                  </span>
-                  <span className="text-[10px] text-[#7A6D65] tabular-nums">{opt.count}</span>
-                </label>
-              );
-            })}
+            {fiberOptions.map((group, index) => (
+              <details key={group.region} open={index < 2} className="border-b border-[#DFCCA6]/60 last:border-b-0 pb-2">
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-2 py-1 text-[10px] font-semibold tracking-[0.10em] uppercase text-[#5E4346] hover:text-[#241214]">
+                  <span>{group.region}</span>
+                  <ChevronDown className="w-3 h-3 shrink-0" aria-hidden="true" />
+                </summary>
+                <div className="mt-2 space-y-2 pl-1">
+                  {group.options.map((opt) => {
+                    const checked = filters.fibers.includes(opt.tag);
+                    return (
+                      <label key={opt.tag} className="flex items-start justify-between gap-2 text-xs text-[#5E4346] cursor-pointer hover:text-[#241214] py-0.5">
+                        <span className="flex items-start gap-2.5">
+                          <input type="checkbox" checked={checked} onChange={() => toggleArrayFilter('fibers', opt.tag)} className="accent-[#4A0D1B] w-3.5 h-3.5 mt-0.5 shrink-0" />
+                          <span className={checked ? 'text-[#241214] font-medium' : ''}>{opt.label}</span>
+                        </span>
+                        <span className="text-[10px] text-[#7A6D65] tabular-nums">{opt.count}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </details>
+            ))}
           </div>
         )}
       </div>
