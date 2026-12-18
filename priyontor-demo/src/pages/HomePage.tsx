@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo, useCallback } from 'react';
+import React, { useEffect, useState, useMemo, useCallback, useRef } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -15,6 +15,10 @@ import {
   ShoppingBag,
   ChevronLeft,
   ChevronRight,
+  Play,
+  Pause,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import {
   CORRIDOR_REGIONS,
@@ -355,6 +359,31 @@ export const HomePage: React.FC<HomePageProps> = ({
   // Only mount the hero video on md+ screens so mobile never downloads it
   const isDesktop = useMediaQuery('(min-width: 768px)');
 
+  // Hero video playback and audio controls
+  const desktopVideoRef = useRef<HTMLVideoElement>(null);
+  const mobileVideoRef = useRef<HTMLVideoElement>(null);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(true);
+  const [isVideoMuted, setIsVideoMuted] = useState(true);
+
+  const toggleVideoPlayback = () => {
+    const video = isDesktop ? desktopVideoRef.current : mobileVideoRef.current;
+    if (!video) return;
+
+    if (video.paused) {
+      video.play().catch(() => setIsVideoPlaying(false));
+    } else {
+      video.pause();
+    }
+  };
+
+  const toggleVideoMute = () => {
+    const video = isDesktop ? desktopVideoRef.current : mobileVideoRef.current;
+    if (!video) return;
+
+    video.muted = !video.muted;
+    setIsVideoMuted(video.muted);
+  };
+
   // Load the active catalogue and product galleries from Supabase.
   useEffect(() => {
     let cancelled = false;
@@ -664,7 +693,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="hidden md:block md:col-start-2 md:row-start-1 relative h-full min-h-0 w-full justify-self-stretch self-stretch overflow-hidden rounded-2xl border border-[#DFCCA6] bg-[#F7E8C6] shadow-[0_20px_50px_-20px_rgba(36,18,20,0.30)]">
                 <button
                   type="button"
-                  onClick={handleHeroClick}
+               
                   aria-label={`View ${activeProduct.title}`}
                   className="
                     group pointer-events-auto absolute inset-0 h-full w-full
@@ -675,11 +704,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                   "
                 >
                   <video
+                    ref={desktopVideoRef}
                     autoPlay
-                   
+                    muted
+                    onPlay={() => setIsVideoPlaying(true)}
+                    onPause={() => setIsVideoPlaying(false)}
                     loop
                     playsInline
-          
+                    
                     preload="metadata"
                     poster="/assets/homepage/hero-banner-slides/IMG_4465-poster.jpg"
                     aria-hidden="true"
@@ -695,6 +727,24 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <source src="/assets/homepage/hero-banner-slides/IMG_4465.mp4" type="video/mp4" />
                   </video>
                 </button>
+                <div className="absolute bottom-5 right-5 z-20 flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={toggleVideoPlayback}
+                    aria-label={isVideoPlaying ? 'Pause video' : 'Play video'}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/40 text-white backdrop-blur-md hover:bg-white hover:text-black transition-all duration-300"
+                  >
+                    {isVideoPlaying ? <Pause size={19} /> : <Play size={19} />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleVideoMute}
+                    aria-label={isVideoMuted ? 'Unmute video' : 'Mute video'}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/40 text-white backdrop-blur-md hover:bg-white hover:text-black transition-all duration-300"
+                  >
+                    {isVideoMuted ? <VolumeX size={19} /> : <Volume2 size={19} />}
+                  </button>
+                </div>
               </div>
             )}
 
@@ -800,8 +850,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                 className="relative w-full h-full max-w-none group overflow-hidden rounded-2xl border border-[#DFCCA6] bg-[#F7E8C6] shadow-[0_12px_30px_-16px_rgba(36,18,20,0.35)]"
               >
                 <video
+                  ref={mobileVideoRef}
                   autoPlay
                   muted
+                  onPlay={() => setIsVideoPlaying(true)}
+                  onPause={() => setIsVideoPlaying(false)}
                   loop
                   playsInline
                   disablePictureInPicture
@@ -811,9 +864,27 @@ export const HomePage: React.FC<HomePageProps> = ({
                   className="block h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
                 >
                   <source src="/assets/homepage/hero-banner-slides/IMG_4465.webm" type="video/webm" />
-                  <source src="/assets/homepage/hero-banner-slides/IMG_4465.mp4" type="video/mp4" />
+                  {/* <source src="/assets/homepage/hero-banner-slides/IMG_4465.mp4" type="video/mp4" /> */}
                 </video>
               </button>
+              <div className="absolute bottom-5 right-5 z-20 flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={toggleVideoPlayback}
+                  aria-label={isVideoPlaying ? 'Pause video' : 'Play video'}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/40 text-white backdrop-blur-md hover:bg-white hover:text-black transition-all duration-300"
+                >
+                  {isVideoPlaying ? <Pause size={19} /> : <Play size={19} />}
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleVideoMute}
+                  aria-label={isVideoMuted ? 'Unmute video' : 'Mute video'}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/40 text-white backdrop-blur-md hover:bg-white hover:text-black transition-all duration-300"
+                >
+                  {isVideoMuted ? <VolumeX size={19} /> : <Volume2 size={19} />}
+                </button>
+              </div>
             </div>
 
           </div>

@@ -584,8 +584,8 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
           id="price-range-slider"
           type="range"
           min={1000}
-          max={25000}
-          step={500}
+          max={50000}
+          step={1000}
           value={filters.maxPriceINR}
           onChange={(e) =>
             onFiltersChange((prev) => ({ ...prev, maxPriceINR: Number(e.target.value) }))
@@ -594,7 +594,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
         />
         <div className="flex justify-between text-[10px] text-[#5E4346] tabular-nums">
           <span>{formatPrice(800, currency)}</span>
-          <span>{formatPrice(25000, currency)}</span>
+          <span>{formatPrice(50000, currency)}</span>
         </div>
       </div>
 
