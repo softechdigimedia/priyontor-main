@@ -676,10 +676,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                 >
                   <video
                     autoPlay
-                    muted
+                   
                     loop
                     playsInline
-                    disablePictureInPicture
+          
                     preload="metadata"
                     poster="/assets/homepage/hero-banner-slides/IMG_4465-poster.jpg"
                     aria-hidden="true"
